@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Plain-.NET tests for the Alice <-> Wonderland wire contract. No game, Unity or BepInEx reference on purpose:
+    the Protocol folder is compiled here exactly as both mods compile it, so a message that round-trips here
+    round-trips in the game. Run from the ALICE folder: tools/test.sh
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>AliceLink.Tests</RootNamespace>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\Protocol\*.cs" Link="Protocol\%(Filename)%(Extension)" />
+    <!-- Pure client decisions (no game types), tested here: what a key press means for each station state. -->
+    <Compile Include="..\..\Production\StationLogic.cs" Link="Client\StationLogic.cs" />
+    <!-- The escrow arithmetic of crafting and building from chests (no game types): the part where a mistake loses or creates items. -->
+    <Compile Include="..\..\Crafting\EscrowMath.cs" Link="Client\EscrowMath.cs" />
+    <!-- The timing rules around it (how long to wait after a refusal, when to save the character after a craft): also plain data. -->
+    <Compile Include="..\..\Crafting\Pacing.cs" Link="Client\Pacing.cs" />
+    <!-- The words used for a station's state (hover line and production panel) and the vacuum toast: no game types. -->
+    <Compile Include="..\..\Production\StationText.cs" Link="Client\StationText.cs" />
+    <Compile Include="..\..\Vacuum\VacuumText.cs" Link="Client\VacuumText.cs" />
+    <!-- Whether a client hands an offered ground stack to the server: the rule that must never take a stack from a player about to pick it up. -->
+    <Compile Include="..\..\Vacuum\ReleaseRules.cs" Link="Client\ReleaseRules.cs" />
+    <!-- Player-reported statistics: deltas from a baseline, the skill summary, and the per-server consent book. -->
+    <Compile Include="..\..\Reporting\ReportMath.cs" Link="Client\ReportMath.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,133 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- libs-Tools: ../libs-Tools first (flat layout), else ../../libs-Tools (nested ValheimMods layout). -->
+    <LibsTools Condition="Exists('$(MSBuildProjectDirectory)/../libs-Tools/1.0/client')">..\libs-Tools</LibsTools>
+    <LibsTools Condition="'$(LibsTools)' == ''">..\..\libs-Tools</LibsTools>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>Alice</AssemblyName>
+    <RootNamespace>Alice</RootNamespace>
+    <Version>0.13.0</Version>
+    <Description>Alice - optional client companion for Wonderland servers (Alice in Wonderland: Alice is the client, Wonderland the server).</Description>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <!-- Same CS86xx suppressions as Wonderland.csproj, for the same reason: nullable-reference-type analysis
+         flagging patterns that already carry a runtime null check (GetComponent / GetZDO results, singletons
+         set by the game). Not suppressed per-site with '?' everywhere: this is a mod, not a library with a
+         public nullable contract. The shared Protocol/ files carry '#nullable enable' themselves.
+         CS8601 is for libs-Tools/SharedUI/GiltFrameTheme.cs, which the author's other mods compile with nullable off (it assigns null textures
+         on teardown); that file is shared source and is not edited here. -->
+    <NoWarn>CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <!-- Studio rule (owner, 2026-11-20): the package ships the PDB that matches the DLL, with no home-folder path in either.
+         SourceLink off (it embeds the home path and the commit). Three roots mapped: the project, libs-Tools (SharedUI
+         sources are compiled in from there) and the NuGet cache (the publicizer adds a source file). -->
+    <DebugType>portable</DebugType>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PathMap>$(MSBuildProjectDirectory)=Alice</PathMap>
+    <PathMap>$(PathMap),$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/$(LibsTools)'))=libs-Tools</PathMap>
+    <PathMap Condition="'$(NuGetPackageRoot)' != ''">$(PathMap),$(NuGetPackageRoot)=nuget</PathMap>
+  </PropertyGroup>
+
+  <!-- tests/ is its own plain-.NET project (tests/LinkTests); the SDK's default glob would otherwise pull its
+       Program.cs into the plugin. -->
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+  </ItemGroup>
+
+  <!--
+    Game DLLs point at the Valheim 1.0 CLIENT assemblies (libs-Tools/1.0/client: Steam app 892970, the current 1.0.x
+    set - see libs-Tools/CURRENT-GAME-VERSION.md). Client and dedicated-server assemblies are not
+    interchangeable, and this mod only ever runs on a PC client. assembly_valheim is publicized because the
+    parts of Container, Smelter, Fireplace and Inventory this mod reads (m_nview, m_height, UpdateRows,
+    CheckAccess) are private in the vanilla assembly.
+
+    Protocol/ is the wire contract shared with Wonderland: Wonderland.csproj compiles these same files, so the
+    two halves cannot drift apart. It is compiled here by the SDK's default glob.
+
+    Deliberately NOT referenced: ServerSync and Jotunn. Wonderland's vanilla-client enforcement kicks any client
+    that answers their probes, and Alice has to pass it - see Protocol/LinkProtocol.cs.
+  -->
+  <ItemGroup>
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+    <Reference Include="0Harmony">
+      <HintPath>$(LibsTools)\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(LibsTools)\BepInEx.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="assembly_valheim">
+      <HintPath>$(LibsTools)\1.0\client\assembly_valheim.dll</HintPath>
+      <Publicize>true</Publicize>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="assembly_utils">
+      <HintPath>$(LibsTools)\1.0\client\assembly_utils.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- Localization (the hover-text token translator) lives here, not in assembly_valheim. -->
+    <Reference Include="assembly_guiutils">
+      <HintPath>$(LibsTools)\1.0\client\assembly_guiutils.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(LibsTools)\1.0\client\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(LibsTools)\1.0\client\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(LibsTools)\1.0\client\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(LibsTools)\1.0\client\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(LibsTools)\1.0\client\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(LibsTools)\1.0\client\UnityEngine.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(LibsTools)\1.0\client\Unity.TextMeshPro.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="gui_framework">
+      <HintPath>$(LibsTools)\1.0\client\gui_framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Splatform">
+      <HintPath>$(LibsTools)\1.0\client\Splatform.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!--
+    Alice's windows (the production panel, the chest settings) are IMGUI in the author's shared "gilt frame" theme, compiled in from libs-Tools exactly as his
+    other mods do (standing rule: shared UI source lives in libs-Tools/SharedUI and is pulled in with Compile Include, never copied). UIFocus is the
+    registry that frees the cursor and stops the game reading the mouse while a window is open; it is inert until a window asks.
+  -->
+  <ItemGroup>
+    <Compile Include="$(LibsTools)\SharedUI\GiltFrameTheme.cs" Link="Libs\SharedUI\GiltFrameTheme.cs" />
+    <Compile Include="$(LibsTools)\SharedUI\UIFocus.cs" Link="Libs\SharedUI\UIFocus.cs" />
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <MakeDir Directories="$(ProjectDir)HexiumDist\plugins" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ProjectDir)HexiumDist\plugins" />
+  </Target>
+
+</Project>
