@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.2 - Every stack counts
+
+### Changed
+- **Chest stacks the game has marked as cheated now count for crafting and building from chests.** The game marks loot from creatures hit
+  with cheated gear, and any stack such loot merges into; until now those stacks never turned blue. Whether the server actually uses them
+  is its own setting (Wonderland 1.12.2: `AliceLinkCraftCheated`, off by default). If it does not, the reservation is refused and nothing moves.
+
 ## 0.13.1 - Craft N from chests
 
 ### Changed

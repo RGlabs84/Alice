@@ -89,15 +89,16 @@ namespace Alice.Crafting
             }
         }
 
-        /// <summary>A stack the server will take (its CompanionCrafting.Eligible, rule for rule): stackable material, quality 1, made by nobody,
-        /// carrying no custom data, not cheated, and not from a lower world level than this game's. Crafted arrows or mead in a chest are not materials.</summary>
+        /// <summary>A stack the server will take (its CompanionCrafting.Eligible): stackable material, quality 1, made by nobody, carrying no custom
+        /// data, and not from a lower world level than this game's. Crafted arrows or mead in a chest are not materials. Cheated stacks are COUNTED
+        /// (0.13.2): whether the server takes them is its setting (Wonderland 1.12.2+ AliceLinkCraftCheated); a server that refuses answers the
+        /// reservation with Insufficient, and nothing moves. ADVISORY like everything in this class.</summary>
         internal static bool Eligible(ItemDrop.ItemData item)
         {
             return item.m_shared != null
                 && item.m_shared.m_maxStackSize > 1
                 && item.m_quality == 1
                 && item.m_crafterID == 0L
-                && !item.m_cheated
                 && item.m_worldLevel >= Game.m_worldLevel
                 && (item.m_customData == null || item.m_customData.Count == 0)
                 && item.m_stack > 0;

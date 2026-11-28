@@ -29,7 +29,7 @@ namespace Alice
     {
         public const string ModGuid = "wubarrk.alice";
         public const string ModName = "Alice";
-        public const string ModVersion = "0.13.1";
+        public const string ModVersion = "0.13.2";
 
         internal static AlicePlugin Instance { get; private set; } = null!;
         internal static ManualLogSource Log { get; private set; } = null!;

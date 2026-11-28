@@ -3,7 +3,7 @@
 # 🐇 Alice
 
 ![ᚱ ALICE · THE CLIENT IN WONDERLAND](https://img.shields.io/badge/ALICE-THE_CLIENT_IN_WONDERLAND-0891b2?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDdMOCAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzdjMmQ0IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
-![VERSION · 0.13.1](https://img.shields.io/badge/VERSION-0.13.1-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.13.2](https://img.shields.io/badge/VERSION-0.13.2-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![PC CLIENT · OPTIONAL](https://img.shields.io/badge/PC_CLIENT-OPTIONAL-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | 🧩 **Optional** | 🔥 **H** | 📦 **.** | 🔨 **From chests** |
@@ -20,18 +20,16 @@ Install it or don't: **the world behaves the same either way**, and every player
 
 ---
 
-![ᛞ NEW IN 0.13.1 · CRAFT N FROM CHESTS](https://img.shields.io/badge/NEW_IN_0.13.1-CRAFT_N_FROM_CHESTS-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.13.2 · EVERY STACK COUNTS](https://img.shields.io/badge/NEW_IN_0.13.2-EVERY_STACK_COUNTS-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**Crafting from chests now works with AAA_Crafting's amount box.** Type 20, press Craft, and the materials for all 20 come out of your chests at once.
+**Chest stacks the game has marked as cheated count for crafting and building from chests.** The game marks loot from creatures hit with cheated gear, and every stack that loot merges into, so a whole chest of wolf meat could stay grey. Now it turns blue.
 
 | You | It |
 |---|---|
-| 🔢 **type 20 in AAA's box** | Alice sets aside what your bag is missing for all 20, from the chests around the workbench |
-| 🧰 **press Craft** | each of the 20 takes its share; the chest materials are used first, then your bag |
-| 🎒 **have no room for 20** | told so up front, and nothing is taken |
-| ⬆️ **upgrade an item** | one at a time, as before |
+| 🍖 **keep a "cheated" stack in a chest** | it counts like any other, on a server that allows it |
+| 🛡️ **play on a server that doesn't** | the craft is refused up front and nothing moves |
 
-🔹 Still here from 0.13.0: press **`.`** to stack your bag into nearby chests · 🔹 Building from chests works as before
+🔹 Still here: AAA_Crafting's amount box crafts from chests, the whole batch reserved at once · 🔹 Press **`.`** to stack your bag into nearby chests
 
 ---
 

@@ -26,18 +26,16 @@ Install it or don't: **the world behaves the same either way**, and every player
 
 ---
 
-{{rune ᛞ | NEW IN {{version}} | CRAFT N FROM CHESTS | 8b1e1e}}
+{{rune ᛞ | NEW IN {{version}} | EVERY STACK COUNTS | 8b1e1e}}
 
-**Crafting from chests now works with AAA_Crafting's amount box.** Type 20, press Craft, and the materials for all 20 come out of your chests at once.
+**Chest stacks the game has marked as cheated count for crafting and building from chests.** The game marks loot from creatures hit with cheated gear, and every stack that loot merges into, so a whole chest of wolf meat could stay grey. Now it turns blue.
 
 | You | It |
 |---|---|
-| 🔢 **type 20 in AAA's box** | Alice sets aside what your bag is missing for all 20, from the chests around the workbench |
-| 🧰 **press Craft** | each of the 20 takes its share; the chest materials are used first, then your bag |
-| 🎒 **have no room for 20** | told so up front, and nothing is taken |
-| ⬆️ **upgrade an item** | one at a time, as before |
+| 🍖 **keep a "cheated" stack in a chest** | it counts like any other, on a server that allows it |
+| 🛡️ **play on a server that doesn't** | the craft is refused up front and nothing moves |
 
-🔹 Still here from 0.13.0: press **`.`** to stack your bag into nearby chests · 🔹 Building from chests works as before
+🔹 Still here: AAA_Crafting's amount box crafts from chests, the whole batch reserved at once · 🔹 Press **`.`** to stack your bag into nearby chests
 
 ---
 
