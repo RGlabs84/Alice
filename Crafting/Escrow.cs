@@ -33,6 +33,21 @@ namespace Alice.Crafting
         public string Key = "";
         public ITicketOwner Owner = null!;
         public bool Settled;
+
+        /// <summary>
+        /// Crafts this reservation was made for (AAA_Crafting's amount box; 1 everywhere else). With more than one, <see cref="Multiplier"/> and
+        /// <see cref="Source"/> describe ONE craft, <see cref="Held"/> is the whole batch's shortfall, and each craft takes its unit from
+        /// <see cref="Remaining"/>, escrow first (EscrowMath.UnitSplit); the ticket is committed the moment Remaining is used up.
+        /// </summary>
+        public int Units = 1;
+
+        /// <summary>What a batch ticket still holds unused (a copy of Held at first). Unused on single tickets.</summary>
+        public Dictionary<string, int> Remaining = new Dictionary<string, int>();
+
+        /// <summary>A batch ticket: at least one of its crafts has run (DoCrafting), so it is settled at the end of the frame, not per craft.</summary>
+        public bool BatchStarted;
+
+        public bool IsBatch => Units > 1;
     }
 
     /// <summary>
@@ -183,6 +198,10 @@ namespace Alice.Crafting
                 NoteUnmatched(requirements);
                 return true;
             }
+            if (ticket.IsBatch)
+            {
+                return BeforeConsumeBatchUnit(player, ticket, requirements, quality, itemQuality, multiplier);
+            }
             try
             {
                 Inventory inventory = player.GetInventory();
@@ -262,6 +281,91 @@ namespace Alice.Crafting
                 // Failed after the bag began paying: the escrow is already spent, so vanilla must NOT run - it would take the
                 // bag's share a second time and the player would pay twice.
                 return false;
+            }
+        }
+
+        /// <summary>
+        /// One craft of a batch (AAA_Crafting): escrow first. The unit's escrow part comes off <see cref="Ticket.Remaining"/>, its bag part out of the
+        /// bag, measured; once Remaining is used up the ticket is committed (everything reserved went into crafts). A unit that needs nothing from the
+        /// escrow is left to vanilla. Same failure rule as a single craft: once the bag has paid anything for this unit, the unit's escrow part counts
+        /// as spent and vanilla must not run (it would take the bag's part twice); if nothing came out of the bag, nothing is spent.
+        /// </summary>
+        private static bool BeforeConsumeBatchUnit(Player player, Ticket ticket, Piece.Requirement[] requirements, int quality, int itemQuality, int multiplier)
+        {
+            List<Need> fromEscrow = new List<Need>();
+            bool paidAny = false;
+            bool spent = false;
+            try
+            {
+                Inventory inventory = player.GetInventory();
+                List<Need> unit = CraftMath.RequiredNeeds(player, requirements, quality, multiplier);
+                EscrowMath.UnitSplit(unit, ticket.Remaining, out fromEscrow, out List<Need> fromBag);
+                if (fromEscrow.Count == 0)
+                {
+                    return true; // the reservation holds nothing this craft uses: an ordinary craft from the bag
+                }
+                foreach (Need share in fromBag)
+                {
+                    if (inventory.CountItems(share.Item) < share.Amount)
+                    {
+                        AlicePlugin.Log.LogWarning($"[escrow] ticket {ticket.Id}: a batch craft found the bag short of its part; that craft takes what the bag holds and the reservation is untouched.");
+                        return true;
+                    }
+                }
+                bool exact = true;
+                foreach (Need share in fromBag)
+                {
+                    int before = inventory.CountItems(share.Item);
+                    try
+                    {
+                        inventory.RemoveItem(share.Item, share.Amount, itemQuality);
+                    }
+                    catch (Exception ex)
+                    {
+                        AlicePlugin.Instance.Report("escrow consume (batch)", ex);
+                    }
+                    int removed = before - inventory.CountItems(share.Item);
+                    paidAny |= removed > 0;
+                    exact &= removed == share.Amount;
+                }
+                if (fromBag.Count > 0 && !paidAny)
+                {
+                    AlicePlugin.Log.LogWarning($"[escrow] ticket {ticket.Id}: nothing could be taken from the bag for a batch craft; the reservation is untouched and vanilla takes what the bag holds.");
+                    return true;
+                }
+                Spend(ticket, fromEscrow);
+                spent = true;
+                if (!exact)
+                {
+                    AlicePlugin.Log.LogWarning($"[escrow] ticket {ticket.Id}: not everything a batch craft owed came out of the bag; it cost slightly less than it should have.");
+                }
+                if (EscrowMath.Exhausted(ticket.Remaining))
+                {
+                    ticket.Owner.Settle(ticket, true); // every reserved item went into a craft: commit
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                AlicePlugin.Instance.Report("escrow consume (batch)", ex);
+                if (!paidAny && !spent)
+                {
+                    return true; // nothing of this craft was paid yet: vanilla takes it from the bag; the batch is settled at the end of the frame
+                }
+                // The bag already paid its part: this craft's escrow part is spent, and vanilla must NOT run (it would take the bag's part twice).
+                if (!spent)
+                {
+                    Spend(ticket, fromEscrow);
+                }
+                return false;
+            }
+        }
+
+        private static void Spend(Ticket ticket, List<Need> fromEscrow)
+        {
+            foreach (Need e in fromEscrow)
+            {
+                ticket.Remaining[e.Item] = ticket.Remaining[e.Item] - e.Amount;
             }
         }
 

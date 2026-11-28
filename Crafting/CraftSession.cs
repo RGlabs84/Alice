@@ -81,8 +81,9 @@ namespace Alice.Crafting
             int quality = CraftMath.Quality(gui.m_craftUpgradeItem);
             int multiplier = gui.m_multiCrafting ? gui.m_multiCraftAmount : 1;
             Piece.Requirement[] source = recipe.m_resources;
+            int units = AaaCompat.BatchUnits(gui); // AAA_Crafting's amount box; 1 without it
 
-            List<Need> lack = EscrowMath.Shortfall(CraftMath.RequiredNeeds(player, source, quality, multiplier), CraftMath.Bag(player));
+            List<Need> lack = EscrowMath.Shortfall(EscrowMath.Times(CraftMath.RequiredNeeds(player, source, quality, multiplier), units), CraftMath.Bag(player));
             if (lack.Count == 0 || lack.Count > CraftNeed.MaxLines)
             {
                 return; // the bag has everything: pure vanilla
@@ -100,12 +101,21 @@ namespace Alice.Crafting
                 return;
             }
 
+            if (units > 1 && !RoomForBatch(gui, player, recipe, station, multiplier, units))
+            {
+                // Every craft of a batch must be able to finish, or the reservation would be left part-used (see FinishBatch). Vanilla's own
+                // per-craft check is "room for this one, bonus included", so ask for room for all of them, each with its largest bonus.
+                gui.m_craftTimer = -1f;
+                Toasts.Show($"Make room in your inventory for {units} of these first");
+                return;
+            }
+
             CraftPurpose purpose = gui.m_craftUpgradeItem != null ? CraftPurpose.Upgrade : CraftPurpose.Craft;
             int generation = ++_generation;
             _phase = Phase.Requesting;
             _ticket = null;
             _startedAt = Time.unscaledTime;
-            if (!Escrow.Reserve(purpose, StationRef(station), lack, (reply, status) => OnReserveReply(generation, purpose, lack, source, quality, multiplier, reply, status)))
+            if (!Escrow.Reserve(purpose, StationRef(station), lack, (reply, status) => OnReserveReply(generation, purpose, lack, source, quality, multiplier, units, reply, status)))
             {
                 _phase = Phase.None; // nothing was sent, so nothing was taken
                 gui.m_craftTimer = -1f;
@@ -113,7 +123,25 @@ namespace Alice.Crafting
             }
         }
 
-        private static void OnReserveReply(int generation, CraftPurpose purpose, List<Need> lack, Piece.Requirement[] source, int quality, int multiplier, CraftReserveReply? reply, Status status)
+        /// <summary>
+        /// Room for a whole batch: each craft adds the recipe's amount (times the station multiplier) plus, on a skill station, up to the craft
+        /// bonus per multiplier - DoCrafting's own arithmetic, at its largest. Conservative on purpose: materials leaving the bag free slots too.
+        /// </summary>
+        private static bool RoomForBatch(InventoryGui gui, Player player, Recipe recipe, CraftingStation? station, int multiplier, int units)
+        {
+            if (recipe.m_item == null)
+            {
+                return false;
+            }
+            int perCraft = recipe.m_amount * multiplier;
+            if (station != null && station.m_craftingSkill != Skills.SkillType.None && recipe.m_item.m_itemData.m_shared.m_maxStackSize > 1)
+            {
+                perCraft += multiplier * gui.m_craftBonusAmount;
+            }
+            return player.GetInventory().CanAddItem(recipe.m_item.gameObject, perCraft * units);
+        }
+
+        private static void OnReserveReply(int generation, CraftPurpose purpose, List<Need> lack, Piece.Requirement[] source, int quality, int multiplier, int units, CraftReserveReply? reply, Status status)
         {
             if (generation != _generation || _phase != Phase.Requesting)
             {
@@ -130,6 +158,8 @@ namespace Alice.Crafting
                 return;
             }
             _ticket = Escrow.MakeTicket(reply, purpose, lack, source, quality, multiplier, "", Owner);
+            _ticket.Units = Math.Max(1, units);
+            _ticket.Remaining = new Dictionary<string, int>(_ticket.Held);
 
             // A reservation is held for seconds (the server's AliceLinkEscrowSeconds). If this craft cannot finish inside what is left of it,
             // the server would hand the materials back before the timer ends and the player would wait for nothing: say so now.
@@ -231,8 +261,15 @@ namespace Alice.Crafting
                 Abort("the recipe changed");
                 return false;
             }
-            // The bag must still be able to give its share, or vanilla's consumption would take less than the recipe costs.
             List<Need> required = CraftMath.RequiredNeeds(player, ticket.Source, quality, multiplier);
+            if (ticket.IsBatch)
+            {
+                // One craft of a batch: it needs bag + what the reservation still holds to cover ONE unit. If not, skip just this craft; the
+                // batch is settled at the end of the frame (FinishBatch).
+                ticket.BatchStarted = true;
+                return EscrowMath.Covers(required, ticket.Remaining, CraftMath.Bag(player));
+            }
+            // The bag must still be able to give its share, or vanilla's consumption would take less than the recipe costs.
             if (!EscrowMath.BagShare(required, ticket.Held, CraftMath.Bag(player), out _))
             {
                 Abort("the bag no longer covers its share");
@@ -246,10 +283,11 @@ namespace Alice.Crafting
         public static void AfterDoCrafting()
         {
             _inDoCrafting = false;
-            if (_phase == Phase.Held && _ticket != null && !_ticket.Settled)
+            if (_phase == Phase.Held && _ticket != null && !_ticket.Settled && !_ticket.IsBatch)
             {
                 Abort("vanilla stopped before it consumed the materials");
             }
+            // A batch ticket stays open across AAA's N crafts (same frame) and is settled by Update on the next frame (FinishBatch).
         }
 
         /// <summary>Called by Escrow.BeforeConsume.</summary>
@@ -287,6 +325,11 @@ namespace Alice.Crafting
             {
                 return;
             }
+            if (_phase == Phase.Held && _ticket != null && !_ticket.Settled && _ticket.IsBatch && _ticket.BatchStarted)
+            {
+                FinishBatch(_ticket);
+                return;
+            }
             InventoryGui? gui = InventoryGui.instance;
             float now = Time.unscaledTime;
             if (gui == null || gui.m_craftTimer < 0f)
@@ -312,6 +355,31 @@ namespace Alice.Crafting
                 gui.m_craftTimer = -1f;
                 Toasts.Show("The chest reservation ran out - nothing was used");
             }
+        }
+
+        /// <summary>
+        /// The frame after a batch's crafts ran. Normally the reservation was used up by its crafts and committed already. If it was not (a craft the
+        /// game refused despite the checks), the rest cannot be committed (that would destroy it) and Commit/Cancel act on the whole ticket, so it is
+        /// CANCELLED: the chests get everything back, including what the finished crafts used - a duplicate, never a loss, the side this design
+        /// always errs toward. Loudly, because RoomForBatch and the per-craft check exist to make it not happen.
+        /// </summary>
+        private static void FinishBatch(Ticket ticket)
+        {
+            if (EscrowMath.Exhausted(ticket.Remaining))
+            {
+                Settle(ticket, true);
+                return;
+            }
+            bool usedAny = false;
+            foreach (KeyValuePair<string, int> h in ticket.Held)
+            {
+                usedAny |= ticket.Remaining.TryGetValue(h.Key, out int left) && left < h.Value;
+            }
+            if (usedAny)
+            {
+                AlicePlugin.Log.LogWarning($"[escrow] ticket {ticket.Id}: a batch of {ticket.Units} ended with part of its reservation unused ({CraftMath.Summarise(ticket.Remaining)} left of {CraftMath.Summarise(ticket.Held)}); it was handed back whole, so what the finished crafts took from the chests was duplicated, nothing was lost.");
+            }
+            Settle(ticket, false);
         }
 
         /// <summary>Drops a session without a link. The server refunds an uncommitted reservation when the player disconnects.</summary>

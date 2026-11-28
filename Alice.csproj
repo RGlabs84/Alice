@@ -10,7 +10,7 @@
     <TargetFramework>net472</TargetFramework>
     <AssemblyName>Alice</AssemblyName>
     <RootNamespace>Alice</RootNamespace>
-    <Version>0.13.0</Version>
+    <Version>0.13.1</Version>
     <Description>Alice - optional client companion for Wonderland servers (Alice in Wonderland: Alice is the client, Wonderland the server).</Description>
     <LangVersion>12.0</LangVersion>
     <Nullable>enable</Nullable>

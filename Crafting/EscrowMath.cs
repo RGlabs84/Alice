@@ -132,6 +132,56 @@ namespace Alice.Crafting
             return lack;
         }
 
+        // ---- batches (AAA_Crafting's "craft N" calls the game's craft step N times in one frame) ------------------------------------
+
+        /// <summary>A batch's whole requirement: one unit's requirement, <paramref name="units"/> times over, summed per item.</summary>
+        public static List<Need> Times(IEnumerable<Need> unit, int units)
+        {
+            List<Need> all = new List<Need>();
+            foreach (KeyValuePair<string, int> r in Total(unit))
+            {
+                all.Add(new Need(r.Key, checked(r.Value * Math.Max(1, units))));
+            }
+            return all;
+        }
+
+        /// <summary>
+        /// One unit of a batch, ESCROW FIRST: per item, min(what the reservation still holds, the unit's need) comes from the escrow and the rest from
+        /// the bag. Escrow first means the reservation is used up in the batch's earliest units and can be committed the moment it is, so a later
+        /// unit that the game refuses (a full bag, say) leaves nothing reserved behind. Summed over a whole batch that the reservation was sized for
+        /// (shortfall of the whole batch), the escrow parts equal exactly what was reserved and the bag parts exactly what the bag held of it.
+        /// </summary>
+        public static void UnitSplit(IEnumerable<Need> unit, IDictionary<string, int> remaining, out List<Need> fromEscrow, out List<Need> fromBag)
+        {
+            fromEscrow = new List<Need>();
+            fromBag = new List<Need>();
+            foreach (KeyValuePair<string, int> r in Total(unit))
+            {
+                int escrow = Math.Min(Math.Max(0, Held(remaining, r.Key)), r.Value);
+                if (escrow > 0)
+                {
+                    fromEscrow.Add(new Need(r.Key, escrow));
+                }
+                if (r.Value - escrow > 0)
+                {
+                    fromBag.Add(new Need(r.Key, r.Value - escrow));
+                }
+            }
+        }
+
+        /// <summary>True when the reservation has nothing left: every item it held has been used by the batch's units.</summary>
+        public static bool Exhausted(IDictionary<string, int> remaining)
+        {
+            foreach (KeyValuePair<string, int> r in remaining)
+            {
+                if (r.Value > 0)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
         /// <summary>The server's echo of what it took must equal what was asked for, item by item, exactly.</summary>
         public static bool TakenMatches(IEnumerable<CraftNeed> taken, IEnumerable<Need> asked)
         {

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using AliceLink;
 using Alice.Link;
 using HarmonyLib;
@@ -21,7 +22,7 @@ namespace Alice.Crafting
         /// <summary>Requirement numbers drawn in this colour will come from chests.</summary>
         internal static readonly Color FromChests = new Color(0.55f, 0.8f, 1f);
 
-        internal static bool CraftLive() => LinkClient.Has(Feature.CraftFromChests) && AliceConfig.CraftFromChests.Value && !Escrow.Disabled && !AliceFeatures.AaaCraftingPresent();
+        internal static bool CraftLive() => LinkClient.Has(Feature.CraftFromChests) && AliceConfig.CraftFromChests.Value && !Escrow.Disabled;
 
         internal static bool BuildLive() => LinkClient.Has(Feature.BuildFromChests) && AliceConfig.BuildFromChests.Value && !Escrow.Disabled;
 
@@ -48,7 +49,11 @@ namespace Alice.Crafting
                     {
                         // bag + escrow, exactly - by the very rule the consumption will apply (BagShare), so a "yes" here is never one that
                         // Escrow.BeforeConsume would then refuse. Inside DoCrafting this is the ONLY thing that can make vanilla's re-check pass.
-                        if (EscrowMath.BagShare(CraftMath.RequiredNeeds(__instance, held!.Source, qualityLevel, amount), held.Held, CraftMath.Bag(__instance), out _))
+                        List<Need> unit = CraftMath.RequiredNeeds(__instance, held!.Source, qualityLevel, amount);
+                        bool covered = held.IsBatch
+                            ? EscrowMath.Covers(unit, held.Remaining, CraftMath.Bag(__instance)) // one craft of an AAA batch: bag + what is still reserved
+                            : EscrowMath.BagShare(unit, held.Held, CraftMath.Bag(__instance), out _);
+                        if (covered)
                         {
                             __result = true;
                         }
@@ -58,7 +63,8 @@ namespace Alice.Crafting
                     {
                         return; // vanilla's re-check with no escrow behind it: the bag alone, so nothing can be crafted for free
                     }
-                    if (CraftMath.ChestsMakeUpTheDifference(__instance, piece, qualityLevel, amount))
+                    // With AAA_Crafting the press makes its amount box's worth, so the button is live only if the chests cover all of them.
+                    if (CraftMath.ChestsMakeUpTheDifference(__instance, piece, qualityLevel, amount * AaaCompat.BatchUnits(InventoryGui.instance)))
                     {
                         __result = true; // the craft button becomes available; the reservation at press time is what makes it real
                     }
@@ -186,7 +192,7 @@ namespace Alice.Crafting
                     }
 
                     ItemDrop.ItemData.SharedData shared = req.m_resItem.m_itemData.m_shared;
-                    int need = req.GetAmount(quality) * craftMultiplier;
+                    int need = req.GetAmount(quality) * craftMultiplier * (inCraftWindow ? AaaCompat.BatchUnits(gui!) : 1); // AAA shows the batch's total
                     int have = player.GetInventory().CountItems(shared.m_name);
                     if (have >= need || shared.m_maxStackSize <= 1)
                     {
@@ -196,7 +202,7 @@ namespace Alice.Crafting
                     if (inCraftWindow)
                     {
                         Ticket? ticket = CraftSession.Active;
-                        if (ticket != null && ticket.Held.TryGetValue(shared.m_name, out int n))
+                        if (ticket != null && (ticket.IsBatch ? ticket.Remaining : ticket.Held).TryGetValue(shared.m_name, out int n))
                         {
                             held = n;
                         }

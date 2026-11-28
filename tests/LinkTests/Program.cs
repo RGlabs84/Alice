@@ -60,6 +60,7 @@ namespace AliceLink.Tests
             StationWords();
             KeyPresses();
             Escrow();
+            EscrowBatch();
             Pacing();
             Negotiation();
             Truncation();
@@ -842,6 +843,65 @@ namespace AliceLink.Tests
         {
             Dictionary<string, int> d = stock.ToDictionary(x => x.item, x => x.count);
             return name => d.TryGetValue(name, out int n) ? n : 0;
+        }
+
+        private static void EscrowBatch()
+        {
+            Section("escrow batches (AAA_Crafting: one reservation, N crafts in one frame)");
+            Need[] wood10 = { new Need("wood", 10) };
+
+            // Worked example: 5 crafts of 10 wood, 23 in the bag -> reserve 27; escrow first: 10, 10, 7 (+3 bag), then 10, 10 from the bag.
+            List<Need> total = EscrowMath.Times(wood10, 5);
+            Check(Show(total) == "wood=50", "a batch of 5 needs 5 x 10");
+            List<Need> lack = EscrowMath.Shortfall(total, Bag(("wood", 23)));
+            Check(Show(lack) == "wood=27", "the batch reserves its whole shortfall once");
+            Dictionary<string, int> remaining = EscrowMath.Total(lack);
+            int[] expectEscrow = { 10, 10, 7, 0, 0 };
+            int bag = 23;
+            bool allMatch = true;
+            for (int i = 0; i < 5; i++)
+            {
+                EscrowMath.UnitSplit(wood10, remaining, out List<Need> e, out List<Need> b);
+                int esc = e.Sum(x => x.Amount), fromBag = b.Sum(x => x.Amount);
+                allMatch &= esc == expectEscrow[i] && esc + fromBag == 10 && fromBag <= bag;
+                foreach (Need n in e) remaining[n.Item] -= n.Amount;
+                bag -= fromBag;
+            }
+            Check(allMatch && bag == 0 && EscrowMath.Exhausted(remaining), "escrow first: 10, 10, 7+3, then the bag; the bag ends at exactly 0 and the reservation is used up");
+
+            // Exhaustive: every batch size, cost and bag. Over the whole batch the escrow parts sum to exactly what was reserved (no loss), the bag
+            // parts to exactly what the bag gave (no creation), every unit costs exactly its requirement, every unit is covered (bag + what is left
+            // reserved) at the moment it runs, and the reservation is exhausted no later than the last unit and never goes negative.
+            int cases = 0;
+            bool ok = true;
+            for (int units = 1; units <= 8; units++)
+            {
+                for (int cost = 1; cost <= 12; cost++)
+                {
+                    for (int start = 0; start <= cost * units + 3; start++)
+                    {
+                        Need[] unit = { new Need("x", cost), new Need("y", 2) };
+                        List<Need> need = EscrowMath.Shortfall(EscrowMath.Times(unit, units), Bag(("x", start), ("y", units * 2)));
+                        Dictionary<string, int> left = EscrowMath.Total(need);
+                        int reserved = left.TryGetValue("x", out int rx) ? rx : 0;
+                        int bagX = start, usedEscrow = 0, usedBag = 0, bagY = units * 2;
+                        for (int i = 0; i < units; i++)
+                        {
+                            int bx = bagX, by = bagY;
+                            ok &= EscrowMath.Covers(unit, left, n => n == "x" ? bx : by);
+                            EscrowMath.UnitSplit(unit, left, out List<Need> e, out List<Need> b);
+                            int ex = e.Where(n => n.Item == "x").Sum(n => n.Amount), bxUse = b.Where(n => n.Item == "x").Sum(n => n.Amount);
+                            ok &= ex + bxUse == cost && bxUse <= bagX;
+                            foreach (Need n in e) { left[n.Item] -= n.Amount; ok &= left[n.Item] >= 0; }
+                            bagX -= bxUse; usedEscrow += ex; usedBag += bxUse;
+                            bagY -= b.Where(n => n.Item == "y").Sum(n => n.Amount);
+                        }
+                        ok &= usedEscrow == reserved && usedBag == Math.Min(start, cost * units) && EscrowMath.Exhausted(left) && bagY == 0;
+                        cases++;
+                    }
+                }
+            }
+            Check(ok, $"batch conservation over {cases} cases: escrow used = reserved, bag used = what the bag held of it, every unit covered and exact");
         }
 
         private static Dictionary<string, int> Held(params (string item, int count)[] held) => held.ToDictionary(x => x.item, x => x.count);

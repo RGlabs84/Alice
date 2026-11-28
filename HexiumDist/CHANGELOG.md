@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.1 - Craft N from chests
+
+### Changed
+- **Crafting from chests now works together with AAA_Crafting**, batches included. Type 20 in AAA's amount box and Alice reserves the
+  materials for all 20 from your chests at once; each of AAA's crafts takes its share. (0.13.0 left the crafting window to AAA alone.)
+  - The reservation is used up by the first crafts and committed the moment it is; the rest come from your bag as usual.
+  - Alice checks first that your inventory has room for the whole batch, the crafting bonus included, so a batch never stops halfway
+    with chest materials still set aside. If there is no room, it says so and nothing is taken.
+  - Upgrades still go one at a time. With Jewelcrafting installed, crafting from chests covers one craft at a time too.
+
 ## 0.13.0 - Quick stack
 
 ### Added
@@ -14,7 +24,7 @@
 
 ### Changed
 - **Works alongside AAA_Crafting.** With Azumatt's AAA_Crafting installed, it handles the crafting window and Alice no longer
-  offers crafting from chests there; **building from chests carries on**. Without AAA nothing changes.
+  offers crafting from chests there; **building from chests carries on**. Without AAA nothing changes. (Superseded by 0.13.1.)
 - Ships its debug symbols (`Alice.pdb`) beside the DLL, for clearer error reports.
 
 ## 0.12.2 - Store page

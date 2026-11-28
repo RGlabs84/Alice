@@ -3,7 +3,7 @@
 # 🐇 Alice
 
 ![ᚱ ALICE · THE CLIENT IN WONDERLAND](https://img.shields.io/badge/ALICE-THE_CLIENT_IN_WONDERLAND-0891b2?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDdMOCAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzdjMmQ0IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
-![VERSION · 0.13.0](https://img.shields.io/badge/VERSION-0.13.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.13.1](https://img.shields.io/badge/VERSION-0.13.1-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![PC CLIENT · OPTIONAL](https://img.shields.io/badge/PC_CLIENT-OPTIONAL-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | 🧩 **Optional** | 🔥 **H** | 📦 **.** | 🔨 **From chests** |
@@ -20,19 +20,18 @@ Install it or don't: **the world behaves the same either way**, and every player
 
 ---
 
-![ᛞ NEW IN 0.13.0 · QUICK STACK](https://img.shields.io/badge/NEW_IN_0.13.0-QUICK_STACK-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.13.1 · CRAFT N FROM CHESTS](https://img.shields.io/badge/NEW_IN_0.13.1-CRAFT_N_FROM_CHESTS-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**Press `.` and your bag sorts itself into your chests.** Everything a nearby chest already holds goes into it, for every chest within **8 m** at once.
+**Crafting from chests now works with AAA_Crafting's amount box.** Type 20, press Craft, and the materials for all 20 come out of your chests at once.
 
 | You | It |
 |---|---|
-| 📦 **press `.`** | wood to the wood chest, stone to the stone chest, ore to the ore chest, all at once |
-| 🗡️ **are wearing it** | stays on you: equipped gear never moves |
-| 🔢 **keep it on the hotbar** | stays there (`QuickStackSkipHotbar`) |
-| 🍖 **put it in QoLoLoL's food, mead or arrow slots** | stays there |
-| 📏 **stand further off** | the reach is `QuickStackRange`, capped by the server's chest hand-over range |
+| 🔢 **type 20 in AAA's box** | Alice sets aside what your bag is missing for all 20, from the chests around the workbench |
+| 🧰 **press Craft** | each of the 20 takes its share; the chest materials are used first, then your bag |
+| 🎒 **have no room for 20** | told so up front, and nothing is taken |
+| ⬆️ **upgrade an item** | one at a time, as before |
 
-🔹 It is the game's own *Place Stacks*, done for every chest around you; a stack that doesn't fully fit keeps the rest in your bag · 🔹 **Works alongside AAA_Crafting**: AAA keeps the crafting window, Alice keeps building from chests · 🔹 Ships its debug symbols (`Alice.pdb`) for clearer error reports
+🔹 Still here from 0.13.0: press **`.`** to stack your bag into nearby chests · 🔹 Building from chests works as before
 
 ---
 
@@ -43,7 +42,7 @@ Install it or don't: **the world behaves the same either way**, and every player
 | 🌐 | the server **isn't running Wonderland** | Alice does nothing. It never sends a message until the server speaks to it first. |
 | 🔌 | the server runs **Wonderland 1.12.0 or newer** | its owner must switch the link on: `20 - Alice Link` → `AliceLinkEnabled` (off by default). |
 | 🎮 | you're on **console** | nothing changes for you; Wonderland serves you exactly as before. |
-| 🔨 | you run **another crafting mod** | don't run Alice with a mod that changes how crafting counts materials. **AAA_Crafting is the exception**: Alice steps out of the crafting window for it. |
+| 🔨 | you run **another crafting mod** | don't run Alice with a mod that changes how crafting counts materials. **AAA_Crafting is fine**: Alice reserves for its whole batch. |
 | 🛡️ | the server **enforces vanilla clients** | Alice gets through: it uses no ServerSync or Jotunn. Your *other* mods that do are still refused. |
 
 ---
@@ -107,7 +106,7 @@ The production panel (`PanelRadius`) refreshes itself, frees your cursor while i
 |---|---|
 | 🔨 **hold a piece with the hammer** | the server sets aside one placement's missing materials, so placing stays instant |
 | 🔁 **change piece or put the hammer away** | they go straight back to the chests |
-| 🧰 **craft at a workbench** (`CraftFromChests`) | the same for crafting and upgrading, when the server offers it and **AAA_Crafting isn't installed** |
+| 🧰 **craft at a workbench** (`CraftFromChests`) | the same for crafting and upgrading, when the server offers it, AAA_Crafting batches included |
 | 💾 **craft with chest materials** | your character is saved a few seconds later (`SaveAfterChestCraft`) |
 
 <details>
@@ -121,7 +120,7 @@ The production panel (`PanelRadius`) refreshes itself, frees your cursor while i
 
 **If a game update ever changes how materials are taken**, Alice switches building and crafting from chests off for that session, says so in the log, and hands everything back.
 
-**With AAA_Crafting**, Azumatt's crafting window owns item crafting, so Alice doesn't offer crafting from chests at all; building from chests is untouched. Without AAA nothing changes.
+**With AAA_Crafting**, a press crafts its amount box's worth in one go, so Alice reserves for the whole batch: the chest materials are used by the first crafts and committed the moment they are gone, then your bag pays for the rest. Alice first checks your inventory has room for the whole batch (the crafting bonus included), so a batch never stops halfway with chest materials still set aside. Upgrades go one at a time; with Jewelcrafting installed, so does crafting from chests.
 
 </details>
 
@@ -198,7 +197,7 @@ Only how those counters rose since you joined is sent, about once a minute. Kill
 | Mod | |
 |---|---|
 | ⚠️ **AzuCraftyBoxes** and other craft-from-container mods | don't run both: two mods counting materials disagree |
-| ✅ **AAA_Crafting** | detected: AAA keeps the crafting window, Alice keeps building from chests |
+| ✅ **AAA_Crafting** | detected: its amount box crafts from chests too, the whole batch reserved at once |
 | ✅ **QoLoLoL ExtendedInventory** | its food, mead, arrow and custom slots are never quick-stacked |
 | 🛡️ **ServerSync / Jotunn mods** | Alice uses neither; a server enforcing vanilla clients refuses *those* mods, not Alice |
 

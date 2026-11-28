@@ -29,7 +29,7 @@ namespace Alice
     {
         public const string ModGuid = "wubarrk.alice";
         public const string ModName = "Alice";
-        public const string ModVersion = "0.13.0";
+        public const string ModVersion = "0.13.1";
 
         internal static AlicePlugin Instance { get; private set; } = null!;
         internal static ManualLogSource Log { get; private set; } = null!;
@@ -295,31 +295,6 @@ namespace Alice
     {
         public static Feature Applied;
 
-        /// <summary>
-        /// What Hello offers the server. Read when the server advertises, i.e. in game, after every plugin has loaded - which is why the
-        /// AAA_Crafting check lives here and not in Awake (BepInEx fills PluginInfos as it loads, so Awake could run before AAA's).
-        /// AzuAntiArthriticCrafting owns the crafting window (its quantity box, its own HaveRequirementItems / SetupRequirement / DoCrafting
-        /// patches), and two mods bending that window's counting would disagree (HANDOFF 3.1 #5). the owner, 2026-11-28: "AAA crafting is for
-        /// items, Alice crafts build pieces from containers" - so with AAA present Alice does not offer crafting from chests at all, and
-        /// building from chests (Player.HaveRequirements(Piece), which AAA never touches) carries on.
-        /// </summary>
-        public static Feature Offered()
-        {
-            Feature offered = Applied;
-            if ((offered & Feature.CraftFromChests) != 0 && AaaCraftingPresent())
-            {
-                offered &= ~Feature.CraftFromChests;
-                if (!_aaaLogged)
-                {
-                    _aaaLogged = true;
-                    AlicePlugin.Log.LogInfo("AAA_Crafting (Azumatt.AzuAntiArthriticCrafting) is installed: it handles the crafting window, so Alice does not offer crafting from chests. Building from chests is unaffected.");
-                }
-            }
-            return offered;
-        }
-
-        private static bool _aaaLogged;
-
-        internal static bool AaaCraftingPresent() => BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("Azumatt.AzuAntiArthriticCrafting");
+        public static Feature Offered() => Applied;
     }
 }
