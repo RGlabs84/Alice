@@ -83,6 +83,10 @@ namespace Alice.Production
             {
                 sb.Append("  [").Append(Name(AliceConfig.ToggleOreKey.Value)).Append("] ").Append(StationText.OreWord(s.Kind));
             }
+            if (StationFill.Patched)
+            {
+                sb.Append("  [Shift+E] fill");
+            }
             return sb.ToString();
         }
 

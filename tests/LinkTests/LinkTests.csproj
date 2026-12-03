@@ -21,6 +21,8 @@
     <Compile Include="..\..\Production\StationLogic.cs" Link="Client\StationLogic.cs" />
     <!-- The escrow arithmetic of crafting and building from chests (no game types): the part where a mistake loses or creates items. -->
     <Compile Include="..\..\Crafting\EscrowMath.cs" Link="Client\EscrowMath.cs" />
+    <!-- Shift+E fill: how much fits, what is used, and who pays only for what arrived. -->
+    <Compile Include="..\..\Production\FillMath.cs" Link="Client\FillMath.cs" />
     <!-- The timing rules around it (how long to wait after a refusal, when to save the character after a craft): also plain data. -->
     <Compile Include="..\..\Crafting\Pacing.cs" Link="Client\Pacing.cs" />
     <!-- The words used for a station's state (hover line and production panel) and the vacuum toast: no game types. -->

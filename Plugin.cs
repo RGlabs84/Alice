@@ -29,7 +29,7 @@ namespace Alice
     {
         public const string ModGuid = "wubarrk.alice";
         public const string ModName = "Alice";
-        public const string ModVersion = "0.13.2";
+        public const string ModVersion = "0.14.0";
 
         internal static AlicePlugin Instance { get; private set; } = null!;
         internal static ManualLogSource Log { get; private set; } = null!;
@@ -62,6 +62,8 @@ namespace Alice
             {
                 AliceFeatures.Applied |= Feature.Production;
             }
+            // Shift+E fill needs no feature of its own on the wire: the game's own station RPCs, plus a CraftReserve for the chest part.
+            StationFill.Patched = AliceConfig.FillOnShiftUse.Value && SafePatch(typeof(StationFillPatches));
             if (AliceConfig.GrowContainerRows.Value && SafePatch(typeof(ContainerRowPatches)))
             {
                 AliceFeatures.Applied |= Feature.ContainerRows;
@@ -183,6 +185,7 @@ namespace Alice
             Guard("link", () => LinkClient.Update(Time.unscaledDeltaTime));
             Guard("craft", CraftSession.Update); // also runs without a link: it cancels a session whose link was lost
             Guard("build", BuildSession.Update);
+            Guard("fill", StationFill.Update); // also runs without a link: a fill already sent is settled from the station's own data
             Guard("escrow", Escrow.Update);
             Guard("save", ProfileSaver.Update); // a save already requested still happens if the link drops in the meantime
             if (LinkClient.Active)
@@ -243,6 +246,7 @@ namespace Alice
                 StationCache.Clear();
                 OpenWatch.Clear();
                 QuickStack.Clear();
+                StationFill.OnLinkLost();
                 CraftSession.OnLinkLost();
                 BuildSession.OnLinkLost();
                 Escrow.OnLinkLost();

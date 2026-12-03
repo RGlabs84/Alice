@@ -22,6 +22,8 @@ namespace Alice
         public static ConfigEntry<KeyboardShortcut> AllOffKey = null!;
         public static ConfigEntry<KeyboardShortcut> AllOnKey = null!;
         public static ConfigEntry<float> BulkRadius = null!;
+        public static ConfigEntry<bool> FillOnShiftUse = null!;
+        public static ConfigEntry<bool> FillFromChests = null!;
 
         public static ConfigEntry<bool> GrowContainerRows = null!;
         public static ConfigEntry<bool> ReliableOpen = null!;
@@ -71,6 +73,10 @@ namespace Alice
                 "Switch the auto-supply back ON for every station within BulkRadius of you. Like the /thumbsup emote this also resets any fuel/ore-by-hand choices to automatic.");
             BulkRadius = cfg.Bind("2 - Production", "BulkRadius", 20f,
                 new ConfigDescription("Metres around you that AllOffKey / AllOnKey reach. The server caps it at its own limit.", new AcceptableValueRange<float>(2f, 100f)));
+            FillOnShiftUse = cfg.Bind("2 - Production", "FillOnShiftUse", true,
+                "Shift+E (the game's Use key with its alternate-place key held) on a smelter's ore or fuel slot, a kiln, windmill, spinning wheel, refinery or fire fills it to the top in one press: from your bag first, then from the chests near you (FillFromChests). Nothing leaves your bag or a chest until the station shows it arrived. Off = Shift+E adds one, as in vanilla. Read at start-up.");
+            FillFromChests = cfg.Bind("2 - Production", "FillFromChests", true,
+                "Let FillOnShiftUse top up from player-built chests near you when your bag runs out. Uses the server's craft-from-chests feature (and Alice's CraftFromChests setting); without it the fill uses your bag only.");
 
             GrowContainerRows = cfg.Bind("3 - Containers", "GrowContainerRows", true,
                 "Size player-built chests and ship cargo holds to the server's row count the moment they load, instead of waiting for the server to park a stack in the bottom row. Needs the server's Container Rows feature.");

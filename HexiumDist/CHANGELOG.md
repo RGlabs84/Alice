@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.14.0 - Fill it up
+
+### Added
+- **Shift+E fills a station to the top in one press.** Look at a smelter's ore or coal slot, a kiln, a windmill, a spinning wheel,
+  an eitr refinery or a fire and press Shift+E: it takes what fits from your bag first, then from the player-built chests near you
+  (the same chests and range as crafting from chests). A short message says what went in and from where.
+  - It fills the slot you are looking at: a smelter's ore slot with ore, its coal slot with coal. A smelter already working through
+    copper is topped up with copper first.
+  - **Nothing is lost if something goes wrong.** Alice sends the items, waits until the station shows them, and only then takes them
+    out of your bag; the chest items are held by the server until then and go back to their chest if the station does not take them.
+  - A station another player is tending works too, as long as their game is running it; otherwise Alice says so and nothing moves.
+  - Chests need the server's craft-from-chests feature and `FillFromChests`; without them the fill uses your bag only.
+  - `FillOnShiftUse` (on by default) switches it off; Shift+E then adds one item, as in the game.
+
 ## 0.13.2 - Every stack counts
 
 ### Changed

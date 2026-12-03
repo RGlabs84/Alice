@@ -3,7 +3,7 @@
 # 🐇 Alice
 
 ![ᚱ ALICE · THE CLIENT IN WONDERLAND](https://img.shields.io/badge/ALICE-THE_CLIENT_IN_WONDERLAND-0891b2?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDdMOCAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzdjMmQ0IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
-![VERSION · 0.13.2](https://img.shields.io/badge/VERSION-0.13.2-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.14.0](https://img.shields.io/badge/VERSION-0.14.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![PC CLIENT · OPTIONAL](https://img.shields.io/badge/PC_CLIENT-OPTIONAL-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | 🧩 **Optional** | 🔥 **H** | 📦 **.** | 🔨 **From chests** |
@@ -20,16 +20,18 @@ Install it or don't: **the world behaves the same either way**, and every player
 
 ---
 
-![ᛞ NEW IN 0.13.2 · EVERY STACK COUNTS](https://img.shields.io/badge/NEW_IN_0.13.2-EVERY_STACK_COUNTS-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.14.0 · FILL IT UP](https://img.shields.io/badge/NEW_IN_0.14.0-FILL_IT_UP-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**Chest stacks the game has marked as cheated count for crafting and building from chests.** The game marks loot from creatures hit with cheated gear, and every stack that loot merges into, so a whole chest of wolf meat could stay grey. Now it turns blue.
+**Shift+E fills a station to the top in one press**, from your bag first and then from the chests near you. No more forty presses of E at the smelter.
 
 | You | It |
 |---|---|
-| 🍖 **keep a "cheated" stack in a chest** | it counts like any other, on a server that allows it |
-| 🛡️ **play on a server that doesn't** | the craft is refused up front and nothing moves |
+| 🔥 **Shift+E on a smelter's ore slot** | tops it up with ore: what it is already smelting first, then anything else it takes |
+| ⚫ **Shift+E on its coal slot, a kiln, a windmill, a fire** | fills that slot, the same way |
+| 📦 **run out in your bag** | the rest comes from your chests (`FillFromChests`) |
+| 🛡️ **something goes wrong** | nothing leaves your bag or a chest until the station shows it arrived |
 
-🔹 Still here: AAA_Crafting's amount box crafts from chests, the whole batch reserved at once · 🔹 Press **`.`** to stack your bag into nearby chests
+🔹 Still here: cheated chest stacks count for crafting and building · 🔹 AAA_Crafting's amount box crafts from chests · 🔹 Press **`.`** to stack your bag into nearby chests
 
 ---
 
@@ -59,6 +61,7 @@ Install it or don't: **the world behaves the same either way**, and every player
 | **Ctrl+H** (`ToggleOreKey`) | its ore only (a kiln's wood) |
 | **Ctrl+Shift+H** · **Ctrl+Shift+J** | every station within **20 m** off · on (`BulkRadius`) |
 | **Ctrl+P** (`ProductionPanelKey`) | **the production panel**: every station within **32 m**, what it last did, and a switch for each half, plus All off / All on / Kilns off / Kilns on |
+| **Shift+E** (`FillOnShiftUse`) | **fill the slot you look at to the top**: your bag first, then nearby chests (`FillFromChests`) |
 
 <details>
 <summary>📖 <b>Read the saga</b> — what the hover line tells you</summary>
@@ -66,6 +69,8 @@ Install it or don't: **the world behaves the same either way**, and every player
 The line says whether the server's auto-supply is feeding that station, which half (fuel, ore) is on, and what it last did: fed, full, no fuel in reach, no ore in reach, waiting for its owner. A kiln takes only wood, so it has just its wood switch, and a fire only its fuel.
 
 A key press means **"make it the opposite of what I am looking at"** and is sent as a set, so two players pressing together, or a slightly stale hover, still end where they meant. Switching a station back on keeps your fuel and ore choices; the area *on* key, like `/thumbsup`, resets them to automatic.
+
+**Shift+E** sends the items the game's own way, as if you pressed E once per item, then waits until the station shows them before it takes anything from your bag; the chest share is held by the server meanwhile, the same as crafting from chests, and goes back to its chest if the station does not take it. On a station another player is tending, it works while their game is running it, and otherwise tells you so and moves nothing.
 
 The production panel (`PanelRadius`) refreshes itself, frees your cursor while it is open, and closes with the same key, with Esc, or when you leave the server. A station further than the server lets you reach is listed but not switchable until you walk closer.
 
@@ -175,6 +180,7 @@ Only how those counters rose since you joined is sent, about once a minute. Kill
 | **H** · **Shift+H** · **Ctrl+H** | the station you look at: all · fuel · ore |
 | **Ctrl+Shift+H** · **Ctrl+Shift+J** | every station around you off · on |
 | **Ctrl+P** | the production panel |
+| **Shift+E** | fill the station you look at, from your bag and nearby chests |
 | **.** | quick stack into nearby chests |
 | **Ctrl+K** | the chest you look at: its vacuum settings |
 
@@ -184,7 +190,7 @@ Only how those counters rose since you joined is sent, about once a minute. Kill
 
 | Without Alice (everyone, every platform) | Decided by the server | With Alice (PC) |
 |---|---|---|
-| fires and smelters fed, chests grown, items vacuumed, `/nonono` and `/thumbsup` | which Alice features are on, their ranges and hold times (Wonderland `20 - Alice Link`) | see and switch stations, full-size chests, chests that open first time, quick stack, build from chests, the vacuum hand-over |
+| fires and smelters fed, chests grown, items vacuumed, `/nonono` and `/thumbsup` | which Alice features are on, their ranges and hold times (Wonderland `20 - Alice Link`) | see, switch and fill stations, full-size chests, chests that open first time, quick stack, build from chests, the vacuum hand-over |
 
 > ⚠️ **Nothing in the left column ever depends on the right one.** Alice's version doesn't have to match anyone's: it works with Wonderland 1.12.0 or newer, and players with and without it share the same world.
 
@@ -216,6 +222,7 @@ Everything here is **yours alone**; nothing changes what the server does. What i
 | 2 - Production | `ToggleStationKey` · `ToggleFuelKey` · `ToggleOreKey` | `H` · `Shift+H` · `Ctrl+H` |
 | 2 - Production | `AllOffKey` · `AllOnKey` · `BulkRadius` | every station around you, **20 m** |
 | 2 - Production | `ProductionPanelKey` · `PanelRadius` | the production panel, **32 m** |
+| 2 - Production | `FillOnShiftUse` · `FillFromChests` | Shift+E fills a station; from chests too |
 | 3 - Containers | `GrowContainerRows` · `ReliableOpen` | full-size chests; the open fallback |
 | 3 - Containers | `QuickStackEnabled` · `QuickStackKey` · `QuickStackRange` · `QuickStackSkipHotbar` | quick stack: on, `.`, **10 m** (capped by the server), hotbar left alone |
 | 4 - Crafting & Building | `CraftFromChests` · `BuildFromChests` | use materials from nearby chests, when the server offers it |

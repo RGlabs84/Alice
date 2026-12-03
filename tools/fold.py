@@ -271,7 +271,8 @@ def forge_readme() -> None:
             break
     if forge is None:
         fail("libs-Tools/readme-forge/forge_readme.py not found beside or above the project")
-    result = subprocess.run([sys.executable, "-I", "-B", str(forge), str(ROOT / "README.src.md"), str(DIST / "README.md"),
+    # -X utf8: the forge prints rune characters; a Windows console or pipe defaults to cp1252 and would fail on them.
+    result = subprocess.run([sys.executable, "-X", "utf8", "-I", "-B", str(forge), str(ROOT / "README.src.md"), str(DIST / "README.md"),
                              "--manifest", str(DIST / "manifest.json"), "--code-root", str(ROOT)], cwd=str(ROOT))
     if result.returncode != 0:
         fail("the README did not forge (see above)")

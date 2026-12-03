@@ -1,6 +1,6 @@
 {
     "name": "Alice",
-    "version_number": "0.13.2",
+    "version_number": "0.14.0",
     "website_url": "https://ravenirongames.com/",
     "description": "Optional PC companion for Wonderland servers: craft and build from nearby chests, a production panel for smelters, kilns and fires, vacuum hand-over and chest settings, bigger chests from the first frame. Does nothing on any other server.",
     "dependencies": [

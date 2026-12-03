@@ -61,6 +61,7 @@ namespace AliceLink.Tests
             KeyPresses();
             Escrow();
             EscrowBatch();
+            Fill();
             Pacing();
             Negotiation();
             Truncation();
@@ -843,6 +844,117 @@ namespace AliceLink.Tests
         {
             Dictionary<string, int> d = stock.ToDictionary(x => x.item, x => x.count);
             return name => d.TryGetValue(name, out int n) ? n : 0;
+        }
+
+        private static string InOrder(IEnumerable<Need> needs) => string.Join(",", needs.Select(n => n.Item + "=" + n.Amount));
+
+        private static void Fill()
+        {
+            Section("Shift+E fill (room, plan, and who pays - the part where a mistake loses items)");
+
+            // Room, exactly as vanilla decides it.
+            Check(FillMath.OreRoom(0, 10) == 10 && FillMath.OreRoom(7, 10) == 3 && FillMath.OreRoom(10, 10) == 0 && FillMath.OreRoom(12, 10) == 0, "ore room: up to m_maxOre, never negative");
+            Check(FillMath.OreRoom(-1, 10) == 10 && FillMath.OreRoom(3, 0) == 0, "ore room: a garbage queue counts as empty, a station without an ore cap takes none");
+            Check(FillMath.SmelterFuelRoom(0f, 10) == 10 && FillMath.SmelterFuelRoom(9f, 10) == 1 && FillMath.SmelterFuelRoom(9.5f, 10) == 0 && FillMath.SmelterFuelRoom(0.5f, 10) == 9,
+                "smelter fuel room: Smelter.OnAddFuel refuses above m_maxFuel - 1");
+            Check(FillMath.SmelterFuelRoom(float.NaN, 10) == 0 && FillMath.SmelterFuelRoom(0f, 0) == 0, "smelter fuel room: NaN or no fuel slot -> nothing");
+            Check(FillMath.FireplaceFuelRoom(0f, 10f) == 10 && FillMath.FireplaceFuelRoom(3.4f, 10f) == 6 && FillMath.FireplaceFuelRoom(9f, 10f) == 1 && FillMath.FireplaceFuelRoom(9.01f, 10f) == 0,
+                "fire fuel room: Fireplace refuses once CeilToInt(fuel) >= m_maxFuel");
+            Check(FillMath.FireplaceFuelRoom(float.NaN, 10f) == 0 && FillMath.FireplaceFuelRoom(0f, 0f) == 0 && FillMath.FireplaceFuelRoom(0f, float.NaN) == 0, "fire fuel room: NaN or no cap -> nothing");
+            bool whole = true;
+            foreach (float start in new[] { 0f, 0.3f, 3.4f, 7.99f, 8.99f, 9f })
+            {
+                int n = FillMath.FireplaceFuelRoom(start, 10f);
+                float f = start;
+                for (int i = 0; i < n; i++)
+                {
+                    float before = f;
+                    f = Math.Clamp(Math.Clamp(f, 0f, 10f) + 1f, 0f, 10f); // Fireplace.RPC_AddFuel
+                    whole &= Math.Abs(f - before - 1f) < 1e-4f;
+                }
+                whole &= (float)Math.Ceiling(f) >= 10f || n == FillMath.MaxUnits; // and then it really is full
+            }
+            Check(whole, "fire fuel room: every unit counted lands whole (none clamped away by the cap), and the fire is full after");
+
+            // The order items are used in.
+            Check(string.Join(",", FillMath.Order(new[] { "copper", "tin", "copper" }, new[] { "tin", "copper", "iron" })) == "copper,tin,iron", "order: what the station is working through first, then its own list, each once");
+            Check(string.Join(",", FillMath.Order(new[] { "junk" }, new[] { "a", "b" })) == "a,b", "order: a queued item the station does not accept is ignored");
+
+            // The plan: bag first, then the chests.
+            string[] ores = { "copper", "tin" };
+            FillMath.Plan plan = FillMath.Make(10, ores, Bag(("copper", 4), ("tin", 2)), Bag(("copper", 20)));
+            Check(InOrder(plan.FromBag) == "copper=4,tin=2" && InOrder(plan.FromChests) == "copper=4" && plan.Total == 10, "plan: the bag first (every accepted item), the chests for the rest");
+            plan = FillMath.Make(5, ores, Bag(("copper", 9)), Bag(("copper", 20)));
+            Check(InOrder(plan.FromBag) == "copper=5" && plan.Chests == 0, "plan: a bag that fills it alone leaves the chests alone");
+            plan = FillMath.Make(10, ores, Bag(("copper", 1)), Bag(("tin", 3)));
+            Check(plan.Total == 4 && InOrder(plan.FromChests) == "tin=3", "plan: never more than the chests appear to hold");
+            plan = FillMath.Make(10, ores, Bag(("copper", -5)), Bag(("tin", -1)));
+            Check(plan.Total == 0, "plan: nothing anywhere (or nonsense counts) -> nothing planned");
+            Check(FillMath.Make(0, ores, Bag(("copper", 5)), Bag()).Total == 0, "plan: a full station plans nothing");
+
+            // What is sent when the room changed while the server was reserving.
+            plan = FillMath.Make(10, ores, Bag(("copper", 4), ("tin", 2)), Bag(("copper", 20)));
+            Check(FillMath.Fit(plan, 10, out List<Need> bag) && InOrder(bag) == "copper=4,tin=2", "fit: room unchanged -> everything");
+            Check(FillMath.Fit(plan, 7, out bag) && InOrder(bag) == "copper=3", "fit: less room -> the reservation whole, the bag trimmed from the end");
+            Check(!FillMath.Fit(plan, 3, out bag) && InOrder(bag) == "copper=3", "fit: no room for the whole reservation -> it goes back, the bag fills the room");
+            Check(!FillMath.Fit(plan, 0, out bag) && bag.Count == 0, "fit: full meanwhile -> nothing is sent");
+            Check(InOrder(FillMath.FirstUnits(new[] { new Need("a", 5), new Need("b", 3) }, 6)) == "a=5,b=1", "first units: the first units, in send order");
+
+            // Who pays. Chest units are sent first.
+            FillMath.Settle(4, 6, 10, out bool commit, out int remove);
+            Check(commit && remove == 6, "settle: all 10 arrived -> the reservation is committed and 6 leave the bag");
+            FillMath.Settle(4, 6, 0, out commit, out remove);
+            Check(!commit && remove == 0, "settle: nothing arrived -> nothing is paid (the reservation goes back to the chests)");
+            FillMath.Settle(4, 6, 3, out commit, out remove);
+            Check(!commit && remove == 0, "settle: 3 of the 4 chest units arrived -> the reservation goes back (3 duplicated), the bag pays nothing");
+            FillMath.Settle(4, 6, 7, out commit, out remove);
+            Check(commit && remove == 3, "settle: 7 arrived -> the 4 chest units and the first 3 bag units are paid");
+            FillMath.Settle(4, 6, 12, out commit, out remove);
+            Check(commit && remove == 6, "settle: someone else fed it too -> never pay for more than was sent");
+            FillMath.Settle(4, 6, -2, out commit, out remove);
+            Check(!commit && remove == 0, "settle: the station used some up meanwhile -> nothing paid (a duplicate, never a loss)");
+            FillMath.Settle(0, 5, 5, out commit, out remove);
+            Check(!commit && remove == 5, "settle: a bag-only fill pays the bag");
+            bool neverOverpays = true;
+            bool paysWhenAllArrive = true;
+            for (int c = 0; c <= 6; c++)
+            {
+                for (int b = 0; b <= 6; b++)
+                {
+                    for (int landed = -3; landed <= 15; landed++)
+                    {
+                        FillMath.Settle(c, b, landed, out commit, out remove);
+                        int paid = (commit ? c : 0) + remove;
+                        int arrived = Math.Max(0, Math.Min(landed, c + b));
+                        neverOverpays &= paid <= arrived && remove >= 0 && remove <= b && (!commit || c > 0);
+                        if (landed >= c + b)
+                        {
+                            paysWhenAllArrive &= remove == b && commit == (c > 0);
+                        }
+                    }
+                }
+            }
+            Check(neverOverpays, "settle, 7 x 7 x 19 cases: the bag and the chests together never pay for more units than arrived");
+            Check(paysWhenAllArrive, "settle, same cases: when everything arrived, everything is paid (no needless duplicates)");
+
+            // Counting what arrived.
+            Check(FillMath.LandedOre(3, 10) == 7 && FillMath.LandedOre(5, 4) == -1, "landed ore: the queue's change");
+            Check(FillMath.LandedFuel(2f, 7f) == 5 && FillMath.LandedFuel(2f, 6.99f) == 5, "landed fuel: a fire burning a little while Alice watches still counts every unit");
+            Check(FillMath.LandedFuel(2f, 6.4f) == 4 && FillMath.LandedFuel(5f, 4.9f) == 0, "landed fuel: a missing unit is never rounded into an arrived one");
+            Check(FillMath.LandedFuel(float.NaN, 3f) == 0 && FillMath.LandedFuel(0f, float.PositiveInfinity) == 0, "landed fuel: NaN or infinity -> nothing arrived");
+
+            // Is the owner's game ticking the station?
+            long now = 638_000_000_000_000_000L;
+            long second = TimeSpan.TicksPerSecond;
+            Check(FillMath.OwnerTicking(now - 2 * second, now, 4.0) && !FillMath.OwnerTicking(now - 5 * second, now, 4.0), "owner ticking: a stamp younger than the limit, not older");
+            Check(!FillMath.OwnerTicking(0L, now, 4.0) && FillMath.OwnerTicking(now + 3 * second, now, 4.0) && !FillMath.OwnerTicking(now + 10 * second, now, 4.0),
+                "owner ticking: no stamp -> no; a few seconds of clock skew -> yes; a stamp from the far future -> no");
+
+            // The toast.
+            Check(FillMath.Added("Smelter", new[] { ("Copper ore", 4) }, 4, 0, false) == "Smelter: +4 Copper ore (from your bag)", "toast: bag only");
+            Check(FillMath.Added("Smelter", new[] { ("Copper ore", 10) }, 4, 6, true) == "Smelter: +10 Copper ore (4 from your bag, 6 from chests) - full", "toast: bag and chests, now full");
+            Check(FillMath.Added("Kiln", new[] { ("Wood", 6), ("Fine wood", 2) }, 0, 8, false) == "Kiln: +6 Wood, +2 Fine wood (from chests)", "toast: two items, chests only");
+            Check(FillMath.Added("Fire", new (string, int)[0], 0, 0, false) == "Fire: nothing added", "toast: nothing");
         }
 
         private static void EscrowBatch()
