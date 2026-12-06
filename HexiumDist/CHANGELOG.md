@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.14.1 - The menus know
+
+### Fixed
+- **The crafting list and the build menu now show what your chests make possible.** Until now a recipe or piece that your bag could
+  not pay for was greyed out in the list even when the chests near you covered the rest: it worked when you clicked it, but nothing
+  told you so.
+  - **Crafting list:** a recipe your bag plus the nearby chests can pay for is listed as craftable, up among the craftable ones, with
+    its name in the blue of the requirement numbers. Upgrades too.
+  - **Build menu:** a piece your bag plus the nearby chests can pay for has a lit icon instead of a greyed one.
+  - A hovered piece's numbers now count everything the hammer has set aside, so a lit icon and its blue numbers always agree.
+  - After a craft paid from your bag, the list no longer forgets the chests until you switch tabs.
+- A menu entry is a picture, not a promise: nothing is set aside until you pick the piece or press craft. If the chests changed in
+  between, Alice says so and nothing is used, as before.
+- `ShowChestsInMenus` (on by default) switches it off; the lists then show what your bag alone covers. Crafting and building from
+  chests work the same either way.
+
 ## 0.14.0 - Fill it up
 
 ### Added

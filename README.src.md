@@ -26,18 +26,17 @@ Install it or don't: **the world behaves the same either way**, and every player
 
 ---
 
-{{rune ᛞ | NEW IN {{version}} | FILL IT UP | 8b1e1e}}
+{{rune ᛞ | NEW IN {{version}} | THE MENUS KNOW | 8b1e1e}}
 
-**Shift+E fills a station to the top in one press**, from your bag first and then from the chests near you. No more forty presses of E at the smelter.
+**The crafting list and the build menu now show what your chests make possible**, instead of greying it out and letting you find out by clicking ({{key ShowChestsInMenus}}).
 
 | You | It |
 |---|---|
-| 🔥 **Shift+E on a smelter's ore slot** | tops it up with ore: what it is already smelting first, then anything else it takes |
-| ⚫ **Shift+E on its coal slot, a kiln, a windmill, a fire** | fills that slot, the same way |
-| 📦 **run out in your bag** | the rest comes from your chests ({{key FillFromChests}}) |
-| 🛡️ **something goes wrong** | nothing leaves your bag or a chest until the station shows it arrived |
+| 🧰 **open a workbench** | recipes your bag plus the nearby chests can pay for are listed as craftable, up among the craftable ones, their names **in blue** |
+| 🔨 **open the build menu** | pieces your bag plus the nearby chests can pay for have a lit icon, not a greyed one |
+| 👆 **hover a piece** | its numbers count everything nearby, so a lit icon and its blue numbers agree |
 
-🔹 Still here: cheated chest stacks count for crafting and building · 🔹 AAA_Crafting's amount box crafts from chests · 🔹 Press **`.`** to stack your bag into nearby chests
+🔹 Still here: **Shift+E** fills a station to the top, from your bag and then your chests · 🔹 cheated chest stacks count for crafting and building · 🔹 AAA_Crafting's amount box crafts from chests · 🔹 Press **`.`** to stack your bag into nearby chests
 
 ---
 
@@ -113,6 +112,7 @@ The production panel ({{key PanelRadius}}) refreshes itself, frees your cursor w
 
 | You | It |
 |---|---|
+| 📜 **open the build menu or a crafting list** | what your bag plus the chests can pay for is shown as makeable ({{key ShowChestsInMenus}}) |
 | 🔨 **hold a piece with the hammer** | the server sets aside one placement's missing materials, so placing stays instant |
 | 🔁 **change piece or put the hammer away** | they go straight back to the chests |
 | 🧰 **craft at a workbench** ({{key CraftFromChests}}) | the same for crafting and upgrading, when the server offers it, AAA_Crafting batches included |
@@ -122,6 +122,8 @@ The production panel ({{key PanelRadius}}) refreshes itself, frees your cursor w
 <summary>📖 <b>Read the saga</b> — nothing is added to your bag, ever</summary>
 
 **Nothing is added to your inventory.** While you hold a piece, or when you start a craft, the server holds the missing materials for you. When the game takes the materials, Alice takes only your bag's share; the rest is settled with the server. Cancel, change piece, close the window or lose the connection, and they go back to the chests. A placement or craft only goes ahead if your bag plus what the server holds really covers the cost.
+
+**The menus show it, the server decides it.** A lit icon or a blue recipe name means "your bag plus the chests near you appear to cover this" at the moment the menu was drawn: when you opened it, changed tab, or finished a craft. A chest that is open, yours or anyone's, is not counted until it is closed. Nothing is set aside for a menu entry; the materials are only held once you pick the piece or press craft, and if someone emptied the chest in between, Alice says so and nothing is used.
 
 **How long the server holds a craft's materials is the server's setting** (`AliceLinkEscrowSeconds`). A craft that would take longer, such as a high-quality upgrade, is declined up front with the numbers.
 
@@ -232,6 +234,7 @@ Everything here is **yours alone**; nothing changes what the server does. What i
 | 3 - Containers | {{key GrowContainerRows}} · {{key ReliableOpen}} | full-size chests; the open fallback |
 | 3 - Containers | {{key QuickStackEnabled}} · {{key QuickStackKey}} · {{key QuickStackRange}} · {{key QuickStackSkipHotbar}} | quick stack: on, `.`, **{{gen stack_range}}** (capped by the server), hotbar left alone |
 | 4 - Crafting & Building | {{key CraftFromChests}} · {{key BuildFromChests}} | use materials from nearby chests, when the server offers it |
+| 4 - Crafting & Building | {{key ShowChestsInMenus}} | the crafting list and the build menu show what the chests make possible |
 | 4 - Crafting & Building | {{key SaveAfterChestCraft}} | save after a craft that used chest materials |
 | 5 - Interface | {{key PanelScale}} | the size of Alice's windows |
 | 6 - Vacuum | {{key VacuumCooperation}} · {{key VacuumNudge}} · {{key VacuumToasts}} | the hand-over, the nudge, the "+12 Wood" message |

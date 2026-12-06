@@ -29,7 +29,7 @@ namespace Alice
     {
         public const string ModGuid = "wubarrk.alice";
         public const string ModName = "Alice";
-        public const string ModVersion = "0.14.0";
+        public const string ModVersion = "0.14.1";
 
         internal static AlicePlugin Instance { get; private set; } = null!;
         internal static ManualLogSource Log { get; private set; } = null!;
@@ -79,10 +79,29 @@ namespace Alice
             if (escrow && AliceConfig.CraftFromChests.Value && SafePatch(typeof(CraftPatches)))
             {
                 AliceFeatures.Applied |= Feature.CraftFromChests;
+                // The recipe list showing what the chests make possible: drawing only, so a failure here costs the list's colours and nothing else.
+                if (AliceConfig.ShowChestsInMenus.Value && !SafePatch(typeof(CraftMenuPatches)))
+                {
+                    Log.LogWarning("The crafting list could not be hooked: recipes the chests would pay for stay greyed in the list. Crafting from chests itself is unaffected.");
+                }
             }
             if (escrow && AliceConfig.BuildFromChests.Value && SafePatch(typeof(BuildPatches)))
             {
                 AliceFeatures.Applied |= Feature.BuildFromChests;
+                // The same for the build menu's icons; the old icon grid is hooked separately so that losing one does not lose the other.
+                if (AliceConfig.ShowChestsInMenus.Value)
+                {
+                    bool menu = SafePatch(typeof(BuildMenuPatches));
+                    bool grid = SafePatch(typeof(BuildListPatches));
+                    if (!menu)
+                    {
+                        Log.LogWarning("The build menu could not be hooked: pieces the chests would pay for stay greyed in the menu. Building from chests itself is unaffected.");
+                    }
+                    else if (!grid && AliceConfig.VerboseLogging.Value)
+                    {
+                        Log.LogInfo("The HUD's old piece grid could not be hooked (the build menu itself is).");
+                    }
+                }
             }
 
             // Alice's own windows (the production panel, the chest settings) need the shared UI plumbing that frees the cursor and stops the game reading input

@@ -34,6 +34,7 @@ namespace Alice
 
         public static ConfigEntry<bool> CraftFromChests = null!;
         public static ConfigEntry<bool> BuildFromChests = null!;
+        public static ConfigEntry<bool> ShowChestsInMenus = null!;
         public static ConfigEntry<bool> SaveAfterChestCraft = null!;
 
         public static ConfigEntry<KeyboardShortcut> ProductionPanelKey = null!;
@@ -95,6 +96,8 @@ namespace Alice
                 "Let crafting and upgrading use materials from player-built chests near the crafting station. The server holds the materials for you while the craft runs and gives them back if it does not finish; nothing is ever added to your inventory. Needs the server's craft-from-chests feature. Blue requirement numbers mean 'will come from chests'.");
             BuildFromChests = cfg.Bind("4 - Crafting & Building", "BuildFromChests", true,
                 "Let building use materials from player-built chests near you. While a piece is selected the server holds one placement's missing materials for you, so placing stays instant; nothing is ever added to your inventory, and the hold is returned when you change piece or put the hammer away. Needs the server's build-from-chests feature.");
+            ShowChestsInMenus = cfg.Bind("4 - Crafting & Building", "ShowChestsInMenus", true,
+                "Show in the menus what your chests make possible. In the crafting list, a recipe your bag cannot pay for but your bag plus the nearby chests can is listed as craftable (among the craftable ones, its name in blue) instead of greyed out; in the build menu such a piece's icon is drawn as buildable. Display only: what you can actually craft and build from chests is the same either way. Off = the lists show what your bag alone covers. Read at start-up.");
             SaveAfterChestCraft = cfg.Bind("4 - Crafting & Building", "SaveAfterChestCraft", true,
                 "After a craft that used chest materials, ask Valheim to save your character a few seconds later (never more often than every 20 seconds). The chests change the moment you craft, but your character is only written to disk when the game autosaves (every 30 minutes); without this, a game crash in between would leave the chests short while your character forgets the craft. Costs one ordinary save - the same one the game's autosave makes. Turn it off if you would rather not.");
 

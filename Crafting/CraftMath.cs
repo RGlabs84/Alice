@@ -101,9 +101,29 @@ namespace Alice.Crafting
             return true;
         }
 
+        /// <summary>Whether a material in this requirement set stacks (max stack above 1): the only kind the server takes from a chest.</summary>
+        public static bool Stackable(Piece.Requirement[] requirements, string sharedName)
+        {
+            bool found = false;
+            foreach (Piece.Requirement req in requirements)
+            {
+                if (req.m_resItem == null || NameOf(req) != sharedName)
+                {
+                    continue;
+                }
+                if (req.m_resItem.m_itemData.m_shared.m_maxStackSize <= 1)
+                {
+                    return false;
+                }
+                found = true;
+            }
+            return found;
+        }
+
         /// <summary>
-        /// For the craft button's availability, once vanilla has said the bag alone is not enough: true when the chests appear to hold exactly what is
-        /// missing. ADVISORY: no item moves because of this answer - the server's reservation at press time is the authority.
+        /// For the craft button's availability and the recipe list, once vanilla has said the bag alone is not enough: true when the chests appear
+        /// to hold exactly what is missing (MenuMath.Shows). ADVISORY: no item moves because of this answer - the server's reservation at press
+        /// time is the authority.
         /// </summary>
         public static bool ChestsMakeUpTheDifference(Player player, Recipe recipe, int quality, int amount)
         {
@@ -111,8 +131,26 @@ namespace Alice.Crafting
             {
                 return false; // OnlyOne recipes stay vanilla: their requirement logic throws when nothing matches
             }
-            List<Need> lack = EscrowMath.Shortfall(RequiredNeeds(player, recipe.m_resources, quality, amount), Bag(player));
-            return lack.Count > 0 && ChestsAppearToCover(lack, recipe.m_resources, ChestStock.CenterFor(player, player.GetCurrentCraftingStation()));
+            Piece.Requirement[] rows = recipe.m_resources;
+            Vector3 center = ChestStock.CenterFor(player, player.GetCurrentCraftingStation());
+            return MenuMath.Shows(RequiredNeeds(player, rows, quality, amount), Bag(player), name => ChestStock.Count(name, center), name => Stackable(rows, name), AliceLink.CraftNeed.MaxLines);
+        }
+
+        /// <summary>
+        /// For the build menu's icons, once vanilla has said the bag alone is not enough: true when the bag plus the chests near the player would
+        /// pay for one placement. What the hammer's own reservations already hold counts as "in the chests" here (BuildSession.HeldTotal): it left
+        /// the chests for the piece in hand and goes back the moment another piece is picked. ADVISORY and for drawing only: a placement itself
+        /// needs a granted reservation (BuildSession.TryCover).
+        /// </summary>
+        public static bool ChestsWouldCoverPiece(Player player, Piece piece)
+        {
+            Piece.Requirement[] rows = piece.m_resources;
+            if (rows == null)
+            {
+                return false;
+            }
+            Vector3 center = player.transform.position;
+            return MenuMath.Shows(PieceNeeds(piece), Bag(player), name => ChestStock.Count(name, center) + BuildSession.HeldTotal(name), name => Stackable(rows, name), AliceLink.CraftNeed.MaxLines);
         }
 
         /// <summary>Cheat or world-modifier crafting that needs no materials at all: Alice has nothing to add.</summary>

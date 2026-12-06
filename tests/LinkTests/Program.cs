@@ -61,6 +61,7 @@ namespace AliceLink.Tests
             KeyPresses();
             Escrow();
             EscrowBatch();
+            Menus();
             Fill();
             Pacing();
             Negotiation();
@@ -1124,6 +1125,121 @@ namespace AliceLink.Tests
             Check(!EscrowMath.TakenMatches(new[] { Echo("wood", 7) }, new[] { new Need("wood", 6) }), "the server took MORE: refuse (the excess would be lost on commit)");
             Check(!EscrowMath.TakenMatches(new[] { Echo("wood", 6), Echo("stone", 1) }, new[] { new Need("wood", 6) }), "an item that was never asked for: refuse");
             Check(!EscrowMath.TakenMatches(new[] { Echo("wood", 6) }, new[] { new Need("wood", 6), new Need("nails", 4) }), "an item missing from the echo: refuse");
+        }
+
+        private static void Menus()
+        {
+            Section("menus (what the crafting list and the build menu show as makeable from chests)");
+            Need[] wood10 = { new Need("wood", 10) };
+            Need[] woodAndNails = { new Need("wood", 10), new Need("nails", 4) };
+            Func<string, bool> stacks = _ => true;
+            const int lines = 32;
+
+            Check(MenuMath.Shows(wood10, Bag(("wood", 4)), Bag(("wood", 6)), stacks, lines), "need 10, bag 4, chests 6: shown as makeable");
+            Check(MenuMath.Shows(wood10, Bag(), Bag(("wood", 10)), stacks, lines), "an empty bag and chests that hold it all: shown");
+            Check(!MenuMath.Shows(wood10, Bag(("wood", 4)), Bag(("wood", 5)), stacks, lines), "need 10, bag 4, chests 5: one short, not shown");
+            Check(!MenuMath.Shows(wood10, Bag(("wood", 10)), Bag(("wood", 99)), stacks, lines), "the bag pays alone: nothing for the chests to add (vanilla's own yes stands)");
+            Check(!MenuMath.Shows(wood10, Bag(("wood", 4)), Bag(), stacks, lines), "no chests: not shown");
+            Check(MenuMath.Shows(woodAndNails, Bag(("wood", 10)), Bag(("nails", 4)), stacks, lines), "only the missing item has to be in the chests");
+            Check(!MenuMath.Shows(woodAndNails, Bag(("wood", 4)), Bag(("wood", 6)), stacks, lines), "one missing item covered, the other not: not shown");
+            Check(MenuMath.Shows(woodAndNails, Bag(("wood", 4), ("nails", 1)), Bag(("wood", 6), ("nails", 3)), stacks, lines), "both missing items covered to the unit: shown");
+            Check(!MenuMath.Shows(woodAndNails, Bag(("wood", 4), ("nails", 1)), Bag(("wood", 6), ("nails", 2)), stacks, lines), "the second item one short: not shown");
+            Check(!MenuMath.Shows(new[] { new Need("wood", 10), new Need("sword", 1) }, Bag(("wood", 10)), Bag(("sword", 5)), n => n != "sword", lines),
+                "a missing item that does not stack is never taken from a chest: not shown, whatever the chests hold");
+            Check(MenuMath.Shows(new[] { new Need("wood", 10), new Need("sword", 1) }, Bag(("sword", 1)), Bag(("wood", 10)), n => n != "sword", lines),
+                "an unstackable item the BAG already holds does not stand in the way");
+            Check(MenuMath.Shows(new[] { new Need("wood", 3), new Need("wood", 4) }, Bag(("wood", 5)), Bag(("wood", 2)), stacks, lines)
+                && !MenuMath.Shows(new[] { new Need("wood", 3), new Need("wood", 4) }, Bag(("wood", 5)), Bag(("wood", 1)), stacks, lines), "an item listed twice is summed first");
+            Check(!MenuMath.Shows(new Need[0], Bag(), Bag(("wood", 9)), stacks, lines) && !MenuMath.Shows(new[] { new Need("wood", 0), new Need("stone", -3) }, Bag(), Bag(("wood", 9)), stacks, lines),
+                "no requirement, or only zero and negative rows: nothing to show");
+
+            // The reservation's limits are the menu's limits: it must not promise what Escrow.Reserve would refuse to ask for.
+            Need[] three = { new Need("a", 1), new Need("b", 1), new Need("c", 1) };
+            Check(MenuMath.Shows(three, Bag(), Bag(("a", 1), ("b", 1), ("c", 1)), stacks, 3) && !MenuMath.Shows(three, Bag(), Bag(("a", 1), ("b", 1), ("c", 1)), stacks, 2),
+                "more missing items than a reservation has lines: not shown");
+            Check(MenuMath.Shows(three, Bag(("a", 1)), Bag(("b", 1), ("c", 1)), stacks, 2), "the line limit counts MISSING items, not requirement rows");
+            Check(MenuMath.Shows(new[] { new Need("wood", MenuMath.MaxAmount) }, Bag(), Bag(("wood", MenuMath.MaxAmount)), stacks, lines)
+                && !MenuMath.Shows(new[] { new Need("wood", MenuMath.MaxAmount + 1) }, Bag(), Bag(("wood", MenuMath.MaxAmount + 1)), stacks, lines),
+                "a missing amount above 65535 cannot be asked for on the wire: not shown");
+            Check(MenuMath.Shows(new[] { new Need("wood", MenuMath.MaxAmount + 5) }, Bag(("wood", 5)), Bag(("wood", MenuMath.MaxAmount)), stacks, lines), "the amount limit is on what is MISSING, not on the cost");
+
+            // Over every state of one item: shown exactly when the bag is short and bag + chests reach the cost. And whatever is shown is
+            // something a granted reservation pays to the unit - reserving the shortfall makes the consumption's own rule (BagShare) accept.
+            bool exact = true;
+            bool payable = true;
+            int cases = 0;
+            for (int need = 1; need <= 12; need++)
+            {
+                for (int inBag = 0; inBag <= 14; inBag++)
+                {
+                    for (int inChests = 0; inChests <= 14; inChests++)
+                    {
+                        Need[] req = { new Need("x", need) };
+                        bool shown = MenuMath.Shows(req, Bag(("x", inBag)), Bag(("x", inChests)), stacks, lines);
+                        exact &= shown == (inBag < need && inBag + inChests >= need);
+                        if (shown)
+                        {
+                            List<Need> lack = EscrowMath.Shortfall(req, Bag(("x", inBag)));
+                            Dictionary<string, int> reserved = EscrowMath.Total(lack);
+                            payable &= reserved["x"] <= inChests
+                                && EscrowMath.BagShare(req, reserved, Bag(("x", inBag)), out List<Need> fromBag)
+                                && fromBag.Sum(n => n.Amount) + reserved["x"] == need;
+                        }
+                        cases++;
+                    }
+                }
+            }
+            Check(exact, $"one item over {cases} states: shown exactly when the bag is short and bag + chests reach the cost");
+            Check(payable, "whatever is shown, reserving its shortfall fits the chests and pays the cost to the unit");
+
+            // Two items: shown exactly when at least one is short and every short one is covered.
+            bool exactTwo = true;
+            cases = 0;
+            for (int bagX = 0; bagX <= 5; bagX++)
+            {
+                for (int bagY = 0; bagY <= 4; bagY++)
+                {
+                    for (int chestX = 0; chestX <= 5; chestX++)
+                    {
+                        for (int chestY = 0; chestY <= 4; chestY++)
+                        {
+                            Need[] req = { new Need("x", 4), new Need("y", 3) };
+                            bool shortX = bagX < 4, shortY = bagY < 3;
+                            bool expected = (shortX || shortY) && (!shortX || bagX + chestX >= 4) && (!shortY || bagY + chestY >= 3);
+                            exactTwo &= MenuMath.Shows(req, Bag(("x", bagX), ("y", bagY)), Bag(("x", chestX), ("y", chestY)), stacks, lines) == expected;
+                            cases++;
+                        }
+                    }
+                }
+            }
+            Check(exactTwo, $"two items over {cases} states: shown exactly when something is short and every short item is covered");
+
+            // The scope that keeps the chests' answer to drawing: open only between Enter and Exit, and only in the frame it was opened in.
+            MenuScope scope = new MenuScope();
+            Check(!scope.Open(0) && !scope.Open(7), "a scope starts closed");
+            scope.Enter(7);
+            Check(scope.Open(7), "open after Enter, in that frame");
+            Check(!scope.Open(8) && !scope.Open(6), "not open in any other frame");
+            scope.Exit();
+            Check(!scope.Open(7), "closed after Exit");
+            scope.Enter(9);
+            scope.Enter(9);
+            scope.Exit();
+            Check(scope.Open(9), "nested: still open after the inner Exit");
+            scope.Exit();
+            Check(!scope.Open(9), "nested: closed after the outer Exit");
+            scope.Exit();
+            scope.Exit();
+            scope.Enter(10);
+            Check(scope.Open(10), "an Exit with nothing open is harmless: the next Enter still opens");
+            scope.Exit();
+            Check(!scope.Open(10), "and its Exit still closes (no debt carried)");
+            MenuScope leaked = new MenuScope();
+            leaked.Enter(20); // never exited
+            Check(!leaked.Open(21), "a scope left open is not open in the next frame");
+            leaked.Enter(21);
+            leaked.Exit();
+            Check(!leaked.Open(21), "and the next frame's Enter starts from nothing: one Exit closes it");
         }
 
         private static void Pacing()

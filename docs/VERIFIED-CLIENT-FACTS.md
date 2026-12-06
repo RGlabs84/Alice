@@ -181,3 +181,46 @@ something the code reading did not (or could not) tell, or that turned out diffe
   stats report 24 s with `BarrkBotReportMinSeconds = 30`. [L]
 - **Stats.** `PlayerStatType.CraftsOrUpgrades` rose by exactly the crafts made and `Builds` by exactly the pieces placed; the server's `barrkbot_wonderland_reported.json` row
   matched both to the unit, carried the top skill ("Crafting 1"), and was gone ten seconds after the player's "no". [L]
+
+## 10. What the menus ask before they draw (Valheim 1.0.32, read 2026-12-06 for Alice 0.14.1)
+
+Paths are in `libs-Tools/Decompiled_1.0.32/assembly_valheim/`. Everything in this section is [C] from the C# decompile; none of it was seen in a running game.
+
+- **The crafting list is drawn from one answer per recipe, taken when the list is built.** `InventoryGui.UpdateRecipeList` (`InventoryGui.cs:1166`) calls
+  `Player.HaveRequirements(recipe, discover: false, 1)` per recipe on the craft tab (`:1181`) and `(..., tempItem.m_quality + 1)` per owned item on the upgrade tab (`:1222`), and
+  passes it to `AddRecipeToList(player, recipe, item, canCraft)` (`:1352`). `canCraft == false` greys the icon (`new Color(1, 0, 1, 0)`, `:1360`) and the name
+  (`0.66` grey, `:1368`); it is stored in the private struct `RecipeDataPair.CanCraft` (`:18-35`), whose only reader is the sort (`byCraftable`, `:1330`): craftable entries first.
+- **The list is rebuilt only by `UpdateCraftingPanel`** (`:1122`): from `Show` via `SetupCrafting` (`:1058`, `:1117`), after a drop outside (`:872`), after an item is placed in a
+  grid (`:954`), at the end of `DoCrafting` (`:1930`), after a repair (`:2131`) and on either tab press (`:2583`, `:2591`). Not on a timer, and not when a chest changes.
+- **`InventoryGui.IsVisible()` is false while the list is first built.** `IsVisible()` is `m_hiddenFrames <= 1` (`:1031-1038`); `Update` raises `m_hiddenFrames` every frame the
+  window is hidden (`:518`); `Show` calls `SetupCrafting()` at `:1058` and only then sets `m_hiddenFrames = 0` at `:1061`. A patch that answers only when `IsVisible()` therefore
+  answers the craft button (`UpdateRecipe`, every visible frame, `:1572`) and not the list built on opening. This was Alice's bug until 0.14.1.
+- **The list rebuilt after a craft runs inside `DoCrafting`** (`:1930`), after vanilla's re-check (`:1807`) and the consumption (`:1927`).
+- **The build menu is `BuildUi`** (`Hud.m_buildUi`, opened by `Hud.TogglePieceSelection` -> `BuildUi.OpenBuildMenu`, `Hud.cs:1412-1423`, `BuildUi.cs:649`). Each piece is a
+  `BuildUiPieceButton`; its icon is coloured in `UpdateRequirements()` (`BuildUiPieceButton.cs:104-108`): white when `Player.HaveRequirements(Piece, RequirementMode.CanBuild)`,
+  else `s_desaturated` (`new Color(1, 1, 0, 0.75)`). `UpdateRequirements` has ONE caller, `Setup` (`:82-91`), which `BuildUi.UpdatePieceButtons` (`BuildUi.cs:388-431`) calls
+  per button when it builds the button list: on opening, on a tab, tag or search change, and when the count of available pieces changes (`BuildUi.Update`, `:193`). Not per frame.
+- **The HUD still keeps the old 15 x 6 icon grid** (`Hud.UpdatePieceList`, `Hud.cs:1210`, run while the build menu is open, `:1458`): `UpdatePieceBuildStatus` (`:1374`, one icon
+  per frame) and `UpdatePieceBuildStatusAll` (`:1393`) colour its icons from the same `HaveRequirements(piece, CanBuild)`, unavailable = `s_colorRedBlueZeroAlpha` (`:360`).
+  Whether that grid is still on screen in 1.0.32 was not established; Alice hooks both.
+- **The icon colours are not ordinary tints** (two different "unavailable" colours with odd channels and alphas: the icon material reads the channels). Alice therefore never
+  sets an icon colour of its own; it only changes vanilla's answer, so vanilla picks white.
+- **`Player.HaveRequirements(Piece, CanBuild)` has exactly four callers**: the three icon methods above and the click, `Player.UpdatePlacement` (`Player.cs:1390`). The click must
+  stay exact (bag, or bag + a granted reservation): `PlacePiece` consumes afterwards, and a yes with no reservation behind it would place the piece for the bag's part only.
+  `PieceTable.UpdateAvailable` asks `CanAlmostBuild` only when `hideUnavailable`, which `Player.UpdateAvailablePiecesList` always passes as `false` (`Player.cs:5409`, the constant at `:298`):
+  no piece is ever hidden for lack of materials.
+- **What is listed at all is progression, not materials.** A recipe is in the list when it is known and its station is at hand (`Player.GetAvailableRecipes`, `Player.cs:5585-5610`); a
+  piece when it is in `m_knownRecipes`. Both are learned from materials the player has picked up (`m_knownMaterial`, `UpdateKnownRecipesList`, `:5369`). A material that has only ever
+  sat in a chest teaches nothing, so Alice neither lists nor crafts such a recipe.
+
+## 11. Seen in a running game, 2026-12-06 (Alice 0.14.1, Valheim 1.0.32, the live-test rig on Windows; [L] = seen live)
+
+Runs `20261206-062001` (with Wonderland 1.12.11), `-064415`, `-064752` and `-065417` under `%USERPROFILE%/valheim-testbed/autotest-alice/runs/`. A headless client: what the game was told and what it set, not pixels.
+
+- **The crafting list as `InventoryGui.Show` builds it shows a chest-covered recipe as craftable**: `RecipeDataPair.CanCraft` true, the name in Alice's blue, no uncraftable entry above it, the craft button live. One short in the chests: `CanCraft` false, the game's grey, button dead. The bag paying alone: white. [L]
+- **The list rebuilt from inside `DoCrafting`** (after a craft the bag paid for, no reservation) shows the chests too: at that moment the list scope is open, `CraftSession.InDoCrafting` is true, the bag holds 0 of each material and the entry is craftable and blue. The same after a press on the Craft tab and after closing and reopening. [L]
+- **The build menu opens on a headless client** (`BuildUi.OpenBuildMenu`, 53 piece buttons). With an empty bag and wood only in chests, a wood piece's `BuildUiPieceButton.m_icon.color` is white; a piece needing stone keeps `s_desaturated`. `Player.HaveRequirements(piece, CanBuild)` asked from outside the menu's drawing code stays false for a piece nothing is reserved for, before and after the menu draws. The old HUD grid holds 90 icons for the 30 pieces of the current category. [L]
+- **A chest this client owns answers the press inside `Container.Interact`**: `InvokeRPC("RPC_RequestOpen")` to oneself runs at once, `RPC_OpenResponse` and `InventoryGui.Show(container)` included, before `Interact` returns. A Harmony POSTFIX on `Interact` therefore runs after the answer. Alice's `OpenWatch.Begin` is such a postfix, so its `Responded` flag is never set for an owned chest; the watch ends only when a later `Update` sees the container window open. [L]
+- **So a chest opened and closed within one frame is reopened by Alice 0.6 s later** ("the chest became ours after the press went unanswered; repeating the open"). A player cannot do that by hand; the rig's step K03 did, until it was changed to leave the chest open for five frames. Not fixed in 0.14.1 (out of scope); the fix would be to start the watch in a prefix. [L]
+- **`InventoryGui.Show(null)` (a workbench) while a container window is open drops the container without `SetInUse(false)`**: `m_currentContainer = container` at `InventoryGui.cs:1060` simply overwrites it. Vanilla cannot reach this (the open inventory blocks the Use key); after the reopen above it left the chest with `m_inUse` true and ZDO `inUse` 1 for the rest of the session, and Alice's `ChestStock.Usable` rightly left it out. That, not the menu code, greyed the recipe in two runs. [L]
+- **Live fish are `ItemDrop`s** and are in `ItemDrop.s_instances` like any loose stack; a count of loose stacks near water changes by itself. [L]

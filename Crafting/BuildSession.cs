@@ -72,11 +72,47 @@ namespace Alice.Crafting
 
         private static bool HasAnything() => _current.Ticket != null || _next.Ticket != null || _renewal.Ticket != null || _current.Requesting || _next.Requesting || _renewal.Requesting;
 
-        /// <summary>How much of an item the current ticket holds for the piece being shown (for the build panel's numbers).</summary>
-        public static int HeldFor(string pieceKey, string item)
+        /// <summary>
+        /// How much of an item the hammer's reservations hold right now, over all of them (the current placement, the one behind it and a
+        /// replacement in waiting). For DRAWING only - the build panel's numbers and the build menu's icons: these materials left the chests for
+        /// the piece in hand and return when another piece is picked, so a menu that counted the chests alone would show less than is there.
+        /// </summary>
+        public static int HeldTotal(string item)
         {
-            Ticket? ticket = Current;
-            return ticket != null && ticket.Key == pieceKey && ticket.Held.TryGetValue(item, out int n) ? n : 0;
+            return HeldIn(_current, item) + HeldIn(_next, item) + HeldIn(_renewal, item);
+        }
+
+        private static int HeldIn(Slot slot, string item)
+        {
+            Ticket? ticket = slot.Ticket;
+            return ticket != null && !ticket.Settled && ticket.Held.TryGetValue(item, out int n) && n > 0 ? n : 0;
+        }
+
+        /// <summary>
+        /// Vanilla's conditions for a piece that have nothing to do with materials (Player.HaveRequirements(Piece, CanBuild): the crafting station
+        /// in range, the DLC). Alice supplies materials and nothing else, so both of her answers below require these to hold.
+        /// </summary>
+        private static bool VanillaAllows(Player player, Piece piece)
+        {
+            if (piece.m_craftingStation != null
+                && CraftingStation.HaveBuildStationInRange(piece.m_craftingStation.m_name, player.transform.position) == null
+                && !ZoneSystem.instance.GetGlobalKey(GlobalKeys.NoWorkbench))
+            {
+                return false;
+            }
+            return piece.m_dlc.Length == 0 || DLCMan.instance.IsDLCInstalled(piece.m_dlc);
+        }
+
+        // ---- the menu: what is drawn as buildable -----------------------------------------------------------------
+
+        /// <summary>
+        /// For the build menu's icons ONLY (BuildMenuPatches / BuildListPatches open the scope this is asked in): true when the bag plus the
+        /// nearby chests would pay for the piece and vanilla's other conditions hold. No reservation is needed or made - a menu shows dozens of
+        /// pieces and only the one in hand is ever reserved for - so this must never answer the click: see TryCover.
+        /// </summary>
+        public static bool MenuShows(Player player, Piece piece)
+        {
+            return VanillaAllows(player, piece) && CraftMath.ChestsWouldCoverPiece(player, piece);
         }
 
         // ---- the click: vanilla's check ---------------------------------------------------------------------------
@@ -95,13 +131,7 @@ namespace Alice.Crafting
             {
                 return false;
             }
-            if (piece.m_craftingStation != null
-                && CraftingStation.HaveBuildStationInRange(piece.m_craftingStation.m_name, player.transform.position) == null
-                && !ZoneSystem.instance.GetGlobalKey(GlobalKeys.NoWorkbench))
-            {
-                return false;
-            }
-            if (piece.m_dlc.Length > 0 && !DLCMan.instance.IsDLCInstalled(piece.m_dlc))
+            if (!VanillaAllows(player, piece))
             {
                 return false;
             }
