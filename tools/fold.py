@@ -65,7 +65,7 @@ def read_versions() -> dict:
     m2 = re.search(r'ModVersion\s*=\s*"([^"]+)"', plugin)
     manifest = json.loads((DIST / "manifest.json").read_text(encoding="utf-8"))
     changelog = (DIST / "CHANGELOG.md").read_text(encoding="utf-8")
-    m3 = re.search(r"^##\s+(\S+)", changelog, re.MULTILINE)
+    m3 = re.search(r"^##\s+\[?(\d+\.\d+\.\d+)\]?", changelog, re.MULTILINE)  # "## [X.Y.Z] - Title": README schema v4.1.2 rule 4
     return {
         "Alice.csproj <Version>": m1.group(1) if m1 else None,
         "Plugin.cs ModVersion": m2.group(1) if m2 else None,
@@ -263,7 +263,7 @@ HEAVY = pathlib.Path.home() / "valheim-testbed" / "heavy.sh"
 
 
 def forge_readme() -> None:
-    """README schema v3.1: HexiumDist/README.md is forged from README.src.md every fold (never edited by hand)."""
+    """README schema v4.1 (pictures recorded in screenshots/shots.json): HexiumDist/README.md is forged from README.src.md every fold (never edited by hand)."""
     forge = None
     for libs in (ROOT.parent / "libs-Tools", ROOT.parent.parent / "libs-Tools"):
         if (libs / "readme-forge" / "forge_readme.py").is_file():
@@ -273,11 +273,14 @@ def forge_readme() -> None:
         fail("libs-Tools/readme-forge/forge_readme.py not found beside or above the project")
     # -X utf8: the forge prints rune characters; a Windows console or pipe defaults to cp1252 and would fail on them.
     result = subprocess.run([sys.executable, "-X", "utf8", "-I", "-B", str(forge), str(ROOT / "README.src.md"), str(DIST / "README.md"),
-                             "--manifest", str(DIST / "manifest.json"), "--code-root", str(ROOT)], cwd=str(ROOT))
+                             "--manifest", str(DIST / "manifest.json"), "--code-root", str(ROOT), "--schema", "4", *(["--check-badges"] if "--check-badges" in sys.argv else [])], cwd=str(ROOT))
     if result.returncode != 0:
         fail("the README did not forge (see above)")
-    if not (DIST / "README.md").read_text(encoding="utf-8").startswith("<!-- README schema v3 -->"):
-        fail("HexiumDist/README.md does not start with the schema v3 marker")
+    if "<!-- README schema v4.1 -->" not in (DIST / "README.md").read_text(encoding="utf-8").splitlines()[:4]:
+        fail("HexiumDist/README.md does not carry the schema v4.1 marker")
+    texts = subprocess.run([sys.executable, "-X", "utf8", "-I", "-B", str(forge.parent / "check_store_texts.py"), str(DIST)])
+    if texts.returncode != 0:
+        fail("README.md or CHANGELOG.md breaks README schema v4.1.2 (see above)")
 
 
 def enter_the_memory_gate() -> None:
@@ -297,6 +300,7 @@ def main() -> int:
     enter_the_memory_gate()
     parser = argparse.ArgumentParser(description="hex fold for Alice (local only; never publishes)")
     parser.add_argument("--no-check", action="store_true", help="skip tools/check.sh (use only right after a green check)")
+    parser.add_argument("--check-badges", action="store_true", help="have the forge fetch every badge (200 and SVG wanted)")
     args = parser.parse_args()
 
     if not args.no_check:

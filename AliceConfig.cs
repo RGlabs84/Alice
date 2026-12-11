@@ -27,6 +27,8 @@ namespace Alice
 
         public static ConfigEntry<bool> GrowContainerRows = null!;
         public static ConfigEntry<bool> ReliableOpen = null!;
+        public static ConfigEntry<bool> TidyChests = null!;
+        public static ConfigEntry<bool> TallChestWindow = null!;
         public static ConfigEntry<bool> QuickStackEnabled = null!;
         public static ConfigEntry<KeyboardShortcut> QuickStackKey = null!;
         public static ConfigEntry<float> QuickStackRange = null!;
@@ -81,6 +83,10 @@ namespace Alice
 
             GrowContainerRows = cfg.Bind("3 - Containers", "GrowContainerRows", true,
                 "Size player-built chests and ship cargo holds to the server's row count the moment they load, instead of waiting for the server to park a stack in the bottom row. Needs the server's Container Rows feature.");
+            TidyChests = cfg.Bind("3 - Containers", "TidyChests", true,
+                "Keep the server's taller chests tidy: new items fill a chest from the top instead of the bottom row, and empty rows between items are closed up when you open it. Only positions change. Off = the game's own placing, gaps included.");
+            TallChestWindow = cfg.Bind("3 - Containers", "TallChestWindow", true,
+                "Make the chest window taller while a chest with extra rows is open, as far as your screen has room, so there is less to scroll. A window another mod resizes is left alone.");
             ReliableOpen = cfg.Bind("3 - Containers", "ReliableOpen", true,
                 "If a chest does not open within a moment of pressing E (a lost request, 'press E twice'), ask the server to hand the chest to you and open it.");
             QuickStackEnabled = cfg.Bind("3 - Containers", "QuickStackEnabled", true,

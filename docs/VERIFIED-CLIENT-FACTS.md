@@ -224,3 +224,14 @@ Runs `20261206-062001` (with Wonderland 1.12.11), `-064415`, `-064752` and `-065
 - **So a chest opened and closed within one frame is reopened by Alice 0.6 s later** ("the chest became ours after the press went unanswered; repeating the open"). A player cannot do that by hand; the rig's step K03 did, until it was changed to leave the chest open for five frames. Not fixed in 0.14.1 (out of scope); the fix would be to start the watch in a prefix. [L]
 - **`InventoryGui.Show(null)` (a workbench) while a container window is open drops the container without `SetInUse(false)`**: `m_currentContainer = container` at `InventoryGui.cs:1060` simply overwrites it. Vanilla cannot reach this (the open inventory blocks the Use key); after the reopen above it left the chest with `m_inUse` true and ZDO `inUse` 1 for the rest of the session, and Alice's `ChestStock.Usable` rightly left it out. That, not the menu code, greyed the recipe in two runs. [L]
 - **Live fish are `ItemDrop`s** and are in `ItemDrop.s_instances` like any loose stack; a count of loose stacks near water changes by itself. [L]
+
+## 12. Beehives, bag rows and the chest window (Valheim 1.0.32, 2026-12-11, Alice 0.15.0)
+
+The facts are in the shared sheet `libs-Tools/BEEHIVE-BAG-ROWS-AND-CHEST-WINDOW-FACTS.md` (one copy, so it cannot drift). What Alice adds on top:
+
+- `HiveBiomes` only turns `Beehive.CheckBiome`'s no into a yes, only while linked, and only for a hive that makes Honey.
+- `TidyChests` treats a chest as grown only if the server's size table lists it; gaps close only on a chest this player OWNS, through the game's own `Changed`.
+- `ChestWindow` touches the panel only while it has the size the game gave it, and lets go when another mod changes it.
+- `BagRows` waits while the inventory screen is open, and never calls `SetInventorySize` with fewer rows than the character has.
+- [L] VikingOS 0.12.0 with four pieces worn: 4 -> 6 -> 9 rows, 13 of 13 items, all still worn (run 20261211-095232). Not covered: Wings, Jewelcrafting and
+  backpack slots, a death with gear worn.

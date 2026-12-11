@@ -179,6 +179,12 @@ namespace AliceLink
 
         /// <summary>Placing pieces with materials from nearby chests (a reservation per placement, held while the piece is selected).</summary>
         BuildFromChests = 1u << 7,
+
+        /// <summary>Beehives work in the biomes of ParamKey.HiveBiomes. No op: the client answers the hive's own biome test. Without it the server makes the honey.</summary>
+        BeesAnywhere = 1u << 8,
+
+        /// <summary>The server gives every bag at least ParamKey.BagRows rows. No op: the client calls the game's own Player.SetInventorySize, and only to grow.</summary>
+        BagRows = 1u << 9,
     }
 
     /// <summary>Why a reservation is being made. Lets the server gate, audit and time them separately. Absent on the wire = Craft.</summary>
@@ -241,6 +247,12 @@ namespace AliceLink
 
         /// <summary>u16 - the least seconds between two ReportStats from one client (60 by default). A client never reports faster than this.</summary>
         ReportMinSeconds = 10,
+
+        /// <summary>i32 - Heightmap.Biome bits of the biomes beehives are unlocked in (-1 = every biome, modded ones too). Sent with Feature.BeesAnywhere.</summary>
+        HiveBiomes = 11,
+
+        /// <summary>u16 - least rows a player's bag has (the game: 4, at most 9). Sent with Feature.BagRows.</summary>
+        BagRows = 12,
     }
 
     /// <summary>A counter the game keeps per character that only the client can read. Unknown numbers from a newer client are ignored by the server.</summary>

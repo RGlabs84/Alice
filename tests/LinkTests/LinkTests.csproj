@@ -23,6 +23,8 @@
     <Compile Include="..\..\Crafting\EscrowMath.cs" Link="Client\EscrowMath.cs" />
     <!-- What the crafting list and the build menu may SHOW as makeable from chests, and the scope that keeps that answer to drawing only. -->
     <Compile Include="..\..\Crafting\MenuMath.cs" Link="Client\MenuMath.cs" />
+    <!-- Closing empty chest rows, the window's extra height, and when a bag may grow. -->
+    <Compile Include="..\..\Containers\RowMath.cs" Link="Client\RowMath.cs" />
     <!-- Shift+E fill: how much fits, what is used, and who pays only for what arrived. -->
     <Compile Include="..\..\Production\FillMath.cs" Link="Client\FillMath.cs" />
     <!-- The timing rules around it (how long to wait after a refusal, when to save the character after a craft): also plain data. -->

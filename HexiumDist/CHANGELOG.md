@@ -1,6 +1,21 @@
 # Changelog
 
-## 0.14.1 - The menus know
+## [0.15.0] - More room, less mess
+
+Everything here needs a server running Wonderland 1.13.0. On any other server nothing changes.
+
+### Added
+- **A taller chest window** (`TallChestWindow`, on). A chest with extra rows opens a window as tall as your screen has room for. It is
+  put back when you close the chest, and a window another mod sizes itself is left alone.
+- **Tidy chests** (`TidyChests`, on). New items fill a grown chest from the top; the game starts at the bottom row. Empty rows between
+  your items close up when you open the chest. Only positions change: nothing is created, merged, split or lost.
+- **More rows in your own bag**, if the server gives them (Wonderland's `PlayerBagRows`, up to 9 rows). It is the game's own bag size,
+  the one traders sell rows for, saved with your character. It only ever grows: rows you bought stay, and you keep them elsewhere.
+  If another mod already sizes the bag, Alice leaves it alone. VikingOS works together with it.
+- **Beehives work in the biomes your server unlocked** (Wonderland's `BeehivesAnywhere`). The hive has its bees, makes honey and says so,
+  as in the Meadows. Open space, wards, speed and the cap stay the game's.
+
+## [0.14.1] - The menus know
 
 ### Fixed
 - **The crafting list and the build menu now show what your chests make possible.** Until now a recipe or piece that your bag could
@@ -16,7 +31,7 @@
 - `ShowChestsInMenus` (on by default) switches it off; the lists then show what your bag alone covers. Crafting and building from
   chests work the same either way.
 
-## 0.14.0 - Fill it up
+## [0.14.0] - Fill it up
 
 ### Added
 - **Shift+E fills a station to the top in one press.** Look at a smelter's ore or coal slot, a kiln, a windmill, a spinning wheel,
@@ -30,14 +45,14 @@
   - Chests need the server's craft-from-chests feature and `FillFromChests`; without them the fill uses your bag only.
   - `FillOnShiftUse` (on by default) switches it off; Shift+E then adds one item, as in the game.
 
-## 0.13.2 - Every stack counts
+## [0.13.2] - Every stack counts
 
 ### Changed
 - **Chest stacks the game has marked as cheated now count for crafting and building from chests.** The game marks loot from creatures hit
   with cheated gear, and any stack such loot merges into; until now those stacks never turned blue. Whether the server actually uses them
   is its own setting (Wonderland 1.12.2: `AliceLinkCraftCheated`, off by default). If it does not, the reservation is refused and nothing moves.
 
-## 0.13.1 - Craft N from chests
+## [0.13.1] - Craft N from chests
 
 ### Changed
 - **Crafting from chests now works together with AAA_Crafting**, batches included. Type 20 in AAA's amount box and Alice reserves the
@@ -47,7 +62,7 @@
     with chest materials still set aside. If there is no room, it says so and nothing is taken.
   - Upgrades still go one at a time. With Jewelcrafting installed, crafting from chests covers one craft at a time too.
 
-## 0.13.0 - Quick stack
+## [0.13.0] - Quick stack
 
 ### Added
 - **Quick stack: press `.`** and everything in your bag that a nearby chest already holds goes into that chest - the game's own
@@ -64,18 +79,18 @@
   offers crafting from chests there; **building from chests carries on**. Without AAA nothing changes. (Superseded by 0.13.1.)
 - Ships its debug symbols (`Alice.pdb`) beside the DLL, for clearer error reports.
 
-## 0.12.2 - Store page
+## [0.12.2] - Store page
 
 - Store page only: the README was rewritten to the new layout and is now the same on every store, and the website link now goes to https://ravenirongames.com/.
 - No change to the mod: `Alice.dll` is the same file as in 0.12.1.
 
-## 0.12.1 - Valheim 1.0.21
+## [0.12.1] - Valheim 1.0.21
 
 - Rebuilt and checked against Valheim 1.0.21 (network version 41). No behaviour change; every game hook Alice uses still resolves.
 - Website link moved to https://www.rossgilsonlabs.dev.
 - Needs BepInExPack Valheim 5.4.2360.
 
-## 0.12.0 - Initial public release
+## [0.12.0] - Initial public release
 
 Alice is the optional PC companion for servers running Wonderland. Everything it does is something the server already
 does for every player; Alice lets the players who install it see and steer it. Nobody is required to install it, and

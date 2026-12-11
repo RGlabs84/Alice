@@ -196,6 +196,20 @@ namespace AliceLink
             }
         }
 
+        public ParamBag SetI32(ParamKey key, int v) => SetBlob(key, new LinkWriter(4).I32(v).ToArray());
+
+        public int GetI32(ParamKey key, int fallback)
+        {
+            try
+            {
+                return _d.TryGetValue((byte)key, out byte[]? b) && b.Length >= 4 ? new LinkReader(b).I32() : fallback;
+            }
+            catch (LinkFormatException)
+            {
+                return fallback;
+            }
+        }
+
         public ParamBag SetSpecs(IList<ContainerSpec> specs)
         {
             LinkWriter w = new LinkWriter(specs.Count * 24 + 4).Count(specs.Count);

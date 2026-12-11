@@ -29,7 +29,7 @@ namespace Alice
     {
         public const string ModGuid = "wubarrk.alice";
         public const string ModName = "Alice";
-        public const string ModVersion = "0.14.1";
+        public const string ModVersion = "0.15.0";
 
         internal static AlicePlugin Instance { get; private set; } = null!;
         internal static ManualLogSource Log { get; private set; } = null!;
@@ -72,6 +72,10 @@ namespace Alice
             {
                 AliceFeatures.Applied |= Feature.ReliableOpen;
             }
+            // Looks only: if one fails, grown chests look as they did before.
+            SafePatch(typeof(TidyChestPatches));
+            SafePatch(typeof(ChestWindowPatches));
+            AliceFeatures.Applied |= Feature.BagRows; // needs no patch: one call to the game's own Player.SetInventorySize
             // The quick-stack key needs no feature of its own on the wire: it uses vanilla's StackAll and, for server-owned chests, the ReliableOpen hand-over.
             QuickStackPatched = AliceConfig.QuickStackEnabled.Value && SafePatch(typeof(QuickStackPatches));
             // Crafting and building from chests share the consumption hook and the requirement numbers; each adds its own check.
@@ -102,6 +106,12 @@ namespace Alice
                         Log.LogInfo("The HUD's old piece grid could not be hooked (the build menu itself is).");
                     }
                 }
+            }
+
+            // Bees in the biomes the server unlocked: one postfix that only speaks while linked. If it fails, the feature is not offered and the server makes the honey instead.
+            if (SafePatch(typeof(HivePatches)))
+            {
+                AliceFeatures.Applied |= Feature.BeesAnywhere;
             }
 
             // Alice's own windows (the production panel, the chest settings) need the shared UI plumbing that frees the cursor and stops the game reading input
@@ -212,6 +222,7 @@ namespace Alice
                 Guard("stations", StationControls.Update);
                 Guard("open", OpenWatch.Update);
                 Guard("nudge", Nudge.Update);
+                Guard("bag rows", BagRows.Update);
                 if (QuickStackPatched)
                 {
                     Guard("quick stack", QuickStack.Update);

@@ -64,6 +64,8 @@ namespace AliceLink.Tests
             Menus();
             Fill();
             Pacing();
+            Hives();
+            Rows();
             Negotiation();
             Truncation();
             Fuzz();
@@ -196,6 +198,57 @@ namespace AliceLink.Tests
             Check((byte)Status.Ok == 0 && (byte)Status.NotFound == 9, "status numbers are stable");
             Check((uint)Feature.Production == 1 && (uint)Feature.ContainerRows == 2 && (uint)Feature.ReliableOpen == 4, "feature bits are stable");
             Check(LinkProtocol.RpcToClient == "ALICE_S2C" && LinkProtocol.RpcToServer == "ALICE_C2S", "rpc names are stable");
+        }
+
+        private static void Hives()
+        {
+            Check((uint)Feature.BeesAnywhere == 256 && (byte)ParamKey.HiveBiomes == 11, "the hive feature bit and param key are stable");
+            ParamBag bag = ParamBag.Read(new LinkReader(WriteBytes(new ParamBag().SetI32(ParamKey.HiveBiomes, -1).Write)));
+            Check(bag.GetI32(ParamKey.HiveBiomes, 0) == -1 && new ParamBag().GetI32(ParamKey.HiveBiomes, 0) == 0, "every biome survives the wire; a server that never sent it unlocks nothing");
+
+            var unknown = new List<string>();
+            Check(HiveRules.ParseBiomes(" swamp, Mountain ,,Swmp", unknown) == 6 && unknown.Count == 1 && unknown[0] == "Swmp", "names in any case; a typo is reported and unlocks nothing");
+            Check(HiveRules.ParseBiomes("All") == -1 && HiveRules.ParseBiomes("") == 0 && HiveRules.ParseBiomes(null) == 0 && HiveRules.ParseBiomes("1024") == 1024, "All, empty, and a modded biome by number");
+            Check(HiveRules.Allows(-1, 1024) && HiveRules.Allows(6, 2) && !HiveRules.Allows(6, 1) && !HiveRules.Allows(-1, 0), "unknown ground is never allowed");
+
+            Check(!HiveRules.Tick(59, 1199f, 0, 4, 1200f, 60).Write, "a hive some game ticked under a minute ago is left alone, even when a honey is due");
+            Check(!HiveRules.Tick(1199, 0f, 0, 4, 1200f, 60).Write && !HiveRules.Tick(-50, 0f, 0, 4, 1200f, 60).Write, "not due yet; a clock in the future");
+            HiveRules.Credit one = HiveRules.Tick(1300, 0f, 0, 4, 1200f, 60);
+            Check(one.Write && one.Level == 1 && Math.Abs(one.ClockBack - 100) < 0.001, "one honey, and the 100 s over is kept");
+            HiveRules.Credit carried = HiveRules.Tick(700, 600f, 1, 4, 1200f, 60);
+            Check(carried.Write && carried.Level == 2 && Math.Abs(carried.ClockBack - 100) < 0.001, "what a player's game had already counted is used once");
+            HiveRules.Credit full = HiveRules.Tick(1e9, 0f, 3, 4, 1200f, 60);
+            Check(full.Write && full.Level == 4 && full.ClockBack == 0, "the cap holds and a full hive's clock moves on");
+            Check(HiveRules.Tick(5000, 0f, 9, 4, 1200f, 60).Level == 9, "honey already there is never taken away");
+            Check(!HiveRules.Tick(5000, 0f, 0, 4, 0f, 60).Write && !HiveRules.Tick(double.NaN, 0f, 0, 4, 1200f, 60).Write, "a broken rate or clock does nothing");
+
+            int level = 0; double clock = 0, made = 0;
+            for (double now = 0; now <= 4700; now += 7)
+            {
+                HiveRules.Credit c = HiveRules.Tick(now - clock, 0f, level, 100, 1200f, 60);
+                if (c.Write) { made += c.Level - level; level = c.Level; clock = now - c.ClockBack; }
+            }
+            Check(made == 3, "4,700 s at 1,200 s a honey is three, however often it is looked at");
+        }
+
+        private static void Rows()
+        {
+            Check((uint)Feature.BagRows == 512 && (byte)ParamKey.BagRows == 12, "the bag feature bit and param key are stable");
+            Check(Alice.Containers.RowMath.CloseGaps(new[] { 0, 1, 1, 2 }) == null && Alice.Containers.RowMath.CloseGaps(new int[0]) == null, "a tidy or empty chest is not written");
+            Dictionary<int, int> map = Alice.Containers.RowMath.CloseGaps(new[] { 11, 0, 5, 5 })!;
+            Check(map.Count == 3 && map[0] == 0 && map[5] == 1 && map[11] == 2, "empty rows close, order kept");
+            Check(Alice.Containers.RowMath.CloseGaps(new[] { 3, -1 }) == null, "a bad position leaves the chest alone");
+            var random = new Random(7);
+            bool distinct = true;
+            for (int n = 0; n < 2000; n++)
+            {
+                List<int> rows = Enumerable.Range(0, random.Next(1, 20)).Select(_ => random.Next(0, 32)).ToList();
+                Dictionary<int, int>? m = Alice.Containers.RowMath.CloseGaps(rows);
+                if (m != null) distinct &= m.Values.Distinct().Count() == rows.Distinct().Count() && m.All(kv => kv.Value <= kv.Key) && m.Values.Max() == m.Count - 1;
+            }
+            Check(distinct, "2,000 random chests: no two rows ever land on one another, and none moves down");
+            Check(Alice.Containers.RowMath.Extra(12, 70, 280, 1000) == 560 && Alice.Containers.RowMath.Extra(12, 70, 280, 200) == 200 && Alice.Containers.RowMath.Extra(4, 70, 280, 1000) == 0 && Alice.Containers.RowMath.Extra(12, 70, 280, -30) == 0, "the window takes what it needs, never more than the room");
+            Check(Alice.Containers.BagMath.Target("4", 6) == 6 && Alice.Containers.BagMath.Target("7", 6) == 0 && Alice.Containers.BagMath.Target("6", 6) == 0 && Alice.Containers.BagMath.Target("4", 4) == 0 && Alice.Containers.BagMath.Target("4", 40) == 9 && Alice.Containers.BagMath.Target("junk", 6) == 0 && Alice.Containers.BagMath.Target(null, 6) == 6 && Alice.Containers.BagMath.Target(null, 4) == 0, "a bag only ever grows, to 9 at most; no stored count is the game's 4; an unreadable one is left alone");
         }
 
         private static void ParamBags()

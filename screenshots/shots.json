@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "repo": "https://github.com/RGlabs84/Alice",
+  "plan": {
+    "new_in": [
+      {
+        "id": "tidy-chest",
+        "claim": "empty rows between your items close up",
+        "visible": true
+      },
+      {
+        "id": "bag-rows",
+        "claim": "your bag grows to the server's number of rows",
+        "visible": true
+      },
+      {
+        "id": "bees",
+        "claim": "the bees move in",
+        "visible": true
+      }
+    ],
+    "windows": [
+      {
+        "id": "production-panel",
+        "claim": "the production panel"
+      },
+      {
+        "id": "chest-settings",
+        "claim": "that chest's vacuum"
+      },
+      {
+        "id": "sharing-window",
+        "claim": "Alice asks you once"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "file": "screenshots/01-hero-tidy-chest.jpg",
+      "sha256": "73a3f27a32c1dfb7f1cde7a4d655a6f7bdf308db8375cd087c4d0ad693c3726c",
+      "kind": "hero",
+      "covers": "hero",
+      "shows": "A reinforced chest with 12 rows open under a 6-row bag; the items fill the top four rows and about seven rows are in view",
+      "mod_version": "0.15.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-11",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tests/e2e/run-alice-e2e.ps1",
+      "dll_sha256": "8be6fe088f0391687af4b66b841ca4690d9ebf7e077c72c16e4444f7fc98adb8",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "claim": "A tidy chest is the first thing you notice"
+    },
+    {
+      "file": "screenshots/02-chest-before-after.jpg",
+      "sha256": "825a2d60dd2b0e3c671edca7f8fe6d9b47f515151d2adbfa173dcab1fd24e190",
+      "kind": "new-in",
+      "covers": "tidy-chest",
+      "shows": "Two views of one 12-row reinforced chest: a window of four rows scrolled past most of the items, and a window of about seven rows with all items at the top",
+      "mod_version": "0.15.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-11",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tests/e2e/run-alice-e2e.ps1",
+      "dll_sha256": "8be6fe088f0391687af4b66b841ca4690d9ebf7e077c72c16e4444f7fc98adb8",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    },
+    {
+      "file": "screenshots/03-bigger-bag.jpg",
+      "sha256": "b3cbcbdf4ca926f81259b11d3caf6ee6846f25d0b0d8f9e4dcb2f14d2749ad35",
+      "kind": "new-in",
+      "covers": "bag-rows",
+      "shows": "The player inventory with six rows of eight slots, tools in the first row and wood, stone and meat in the fourth",
+      "mod_version": "0.15.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-11",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tests/e2e/run-alice-e2e.ps1",
+      "dll_sha256": "8be6fe088f0391687af4b66b841ca4690d9ebf7e077c72c16e4444f7fc98adb8",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    },
+    {
+      "file": "screenshots/04-bees-on-a-mountain.jpg",
+      "sha256": "6a8737a83e955ee9e2eba33aa9320b70671854ec047d12180a91462d5a84ac23",
+      "kind": "new-in",
+      "covers": "bees",
+      "shows": "A beehive in the snow beside the character with the message The bees are happy; brightness lowered and cropped from the capture",
+      "mod_version": "0.15.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-11",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tests/e2e/run-alice-e2e.ps1",
+      "dll_sha256": "8be6fe088f0391687af4b66b841ca4690d9ebf7e077c72c16e4444f7fc98adb8",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    },
+    {
+      "file": "screenshots/05-production-panel.jpg",
+      "sha256": "cd29194d15ef086b3d930a225008552ffcca07035eadcc042aff0ab7a2babd5e",
+      "kind": "window",
+      "covers": "production-panel",
+      "shows": "The production panel listing a campfire, a charcoal kiln and a smelter with their states and their on and off switches",
+      "mod_version": "0.15.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-11",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tests/e2e/run-alice-e2e.ps1",
+      "dll_sha256": "8be6fe088f0391687af4b66b841ca4690d9ebf7e077c72c16e4444f7fc98adb8",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    },
+    {
+      "file": "screenshots/06-chest-settings.jpg",
+      "sha256": "77c0b7746fdc3ccbf2a0b740353a8d5619a644de04edc4d2ba6e7f35835a339b",
+      "kind": "window",
+      "covers": "chest-settings",
+      "shows": "The chest settings window for a chest: collect from the ground on, only what it already holds, reach 15 m",
+      "mod_version": "0.15.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-11",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tests/e2e/run-alice-e2e.ps1",
+      "dll_sha256": "8be6fe088f0391687af4b66b841ca4690d9ebf7e077c72c16e4444f7fc98adb8",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    },
+    {
+      "file": "screenshots/07-sharing-window.jpg",
+      "sha256": "8d954ffec50d7505e49895e3d61d36e4f1dcb7b36be9f1328ed28515c0b1c134",
+      "kind": "window",
+      "covers": "sharing-window",
+      "shows": "The Share with Discord window with the text of the question and its three answers",
+      "mod_version": "0.15.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-11",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tests/e2e/run-alice-e2e.ps1",
+      "dll_sha256": "8be6fe088f0391687af4b66b841ca4690d9ebf7e077c72c16e4444f7fc98adb8",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    }
+  ]
+}

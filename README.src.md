@@ -1,7 +1,8 @@
+<!-- README schema v4.1 -->
 <!--
-  SOURCE of the store README (README schema v3.1). Edit THIS file, then forge:
-    python3 -I ../libs-Tools/readme-forge/forge_readme.py README.src.md HexiumDist/README.md --manifest HexiumDist/manifest.json --code-root .
-  (tools/fold.py runs that before it packs). Never edit HexiumDist/README.md by hand.
+  SOURCE of the store README (README schema v4.1, pictures recorded in screenshots/shots.json). Edit THIS file, then run:
+    python -X utf8 tools/fold.py
+  (it forges the page before it packs). Never edit HexiumDist/README.md by hand.
   Numbers that live in code come from readme_gen.py; every Alice setting name goes through {{key ...}}. Wonderland's own
   setting names (AliceLinkEnabled and friends) are the server's, so they are plain backticks.
   Converted 2026-11-28 from the 0.12.1 store page (pre-schema) for 0.13.0.
@@ -24,19 +25,29 @@ Wonderland already runs a server for everyone with nothing installed: it feeds y
 
 Install it or don't: **the world behaves the same either way**, and every player on Steam, Xbox, PlayStation or Switch keeps exactly what they have today. On a server that isn't running Wonderland with its Alice link on, Alice does nothing at all.
 
+**A tidy chest is the first thing you notice:**
+
+{{shot screenshots/01-hero-tidy-chest.jpg | A tall reinforced chest open in game, filled from the top row, most of its rows in view | A 12-row chest with Alice: what is in it sits at the top, and most of its rows are in view.}}
+
 ---
 
-{{rune ᛞ | NEW IN {{version}} | THE MENUS KNOW | 8b1e1e}}
+{{rune ᛞ | NEW IN {{version}} | MORE ROOM, LESS MESS | 8b1e1e}}
 
-**The crafting list and the build menu now show what your chests make possible**, instead of greying it out and letting you find out by clicking ({{key ShowChestsInMenus}}).
+**Tall chests look right, your bag can have more rows, and bees can settle where they used to refuse.** All three need a server running **Wonderland 1.13.0**.
 
 | You | It |
 |---|---|
-| 🧰 **open a workbench** | recipes your bag plus the nearby chests can pay for are listed as craftable, up among the craftable ones, their names **in blue** |
-| 🔨 **open the build menu** | pieces your bag plus the nearby chests can pay for have a lit icon, not a greyed one |
-| 👆 **hover a piece** | its numbers count everything nearby, so a lit icon and its blue numbers agree |
+| 📦 **open a big chest** | the window is **as tall as your screen has room for** ({{key TallChestWindow}}); things you put in go to the **top**, and empty rows between your items close up ({{key TidyChests}}) |
+| 🎒 **join a server that gives bigger bags** | your bag grows to the server's number of rows, up to **9**; it never shrinks, and rows you bought stay |
+| 🐝 **build a hive in the Swamp or on a Mountain** | if the server allows it, the bees move in, make honey and say so |
 
-🔹 Still here: **Shift+E** fills a station to the top, from your bag and then your chests · 🔹 cheated chest stacks count for crafting and building · 🔹 AAA_Crafting's amount box crafts from chests · 🔹 Press **`.`** to stack your bag into nearby chests
+{{shot screenshots/02-chest-before-after.jpg | The same 12-row chest twice: a short window with an empty stretch, and a tall window with the items together | The same chest. Left without Alice's tidying, right with it.}}
+
+{{shot screenshots/03-bigger-bag.jpg | The player inventory in game with six rows of slots instead of four | A bag with 6 rows, set by the server.}}
+
+{{shot screenshots/04-bees-on-a-mountain.jpg | A beehive on a snowy mountain slope with the message The bees are happy | A hive on a Mountain, where the game says no. Brightness lowered; the snow was glaring.}}
+
+🔹 Still here: the crafting list and the build menu show what your chests make possible · 🔹 **Shift+E** fills a station to the top · 🔹 Press **`.`** to stack your bag into nearby chests
 
 ---
 
@@ -48,6 +59,7 @@ Install it or don't: **the world behaves the same either way**, and every player
 | 🔌 | the server runs **Wonderland 1.12.0 or newer** | its owner must switch the link on: `20 - Alice Link` → `AliceLinkEnabled` (off by default). |
 | 🎮 | you're on **console** | nothing changes for you; Wonderland serves you exactly as before. |
 | 🔨 | you run **another crafting mod** | don't run Alice with a mod that changes how crafting counts materials. **AAA_Crafting is fine**: Alice reserves for its whole batch. |
+| 🎒 | the server gives you **more bag rows** | they are the game's own and are saved with your character: **you keep them** on other servers and without Alice. If another mod already sizes your bag, Alice leaves it alone (**VikingOS** works together with it). |
 | 🛡️ | the server **enforces vanilla clients** | Alice gets through: it uses no ServerSync or Jotunn. Your *other* mods that do are still refused. |
 
 ---
@@ -67,6 +79,8 @@ Install it or don't: **the world behaves the same either way**, and every player
 | **Ctrl+Shift+H** · **Ctrl+Shift+J** | every station within **{{gen bulk_radius}}** off · on ({{key BulkRadius}}) |
 | **Ctrl+P** ({{key ProductionPanelKey}}) | **the production panel**: every station within **{{gen panel_radius}}**, what it last did, and a switch for each half, plus All off / All on / Kilns off / Kilns on |
 | **Shift+E** ({{key FillOnShiftUse}}) | **fill the slot you look at to the top**: your bag first, then nearby chests ({{key FillFromChests}}) |
+
+{{shot screenshots/05-production-panel.jpg | The production panel: three stations with their state and switches for fuel, wood and ore | The production panel: a campfire, a kiln and a smelter, what each one needs, and its switches.}}
 
 <details>
 <summary>📖 <b>Read the saga</b> — what the hover line tells you</summary>
@@ -90,6 +104,8 @@ The production panel ({{key PanelRadius}}) refreshes itself, frees your cursor w
 | You | It |
 |---|---|
 | 📦 **open a grown chest** | its full size is there from the first frame, empty or not ({{key GrowContainerRows}}) |
+| 🪟 **open a chest with many rows** | a taller window, as far as your screen has room ({{key TallChestWindow}}) |
+| 🧹 **store things** | the chest fills from the top, and empty rows close up when you open it ({{key TidyChests}}) |
 | 🚪 **press E and nothing happens** | Alice asks the server to hand you the chest and opens it ({{key ReliableOpen}}) |
 | ⏺️ **press `.`** | quick stack: your bag into every nearby chest that already holds the same items ({{key QuickStackKey}}) |
 
@@ -97,6 +113,10 @@ The production panel ({{key PanelRadius}}) refreshes itself, frees your cursor w
 <summary>📖 <b>Read the saga</b> — why chests need help, and how quick stack gets its chests</summary>
 
 **A vanilla game only learns a chest is taller once a stack sits in its bottom row**, so Wonderland keeps one parked there. Alice is told every chest's real size by the server and builds the whole grid at once. Heights only ever grow; widths are never touched.
+
+**Why a tall chest used to look half empty.** The game itself puts materials into the bottom row first, and the parked stack sits there too, so a 12-row chest showed a few things on top, a hole, and a stray stack at the end. With Alice a grown chest fills from the top, and when you open it the empty rows between your items close up. Only positions change: no stack is made, merged or split, and items in the same row stay side by side. While a player without Alice is near, the server still parks a stack, because their game needs it.
+
+**The window** grows downward and is put back when you close the chest. The more rows your bag has, the less room is left for it. If another mod sizes that window itself, as Corewood Fortified does for its large storage, Alice leaves it alone.
 
 **"Press E twice" is a real thing.** The game asks a chest's *owner* to open it. When the owner is the server, which has no chest of its own to answer with, or a player who has wandered off, the request is dropped without a word. Alice waits 0.6 s, then asks Wonderland to hand the chest to you, and opens it.
 
@@ -147,6 +167,8 @@ The production panel ({{key PanelRadius}}) refreshes itself, frees your cursor w
 | 👀 **wonder where it went** | `Vacuum: +12 Wood, +5 Stone -> Chest` ({{key VacuumToasts}}) |
 | ⚙️ **press Ctrl+K at a chest** ({{key ChestSettingsKey}}) | that chest's vacuum: on or off, what it collects, how far it reaches |
 
+{{shot screenshots/06-chest-settings.jpg | The chest settings window: collect from the ground, what it collects and its reach | Chest settings, opened with Ctrl+K at a chest.}}
+
 <details>
 <summary>📖 <b>Read the saga</b> — the hand-over, and the per-chest settings</summary>
 
@@ -167,6 +189,8 @@ The production panel ({{key PanelRadius}}) refreshes itself, frees your cursor w
 | Shared, if you say **Share** | Never shared |
 |---|---|
 | things crafted and built, creatures and bosses killed, trees felled, boss last hits, your best skill and skill total | where you are, what you carry, anything else |
+
+{{shot screenshots/07-sharing-window.jpg | The Share with Discord window with three answers: share, not on this server, never | The one question Alice asks, once per server.}}
 
 <details>
 <summary>📖 <b>Read the saga</b> — changing your mind</summary>
@@ -198,7 +222,7 @@ Only how those counters rose since you joined is sent, about once a minute. Kill
 
 | Without Alice (everyone, every platform) | Decided by the server | With Alice (PC) |
 |---|---|---|
-| fires and smelters fed, chests grown, items vacuumed, `/nonono` and `/thumbsup` | which Alice features are on, their ranges and hold times (Wonderland `20 - Alice Link`) | see, switch and fill stations, full-size chests, chests that open first time, quick stack, build from chests, the vacuum hand-over |
+| fires and smelters fed, chests grown, items vacuumed, `/nonono` and `/thumbsup` | which Alice features are on, their ranges and hold times (Wonderland `20 - Alice Link`) | see, switch and fill stations, full-size and tidy chests, chests that open first time, a bigger bag, bees in more biomes, quick stack, build from chests, the vacuum hand-over |
 
 > ⚠️ **Nothing in the left column ever depends on the right one.** Alice's version doesn't have to match anyone's: it works with Wonderland 1.12.0 or newer, and players with and without it share the same world.
 
@@ -209,6 +233,8 @@ Only how those counters rose since you joined is sent, about once a minute. Kill
 | Mod | |
 |---|---|
 | ⚠️ **AzuCraftyBoxes** and other craft-from-container mods | don't run both: two mods counting materials disagree |
+| ✅ **VikingOS** | its gear rows move down when the bag grows, and its frame fits round the taller chest |
+| ✅ **Corewood Fortified** | its large storage keeps its own window; only the empty rows close up |
 | ✅ **AAA_Crafting** | detected: its amount box crafts from chests too, the whole batch reserved at once |
 | ✅ **QoLoLoL ExtendedInventory** | its food, mead, arrow and custom slots are never quick-stacked |
 | 🛡️ **ServerSync / Jotunn mods** | Alice uses neither; a server enforcing vanilla clients refuses *those* mods, not Alice |
@@ -232,6 +258,7 @@ Everything here is **yours alone**; nothing changes what the server does. What i
 | 2 - Production | {{key ProductionPanelKey}} · {{key PanelRadius}} | the production panel, **{{gen panel_radius}}** |
 | 2 - Production | {{key FillOnShiftUse}} · {{key FillFromChests}} | Shift+E fills a station; from chests too |
 | 3 - Containers | {{key GrowContainerRows}} · {{key ReliableOpen}} | full-size chests; the open fallback |
+| 3 - Containers | {{key TidyChests}} · {{key TallChestWindow}} | fill from the top and close empty rows; the taller window |
 | 3 - Containers | {{key QuickStackEnabled}} · {{key QuickStackKey}} · {{key QuickStackRange}} · {{key QuickStackSkipHotbar}} | quick stack: on, `.`, **{{gen stack_range}}** (capped by the server), hotbar left alone |
 | 4 - Crafting & Building | {{key CraftFromChests}} · {{key BuildFromChests}} | use materials from nearby chests, when the server offers it |
 | 4 - Crafting & Building | {{key ShowChestsInMenus}} | the crafting list and the build menu show what the chests make possible |
