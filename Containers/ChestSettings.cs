@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using AliceLink;
+using Alice.Crafting;
 using Alice.Link;
 using Alice.Production;
 using Alice.UI;
@@ -86,6 +87,27 @@ namespace Alice.Containers
             PanelKit.Claim(FocusId, _open);
         }
 
+        /// <summary>
+        /// The container behind what the player looks at. Usually on the hovered object or above it; but a piece that keeps its Container on
+        /// a child with no collider (VANILLA-PIECE-INTEROP-FACTS section 5 - Away from Home's Keeper Stone, its store on child AFH_Store) has
+        /// it BELOW the networked root, where GetComponentInParent never looks. An active child first; the inactive template only as a last resort.
+        /// </summary>
+        internal static Container? ContainerOf(GameObject hovered)
+        {
+            Container? container = hovered.GetComponentInParent<Container>();
+            if (container != null)
+            {
+                return container;
+            }
+            ZNetView? root = hovered.GetComponentInParent<ZNetView>();
+            if (root == null)
+            {
+                return null;
+            }
+            container = root.GetComponentInChildren<Container>(false);
+            return container != null ? container : root.GetComponentInChildren<Container>(true);
+        }
+
         private static void TryOpen(Player player)
         {
             InventoryGui? gui = InventoryGui.instance;
@@ -99,15 +121,15 @@ namespace Alice.Containers
             else if (!PanelKit.VanillaUiOpen() && player.TakeInput())
             {
                 GameObject? hovered = player.GetHoverObject();
-                container = hovered != null ? hovered.GetComponentInParent<Container>() : null;
+                container = hovered != null ? ContainerOf(hovered) : null;
             }
             if (container == null)
             {
                 return; // not looking at a chest: the key is not ours to act on
             }
-            if (!ContainerSpecs.IsListed(container))
+            if (!ChestStock.IsServerContainer(container))
             {
-                Toasts.Show("The server does not manage this container's vacuum");
+                Toasts.Show(AliceText.L("alice_cs_not_managed_vacuum"));
                 return;
             }
             ZNetView? nview = container.m_rootObjectOverride != null ? container.m_rootObjectOverride.GetComponent<ZNetView>() : container.GetComponent<ZNetView>();
@@ -162,7 +184,7 @@ namespace Alice.Containers
             });
             if (!_busy)
             {
-                Say("One moment, then try again");
+                Say(AliceText.L("alice_one_moment"));
             }
         }
 
@@ -185,7 +207,7 @@ namespace Alice.Containers
                 if (status == Status.Ok && body != null)
                 {
                     _prefs = ContainerPrefsMsg.Read(body); // exactly what the server stored (clamped, deduplicated)
-                    Say("Saved");
+                    Say(AliceText.L("alice_cs_saved"));
                 }
                 else
                 {
@@ -194,7 +216,7 @@ namespace Alice.Containers
             });
             if (!_busy)
             {
-                Say("One moment, then try again");
+                Say(AliceText.L("alice_one_moment"));
             }
         }
 
@@ -204,7 +226,7 @@ namespace Alice.Containers
             if (_open && !_busy && changed.Id == _id)
             {
                 _prefs = changed.Prefs;
-                Say("Changed by someone else");
+                Say(AliceText.L("alice_cs_changed_elsewhere"));
             }
         }
 
@@ -219,21 +241,21 @@ namespace Alice.Containers
             switch ((int)status)
             {
                 case (int)Status.Denied:
-                    return "This chest is private or inside a ward you are not on";
+                    return AliceText.L("alice_cs_denied");
                 case (int)Status.OutOfRange:
-                    return "Too far from the chest";
+                    return AliceText.L("alice_cs_too_far");
                 case (int)Status.NotFound:
-                    return "The server does not manage this chest";
+                    return AliceText.L("alice_cs_not_managed");
                 case (int)Status.BadRequest:
-                    return "The server refused those settings";
+                    return AliceText.L("alice_cs_refused");
                 case (int)Status.Disabled:
-                    return "Chest settings are off on this server";
+                    return AliceText.L("alice_cs_disabled");
                 case (int)Status.RateLimited:
-                    return "Slow down a moment";
+                    return AliceText.L("alice_slow_down");
                 case 255:
-                    return "The server did not answer";
+                    return AliceText.L("alice_no_answer");
                 default:
-                    return "Request failed (" + status + ")";
+                    return AliceText.L("alice_cs_failed", status);
             }
         }
 
@@ -252,7 +274,7 @@ namespace Alice.Containers
                 _rect = wanted;
             }
 
-            GiltFrameTheme.DrawWindow(_rect, "Chest settings");
+            GiltFrameTheme.DrawWindow(_rect, AliceText.L("alice_cs_title"));
             Rect body = GiltFrameTheme.Body(_rect);
             GUILayout.BeginArea(body);
             GUILayout.BeginVertical();
@@ -263,10 +285,10 @@ namespace Alice.Containers
             ContainerPrefsMsg? prefs = _prefs;
             if (prefs == null)
             {
-                GUILayout.Label(_busy ? PanelKit.Muted("Asking the server...") : PanelKit.Warn(_status.Length > 0 ? _status : "No answer"), GiltFrameTheme.Value);
+                GUILayout.Label(_busy ? PanelKit.Muted(AliceText.L("alice_asking")) : PanelKit.Warn(_status.Length > 0 ? _status : AliceText.L("alice_cs_no_answer")), GiltFrameTheme.Value);
                 GUILayout.Space(GiltFrameTheme.S(8f));
                 GUI.enabled = !_busy;
-                if (GUILayout.Button(new GUIContent("Try again", "Ask the server for this chest's settings again."), GiltFrameTheme.Button, GUILayout.Width(GiltFrameTheme.S(140f))))
+                if (GUILayout.Button(new GUIContent(AliceText.L("alice_cs_try_again"), AliceText.L("alice_cs_try_again_tip")), GiltFrameTheme.Button, GUILayout.Width(GiltFrameTheme.S(140f))))
                 {
                     Query();
                 }
@@ -276,7 +298,7 @@ namespace Alice.Containers
             {
                 if (!_canEdit)
                 {
-                    GUILayout.Label(PanelKit.Warn("You can look at this chest's settings but not change them."), GiltFrameTheme.Value);
+                    GUILayout.Label(PanelKit.Warn(AliceText.L("alice_cs_read_only")), GiltFrameTheme.Value);
                     GUILayout.Space(GiltFrameTheme.S(4f));
                 }
                 GUI.enabled = _canEdit && !_busy;
@@ -289,7 +311,7 @@ namespace Alice.Containers
 
             string footer = Time.unscaledTime < _statusUntil && _status.Length > 0
                 ? _status
-                : Hotkeys.Describe(AliceConfig.ChestSettingsKey.Value) + " or Esc closes. Hover a button for help.";
+                : AliceText.L("alice_footer_close", Hotkeys.Describe(AliceConfig.ChestSettingsKey.Value));
             GUI.Label(GiltFrameTheme.FooterLine(_rect), footer, GiltFrameTheme.Footer);
             PanelKit.DrawTooltip(_rect);
         }
@@ -300,9 +322,9 @@ namespace Alice.Containers
 
             // Collect on or off.
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Collect items from the ground", GiltFrameTheme.Value, GUILayout.Width(GiltFrameTheme.S(300f)));
-            string onOff = prefs.VacuumOn ? PanelKit.On("ON") : PanelKit.Off("OFF");
-            if (GUILayout.Button(new GUIContent(onOff, "Whether the server's vacuum puts items lying on the ground into this chest. Off: the chest is left alone (everything else the server does for it continues)."), GiltFrameTheme.Button, GUILayout.Width(wide)))
+            GUILayout.Label(AliceText.L("alice_cs_collect"), GiltFrameTheme.Value, GUILayout.Width(GiltFrameTheme.S(300f)));
+            string onOff = prefs.VacuumOn ? PanelKit.On(AliceText.L("alice_on")) : PanelKit.Off(AliceText.L("alice_off"));
+            if (GUILayout.Button(new GUIContent(onOff, AliceText.L("alice_cs_collect_tip")), GiltFrameTheme.Button, GUILayout.Width(wide)))
             {
                 Set(PrefsField.Vacuum, new ContainerPrefsMsg { VacuumOn = !prefs.VacuumOn });
             }
@@ -310,10 +332,10 @@ namespace Alice.Containers
             GUILayout.Space(GiltFrameTheme.S(8f));
 
             // What it collects.
-            GUILayout.Label("What it collects", GiltFrameTheme.Header);
-            ModeButton(prefs, VacuumMode.MatchOnly, "Only what it already holds", "The default: an item type is collected only while this chest already holds some of it.");
-            ModeButton(prefs, VacuumMode.Filter, "The items listed below", "The listed item types are collected even when the chest holds none of them yet.");
-            ModeButton(prefs, VacuumMode.CatchAll, "Everything nobody else wants", "A sink: takes whatever no matching chest in reach wants or has room for. It always ranks below every chest that matches.");
+            GUILayout.Label(AliceText.L("alice_cs_what"), GiltFrameTheme.Header);
+            ModeButton(prefs, VacuumMode.MatchOnly, AliceText.L("alice_cs_mode_match"), AliceText.L("alice_cs_mode_match_tip"));
+            ModeButton(prefs, VacuumMode.Filter, AliceText.L("alice_cs_mode_filter"), AliceText.L("alice_cs_mode_filter_tip"));
+            ModeButton(prefs, VacuumMode.CatchAll, AliceText.L("alice_cs_mode_all"), AliceText.L("alice_cs_mode_all_tip"));
             GUILayout.Space(GiltFrameTheme.S(8f));
 
             // Reach.
@@ -340,24 +362,24 @@ namespace Alice.Containers
             // A radius stored while the server's own was larger still applies at most up to today's server radius: show what is really in force.
             float effective = prefs.Radius > 0f ? (admin > 0f ? Mathf.Min(prefs.Radius, admin) : prefs.Radius) : admin;
             string reach = admin <= 0f
-                ? "the server's own"
-                : effective.ToString("0") + " m" + (prefs.Radius > 0f ? "" : " (the server's own)");
+                ? AliceText.L("alice_cs_reach_server")
+                : prefs.Radius > 0f ? AliceText.L("alice_metres", effective.ToString("0")) : AliceText.L("alice_cs_reach_default", effective.ToString("0"));
 
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Reach:  " + reach, GiltFrameTheme.Value, GUILayout.Width(GiltFrameTheme.S(300f)));
+            GUILayout.Label(AliceText.L("alice_cs_reach", reach), GiltFrameTheme.Value, GUILayout.Width(GiltFrameTheme.S(300f)));
             bool wasEnabled = GUI.enabled;
             GUI.enabled = wasEnabled && admin > 0f;
             float small = GiltFrameTheme.S(44f);
-            if (GUILayout.Button(new GUIContent("-", "Collect from a smaller distance around this chest (2 metres at a time, never below 2)."), GiltFrameTheme.Button, GUILayout.Width(small)))
+            if (GUILayout.Button(new GUIContent("-", AliceText.L("alice_cs_smaller_tip")), GiltFrameTheme.Button, GUILayout.Width(small)))
             {
                 Set(PrefsField.Radius, new ContainerPrefsMsg { Radius = Mathf.Max(2f, Mathf.Round(effective) - 2f) });
             }
-            if (GUILayout.Button(new GUIContent("+", "Collect from a larger distance around this chest, up to the server's own reach."), GiltFrameTheme.Button, GUILayout.Width(small)))
+            if (GUILayout.Button(new GUIContent("+", AliceText.L("alice_cs_larger_tip")), GiltFrameTheme.Button, GUILayout.Width(small)))
             {
                 float next = Mathf.Round(effective) + 2f;
                 Set(PrefsField.Radius, new ContainerPrefsMsg { Radius = next >= admin ? 0f : next });
             }
-            if (GUILayout.Button(new GUIContent("Default", "Use the server's own reach for this chest."), GiltFrameTheme.Button, GUILayout.Width(GiltFrameTheme.S(100f))))
+            if (GUILayout.Button(new GUIContent(AliceText.L("alice_cs_default"), AliceText.L("alice_cs_default_tip")), GiltFrameTheme.Button, GUILayout.Width(GiltFrameTheme.S(100f))))
             {
                 Set(PrefsField.Radius, new ContainerPrefsMsg { Radius = 0f });
             }
@@ -368,19 +390,19 @@ namespace Alice.Containers
         private static void DrawFilter(ContainerPrefsMsg prefs)
         {
             int max = LinkClient.Params.GetU16(ParamKey.PrefsFilterMax, 16);
-            GUILayout.Label("Chosen items  (" + prefs.Filter.Count + " of " + max + ")", GiltFrameTheme.Header);
+            GUILayout.Label(AliceText.L("alice_cs_chosen", prefs.Filter.Count, max), GiltFrameTheme.Header);
 
             _scroll = GUILayout.BeginScrollView(_scroll, GUILayout.Height(GiltFrameTheme.S(120f)));
             if (prefs.Filter.Count == 0)
             {
-                GUILayout.Label(PanelKit.Muted(prefs.Mode == VacuumMode.Filter ? "Nothing listed: in this mode the chest collects nothing extra. Use \"Learn from contents\"." : "Nothing listed."), PanelKit.Wrap);
+                GUILayout.Label(PanelKit.Muted(prefs.Mode == VacuumMode.Filter ? AliceText.L("alice_cs_none_filter") : AliceText.L("alice_cs_none")), PanelKit.Wrap);
             }
             int remove = -1;
             for (int i = 0; i < prefs.Filter.Count; i++)
             {
                 GUILayout.BeginHorizontal();
                 GUILayout.Label(Localization.instance.Localize(prefs.Filter[i]), PanelKit.Cell, GUILayout.Width(GiltFrameTheme.S(300f)));
-                if (GUILayout.Button(new GUIContent("Remove", "Take this item type off the list."), GiltFrameTheme.Button, GUILayout.Width(GiltFrameTheme.S(100f))))
+                if (GUILayout.Button(new GUIContent(AliceText.L("alice_cs_remove"), AliceText.L("alice_cs_remove_tip")), GiltFrameTheme.Button, GUILayout.Width(GiltFrameTheme.S(100f))))
                 {
                     remove = i;
                 }
@@ -396,11 +418,11 @@ namespace Alice.Containers
 
             GUILayout.Space(GiltFrameTheme.S(6f));
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button(new GUIContent("Learn from contents", "Make the list the item types this chest holds right now (and switch to 'The items listed below'). The chest keeps collecting them after it runs empty."), GiltFrameTheme.Button, GUILayout.Width(GiltFrameTheme.S(220f))))
+            if (GUILayout.Button(new GUIContent(AliceText.L("alice_cs_learn"), AliceText.L("alice_cs_learn_tip")), GiltFrameTheme.Button, GUILayout.Width(GiltFrameTheme.S(220f))))
             {
                 Learn(max);
             }
-            if (GUILayout.Button(new GUIContent("Clear list", "Empty the list."), GiltFrameTheme.Button, GUILayout.Width(GiltFrameTheme.S(140f))))
+            if (GUILayout.Button(new GUIContent(AliceText.L("alice_cs_clear"), AliceText.L("alice_cs_clear_tip")), GiltFrameTheme.Button, GUILayout.Width(GiltFrameTheme.S(140f))))
             {
                 Set(PrefsField.Filter, new ContainerPrefsMsg { Filter = new List<string>() });
             }
@@ -413,7 +435,7 @@ namespace Alice.Containers
             Inventory? inventory = _target != null ? _target.GetInventory() : null;
             if (inventory == null)
             {
-                Say("Alice cannot see inside this chest yet");
+                Say(AliceText.L("alice_cs_cannot_see"));
                 return;
             }
             List<string> tokens = new List<string>();
@@ -427,13 +449,13 @@ namespace Alice.Containers
             }
             if (tokens.Count == 0)
             {
-                Say("The chest is empty: nothing to learn");
+                Say(AliceText.L("alice_cs_empty"));
                 return;
             }
             if (tokens.Count > max)
             {
                 tokens.RemoveRange(max, tokens.Count - max);
-                Say("Only the first " + max + " item types fit the list");
+                Say(AliceText.L("alice_cs_first_n", max));
             }
             Set(PrefsField.Mode | PrefsField.Filter, new ContainerPrefsMsg { Mode = VacuumMode.Filter, Filter = tokens });
         }
@@ -450,11 +472,11 @@ namespace Alice.Containers
             {
                 try
                 {
-                    if (!ChestSettings.Available() || string.IsNullOrEmpty(__result) || !ContainerSpecs.IsListed(__instance))
+                    if (!ChestSettings.Available() || string.IsNullOrEmpty(__result) || !ChestStock.IsServerContainer(__instance))
                     {
                         return;
                     }
-                    __result += "\n<color=#9a9a9a>[" + Hotkeys.Describe(AliceConfig.ChestSettingsKey.Value) + "] vacuum settings</color>";
+                    __result += "\n<color=#9a9a9a>" + AliceText.L("alice_cs_hover", Hotkeys.Describe(AliceConfig.ChestSettingsKey.Value)) + "</color>";
                 }
                 catch (Exception ex)
                 {

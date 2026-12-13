@@ -6,22 +6,25 @@ LOCAL ONLY. This never publishes anything: uploading to hexium.gg is "hex web", 
 game client in mind.
 
 Steps, each of which stops the fold with a message if it fails:
-  1. tools/check.sh  - plain-.NET tests, a Release build with 0 warnings and 0 errors, refcheck against the game assemblies.
+  1. tools/check.sh (tools/check.ps1 on Windows) - plain-.NET tests, a Release build with 0 warnings and 0 errors, refcheck against the game assemblies.
   2. One version everywhere: Alice.csproj <Version>, Plugin.cs ModVersion, HexiumDist/manifest.json version_number, the top
      heading of HexiumDist/CHANGELOG.md - and the built DLL must carry that version and be newer than every source file.
   3. The package files exist and look right: manifest fields, a 256x256 PNG icon (the owner's; never generated or altered here).
   4. Stage bin/Release/net472/Alice.dll into HexiumDist/plugins/ if the build's copy is not already there.
   5. Pack HexiumDist/Alice-v<version>.zip: entries written one by one with FORWARD slashes (Compress-Archive and some
-     ZipFile versions write backslashes, which mod loaders read as one flat filename), fixed timestamps so an unchanged
-     tree rebuilds the identical zip, and any superseded Alice-v*.zip removed (single files only; nothing is ever
-     cleared with rm -rf).
+     ZipFile versions write backslashes, which mod loaders read as one flat filename), every entry stamped with the BUILD
+     TIME, taken once when the fold starts (owner, 2026-12-13: "The build time"; before 0.15.1 every entry carried
+     1980-01-01, so an update extracted with its times kept had the same write time as the old DLL and BepInEx's plugin
+     cache, keyed on path and write time, loaded the new code under the old metadata), and any superseded Alice-v*.zip
+     removed (single files only; nothing is ever cleared with rm -rf).
   6. Reopen the zip and verify it: no backslash in any entry name, exactly the expected entries, every entry byte-identical
-     to its source file, the DLL hash equal to the built DLL's.
+     to its source file, every entry stamped with this fold's build time, the DLL hash equal to the built DLL's.
 
 usage: tools/fold.py [--no-check]
 """
 
 import argparse
+import datetime
 import hashlib
 import json
 import os
@@ -37,7 +40,9 @@ DIST = ROOT / "HexiumDist"
 NAME = "Alice"
 BUILT_DLL = ROOT / "bin" / "Release" / "net472" / (NAME + ".dll")
 BUILT_PDB = BUILT_DLL.with_suffix(".pdb")
-FIXED_DATE = (1980, 1, 1, 0, 0, 0)  # the earliest the zip format can encode
+# The build time, taken ONCE per fold and given to every entry (the zip format keeps local time to 2 s, so the seconds are made even).
+_now = datetime.datetime.now().replace(microsecond=0)
+BUILD_TIME = (_now.year, _now.month, _now.day, _now.hour, _now.minute, _now.second - _now.second % 2)
 PACKAGE_FILES = ["manifest.json", "README.md", "CHANGELOG.md", "icon.png"]
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 
@@ -47,15 +52,24 @@ def fail(message: str) -> None:
     sys.exit(1)
 
 
+def stamp_text() -> str:
+    return "%04d-%02d-%02d %02d:%02d:%02d" % BUILD_TIME
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+WINDOWS = os.name == "nt"
+CHECK = ROOT / "tools" / ("check.ps1" if WINDOWS else "check.sh")
+
+
 def run_check() -> None:
-    print("fold: running tools/check.sh (tests, 0-warning build, refcheck) ...")
-    result = subprocess.run([str(ROOT / "tools" / "check.sh")], cwd=str(ROOT))
+    print(f"fold: running tools/{CHECK.name} (tests, 0-warning build, refcheck) ...")
+    command = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(CHECK)] if WINDOWS else [str(CHECK)]
+    result = subprocess.run(command, cwd=str(ROOT))
     if result.returncode != 0:
-        fail("tools/check.sh did not pass")
+        fail(f"tools/{CHECK.name} did not pass")
 
 
 def read_versions() -> dict:
@@ -227,7 +241,7 @@ def pack(version: str, staged: pathlib.Path) -> pathlib.Path:
         for arcname, source in entries:
             if "\\" in arcname:
                 fail(f"backslash in entry name {arcname!r}")
-            info = zipfile.ZipInfo(arcname, date_time=FIXED_DATE)
+            info = zipfile.ZipInfo(arcname, date_time=BUILD_TIME)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             z.writestr(info, source.read_bytes())
@@ -254,12 +268,16 @@ def verify_zip(zip_path: pathlib.Path, dll: bytes) -> None:
         for name, data in expected.items():
             if z.read(name) != data:
                 fail(f"zip entry {name} differs from its source file")
+        stamps = sorted({info.date_time for info in z.infolist()})
+        if stamps != [BUILD_TIME]:
+            fail(f"zip entries are stamped {stamps}, expected only this fold's build time {BUILD_TIME}")
         print(f"fold: {zip_path.name} verified - {len(names)} entries, forward slashes, every entry equals its source")
         for info in sorted(z.infolist(), key=lambda i: i.filename):
             print(f"        {info.filename:<22} {info.file_size:>9} bytes")
 
 
-HEAVY = pathlib.Path.home() / "valheim-testbed" / "heavy.sh"
+# Windows (2026-12-13): heavy.ps1, the port of heavy.sh, run through PowerShell; os.execv has no exec-in-place there, so the fold waits for it.
+HEAVY = pathlib.Path.home() / "valheim-testbed" / ("heavy.ps1" if os.name == "nt" else "heavy.sh")
 
 
 def forge_readme() -> None:
@@ -276,6 +294,12 @@ def forge_readme() -> None:
                              "--manifest", str(DIST / "manifest.json"), "--code-root", str(ROOT), "--schema", "4", *(["--check-badges"] if "--check-badges" in sys.argv else [])], cwd=str(ROOT))
     if result.returncode != 0:
         fail("the README did not forge (see above)")
+    # The forge writes LF; the checkout writes CRLF (.gitattributes, 2026-12-13): written as a checkout would, so the chain's step 1a stays green.
+    readme = DIST / "README.md"
+    raw = readme.read_bytes()
+    crlf = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    if crlf != raw:
+        readme.write_bytes(crlf)
     if "<!-- README schema v4.1 -->" not in (DIST / "README.md").read_text(encoding="utf-8").splitlines()[:4]:
         fail("HexiumDist/README.md does not carry the schema v4.1 marker")
     texts = subprocess.run([sys.executable, "-X", "utf8", "-I", "-B", str(forge.parent / "check_store_texts.py"), str(DIST)])
@@ -290,6 +314,13 @@ def enter_the_memory_gate() -> None:
     time machine-wide, waits for cap + 8 GB of free RAM, memory-capped, logged to heavy.log). ALICE_GATED marks "already inside the gate", so the
     tools/check.sh it calls does not take the lock a second time (that would wait for itself for ever).
     """
+    if os.name == "nt":
+        if os.environ.get("ALICE_GATED") or not HEAVY.is_file():
+            return
+        os.environ["ALICE_GATED"] = "1"
+        gated = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HEAVY), os.environ.get("ALICE_GATE_CAP", "4G"),
+                                "alice-fold", sys.executable, "-I", str(pathlib.Path(__file__).resolve()), *sys.argv[1:]])
+        sys.exit(gated.returncode)
     if os.environ.get("ALICE_GATED") or not os.access(HEAVY, os.X_OK):
         return
     os.environ["ALICE_GATED"] = "1"
@@ -317,7 +348,7 @@ def main() -> int:
     zip_path = pack(version, staged)
     verify_zip(zip_path, dll)
     print(f"fold: DLL sha256 {sha256(dll)}")
-    print(f"fold: zip sha256 {sha256(zip_path.read_bytes())}")
+    print(f"fold: zip sha256 {sha256(zip_path.read_bytes())}, every entry stamped {stamp_text()} (the build time)")
     print("fold: done (local only: nothing was published, nothing was deployed to a game profile)")
     return 0
 

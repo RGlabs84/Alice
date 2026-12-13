@@ -41,9 +41,17 @@ namespace Alice.UI
             }
         }
 
+        /// <summary>What DrawTooltip drew last, and in which frame (Repaint only): read by the live test (phase U, U06 and U07).</summary>
+        internal static string LastTipDrawn = "";
+        internal static int LastTipFrame = -1;
+
         /// <summary>Call first thing in every window's OnGUI.</summary>
         public static void Begin()
         {
+            // 0.15.1 (Menus schema rule 7 as amended 2026-12-13, the same fix as Away from Home's f164d54): GUI.tooltip is IMGUI's ONE global
+            // string, not the window's, and nothing cleared it. With the mouse still, a closed window's tip was drawn by the next window. Each
+            // window clears it first, here, so a tip is drawn only when a control set it in this window's own pass; DrawTooltip comes last.
+            GUI.tooltip = string.Empty;
             GiltFrameTheme.EnsureBuilt(GiltFrameTheme.Gold, AliceConfig.PanelScale.Value);
             Ensure();
         }
@@ -99,6 +107,11 @@ namespace Alice.UI
             if (string.IsNullOrEmpty(text) || _tooltip == null)
             {
                 return;
+            }
+            if (Event.current.type == EventType.Repaint)
+            {
+                LastTipDrawn = text;
+                LastTipFrame = Time.frameCount;
             }
             GUIContent content = new GUIContent(text);
             float width = Mathf.Min(GiltFrameTheme.S(300f), bounds.width - 24f);

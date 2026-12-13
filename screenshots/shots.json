@@ -53,7 +53,11 @@
         "names": "none",
         "paths": "none"
       },
-      "claim": "A tidy chest is the first thing you notice"
+      "claim": "A tidy chest is the first thing you notice",
+      "still_true_in": [
+        "0.15.1"
+      ],
+      "still_true_note": "0.15.1 did not change the chest window or tidy rows (Containers/TidyChests.cs and the tall window unchanged, git diff f7d7fce); only which stacks count for crafting."
     },
     {
       "file": "screenshots/02-chest-before-after.jpg",
@@ -72,7 +76,11 @@
         "overlay": "none",
         "names": "none",
         "paths": "none"
-      }
+      },
+      "still_true_in": [
+        "0.15.1"
+      ],
+      "still_true_note": "0.15.1 changed only which chest stacks count for crafting and two child-container lookups; the chest window, tidy rows and their code (Containers/TidyChests.cs, the tall window) are unchanged (git diff f7d7fce)."
     },
     {
       "file": "screenshots/03-bigger-bag.jpg",
@@ -91,7 +99,11 @@
         "overlay": "none",
         "names": "none",
         "paths": "none"
-      }
+      },
+      "still_true_in": [
+        "0.15.1"
+      ],
+      "still_true_note": "0.15.1 did not touch the bag rows (no change under Containers/RowMath.cs or the bag code, git diff f7d7fce)."
     },
     {
       "file": "screenshots/04-bees-on-a-mountain.jpg",
@@ -110,7 +122,11 @@
         "overlay": "none",
         "names": "none",
         "paths": "none"
-      }
+      },
+      "still_true_in": [
+        "0.15.1"
+      ],
+      "still_true_note": "0.15.1 did not touch the beehive code (Protocol/HiveRules.cs and the hive patches unchanged, git diff f7d7fce)."
     },
     {
       "file": "screenshots/05-production-panel.jpg",
@@ -129,7 +145,11 @@
         "overlay": "none",
         "names": "none",
         "paths": "none"
-      }
+      },
+      "still_true_in": [
+        "0.15.1"
+      ],
+      "still_true_note": "0.15.1 did not touch the production panel (Production/ unchanged, git diff f7d7fce)."
     },
     {
       "file": "screenshots/06-chest-settings.jpg",
@@ -148,7 +168,11 @@
         "overlay": "none",
         "names": "none",
         "paths": "none"
-      }
+      },
+      "still_true_in": [
+        "0.15.1"
+      ],
+      "still_true_note": "The chest settings window is unchanged in 0.15.1; only how it finds the container under the crosshair changed (a child container is found too)."
     },
     {
       "file": "screenshots/07-sharing-window.jpg",
@@ -167,7 +191,11 @@
         "overlay": "none",
         "names": "none",
         "paths": "none"
-      }
+      },
+      "still_true_in": [
+        "0.15.1"
+      ],
+      "still_true_note": "0.15.1 did not touch the sharing window (Reporting/ unchanged, git diff f7d7fce)."
     }
   ]
 }

@@ -57,13 +57,13 @@ namespace Alice.Vacuum
                 }
                 if (list.Count > MaxItemsPerChest)
                 {
-                    sb.Append(", +").Append(list.Count - MaxItemsPerChest).Append(" more");
+                    sb.Append(", ").Append(AliceText.L("alice_vac_more", list.Count - MaxItemsPerChest));
                 }
                 sb.Append(" -> ").Append(chestName(order[i]));
             }
             if (order.Count > MaxChests)
             {
-                sb.Append(" (+").Append(order.Count - MaxChests).Append(order.Count - MaxChests == 1 ? " more chest)" : " more chests)");
+                sb.Append(' ').Append(AliceText.L(order.Count - MaxChests == 1 ? "alice_vac_more_chest_one" : "alice_vac_more_chest_many", order.Count - MaxChests));
             }
             return sb.ToString();
         }

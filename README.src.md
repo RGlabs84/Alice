@@ -31,9 +31,19 @@ Install it or don't: **the world behaves the same either way**, and every player
 
 ---
 
-{{rune ᛞ | NEW IN {{version}} | MORE ROOM, LESS MESS | 8b1e1e}}
+{{rune ᛞ | NEW IN {{version}} | WHAT THE CHESTS HOLD | 8b1e1e}}
 
-**Tall chests look right, your bag can have more rows, and bees can settle where they used to refuse.** All three need a server running **Wonderland 1.13.0**.
+**Everything in your chests that the server will take now counts, and nothing it won't take is promised.** Needs a server running **Wonderland 1.13.1**.
+
+| You | It |
+|---|---|
+| 🔩 **craft with bronze nails, bronze or cauldron food from a chest** | they count now: things made at a station used to be left out |
+| 🛒 **keep materials in a cart or a moored ship's hold** | they count too, the same as the server takes them |
+| ⚖️ **have stacks the server won't take** (spawned with cheats, on a server that refuses them) | the menus no longer show them as yours to use, and a refused craft corrects the numbers at once |
+| 🪨 **look at an Away from Home Keeper Stone** | {{key ChestSettingsKey}} opens its vacuum settings, like any chest |
+| 🌐 **play in another language** | Alice's windows, messages and hover lines follow your game's language, and so do Wonderland's own messages to you: 10 languages, the nine besides English machine-translated |
+
+**From 0.15.0: tall chests look right, your bag can have more rows, and bees can settle where they used to refuse.**
 
 | You | It |
 |---|---|
@@ -267,6 +277,15 @@ Everything here is **yours alone**; nothing changes what the server does. What i
 | 6 - Vacuum | {{key VacuumCooperation}} · {{key VacuumNudge}} · {{key VacuumToasts}} | the hand-over, the nudge, the "+12 Wood" message |
 | 6 - Vacuum | {{key ChestSettingsKey}} | `Ctrl+K`: a chest's vacuum settings |
 | 7 - Sharing | {{key ShareStats}} · {{key ReportedStatsServers}} · {{key ReportedStatsSent}} | sharing with a server's bot |
+
+</details>
+
+**Alice speaks your game's language** (new in 0.15.1): English, German, French, Spanish, Portuguese (Brazil), Russian, Polish, Chinese (Simplified), Korean and Japanese. **The nine translations are machine translations** until a native speaker corrects them.
+
+<details>
+<summary>🌐 <b>Fix a word, or add your language</b></summary>
+
+Put a JSON file of the words you want in `BepInEx/config/Alice/Translations/<Language>/` (the game's own language names: `German`, `Portuguese_Brazilian`, `Chinese` ...). It wins over the built-in words key by key; a key you leave out stays as it was, and a broken file is skipped with a warning in the log. `TEMPLATE-English.json` beside those folders always holds the current English, with every key. **What stays English:** the setting names and their descriptions in the config (they are the file's keys), the log, and key names such as `Shift+`.
 
 </details>
 

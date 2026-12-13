@@ -210,6 +210,41 @@ namespace AliceLink
             }
         }
 
+        /// <summary>A list of prefab hashes (string.GetStableHashCode of the prefab name): CraftSources.</summary>
+        public ParamBag SetHashes(ParamKey key, ICollection<int> hashes)
+        {
+            LinkWriter w = new LinkWriter(hashes.Count * 4 + 4).Count(hashes.Count);
+            foreach (int h in hashes)
+            {
+                w.I32(h);
+            }
+            return SetBlob(key, w.ToArray());
+        }
+
+        /// <summary>The hash list under <paramref name="key"/>, or null when the server did not send one (or it is damaged).</summary>
+        public HashSet<int>? GetHashes(ParamKey key)
+        {
+            try
+            {
+                if (!_d.TryGetValue((byte)key, out byte[]? b))
+                {
+                    return null;
+                }
+                LinkReader r = new LinkReader(b);
+                int n = r.Count();
+                HashSet<int> set = new HashSet<int>();
+                for (int i = 0; i < n; i++)
+                {
+                    set.Add(r.I32());
+                }
+                return set;
+            }
+            catch (LinkFormatException)
+            {
+                return null;
+            }
+        }
+
         public ParamBag SetSpecs(IList<ContainerSpec> specs)
         {
             LinkWriter w = new LinkWriter(specs.Count * 24 + 4).Count(specs.Count);
@@ -455,15 +490,37 @@ namespace AliceLink
     /// </summary>
     public sealed class CraftReserveReq
     {
+        /// <summary>Most chests one request may name: the server reads at most this many per request anyway.</summary>
+        public const int MaxHints = 48;
+
         public ZdoRef Station;
         public List<CraftNeed> Needs = new List<CraftNeed>();
         public CraftPurpose Purpose = CraftPurpose.Craft;
+
+        /// <summary>
+        /// Optional (Alice 0.15.1+, after Purpose): the chests the client counted these materials in, in the order it would take them.
+        /// The server reads them first and then the rest nearest first. A HINT, never a permission: every named chest passes the same
+        /// checks as any other, and one the server would not use is ignored. An older server stops reading after Purpose.
+        /// </summary>
+        public List<ZdoRef> Hints = new List<ZdoRef>();
 
         public void Write(LinkWriter w)
         {
             w.Ref(Station);
             CraftNeed.WriteList(w, Needs);
             w.U8((byte)Purpose);
+            if (Hints.Count > 0)
+            {
+                if (Hints.Count > MaxHints)
+                {
+                    throw new ArgumentException("craft request naming " + Hints.Count + " chests exceeds the limit of " + MaxHints);
+                }
+                w.Count(Hints.Count);
+                foreach (ZdoRef hint in Hints)
+                {
+                    w.Ref(hint);
+                }
+            }
         }
 
         public static CraftReserveReq Read(LinkReader r)
@@ -474,6 +531,14 @@ namespace AliceLink
                 Needs = CraftNeed.ReadList(r),
             };
             req.Purpose = r.Remaining > 0 ? (CraftPurpose)r.U8() : CraftPurpose.Craft;
+            if (r.Remaining > 0)
+            {
+                int n = r.Count(MaxHints);
+                for (int i = 0; i < n; i++)
+                {
+                    req.Hints.Add(r.Ref());
+                }
+            }
             return req;
         }
     }

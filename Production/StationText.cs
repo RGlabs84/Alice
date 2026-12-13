@@ -42,30 +42,29 @@ namespace Alice.Production
         /// <summary>What the server's last visit found, in words ("fed 4 s ago"); empty when there is nothing to say.</summary>
         public static string Reason(StationStatus s)
         {
-            string material = s.Kind == StationKind.Kiln ? "wood" : "ore";
             switch (s.Reason)
             {
                 case StationReason.Fed:
-                    return "fed " + Ago(s.NoteAgeSeconds) + " ago";
+                    return AliceText.L("alice_st_fed_ago", Ago(s.NoteAgeSeconds));
                 case StationReason.Full:
-                    return "full";
+                    return AliceText.L("alice_st_full");
                 case StationReason.NoFuelSource:
-                    return "no fuel in reach";
+                    return AliceText.L("alice_st_no_fuel");
                 case StationReason.NoInputSource:
-                    return "no " + material + " in reach";
+                    return AliceText.L(s.Kind == StationKind.Kiln ? "alice_st_no_wood" : "alice_st_no_ore");
                 case StationReason.KilnFilter:
-                    return "kiln filter: no allowed wood in reach";
+                    return AliceText.L("alice_st_kiln_filter");
                 case StationReason.OwnerBusy:
-                    return "waiting for its owner's game";
+                    return AliceText.L("alice_st_waiting_owner");
                 case StationReason.Blocked:
-                    return "blocked";
+                    return AliceText.L("alice_st_blocked");
                 default:
                     return "";
             }
         }
 
         /// <summary>What a station's second half is called: a kiln is fed wood, everything else ore.</summary>
-        public static string OreWord(StationKind kind) => kind == StationKind.Kiln ? "wood" : "ore";
+        public static string OreWord(StationKind kind) => AliceText.L(kind == StationKind.Kiln ? "alice_st_wood" : "alice_st_ore");
 
         /// <summary>The halves the player has taken over ("fuel by hand", "ore by hand", "wood by hand"); empty when every half the station has is automatic.</summary>
         public static string ByHand(StationStatus s)
@@ -75,23 +74,23 @@ namespace Alice.Production
             string oreWord = OreWord(s.Kind);
             if (fuel && ore)
             {
-                return "fuel and " + oreWord + " by hand";
+                return AliceText.L("alice_st_both_by_hand", oreWord);
             }
-            return fuel ? "fuel by hand" : ore ? oreWord + " by hand" : "";
+            return fuel ? AliceText.L("alice_st_fuel_by_hand") : ore ? AliceText.L("alice_st_ore_by_hand", oreWord) : "";
         }
 
         public static string Ago(ushort seconds)
         {
             if (seconds == ushort.MaxValue)
             {
-                return "never";
+                return AliceText.L("alice_st_never");
             }
             if (seconds < 90)
             {
-                return seconds + " s";
+                return AliceText.L("alice_st_seconds", seconds);
             }
             int minutes = seconds / 60;
-            return minutes < 90 ? minutes + " min" : (minutes / 60) + " h";
+            return minutes < 90 ? AliceText.L("alice_st_minutes", minutes) : AliceText.L("alice_st_hours", minutes / 60);
         }
 
         /// <summary>The reply status of a station request, in words. 255 is LinkClient.TimedOut ("the server never answered").</summary>
@@ -100,21 +99,21 @@ namespace Alice.Production
             switch ((int)status)
             {
                 case (int)Status.Denied:
-                    return "not allowed here";
+                    return AliceText.L("alice_st_denied");
                 case (int)Status.OutOfRange:
-                    return "too far away";
+                    return AliceText.L("alice_st_too_far");
                 case (int)Status.Busy:
-                    return "busy, try again";
+                    return AliceText.L("alice_st_busy");
                 case (int)Status.Disabled:
-                    return "this server has station controls off";
+                    return AliceText.L("alice_st_disabled");
                 case (int)Status.RateLimited:
-                    return "slow down";
+                    return AliceText.L("alice_st_slow");
                 case (int)Status.NotFound:
-                    return "the server does not auto-feed this one";
+                    return AliceText.L("alice_st_not_fed");
                 case 255:
-                    return "the server did not answer";
+                    return AliceText.L("alice_st_no_answer");
                 default:
-                    return "request failed (" + status + ")";
+                    return AliceText.L("alice_st_failed", status);
             }
         }
 

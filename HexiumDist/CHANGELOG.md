@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.15.1] - What the chests hold
+
+Ships with Wonderland 1.13.1; all of it needs that server. With an older Wonderland the menus count your nails and the server still says no.
+
+### Fixed
+- **Bronze nails, bronze, cauldron food and anything else you made at a station now count from chests.** The game marks who made a
+  stack, and Alice and the server left every such stack out. Weapons, armour and upgraded items still never come out of a chest.
+- **The menus only promise what the server will take.** The server now tells Alice its rules: whether it takes stacks spawned with
+  cheats (`AliceLinkCraftCheated`, on by default from Wonderland 1.13.1), and which containers it takes from, carts and moored ship holds
+  included. Alice follows whatever the server sends. With it on, what you craft from a cheated chest stack is not marked cheated.
+  Until now Alice counted cheated stacks the server then refused, without saying why.
+- **When the server still says no, its count wins.** A refused craft corrects the numbers in the menus for a few seconds, so a recipe
+  stops looking makeable when it is not.
+- **Alice names the chests she counted** when she asks, and the server reads those first. It reads at most 48 chests per request, so
+  in a base full of chests the right ones are no longer left out.
+- **Chest settings and the vacuum message find a container kept inside a piece**, like the store of Away from Home's Keeper Stone.
+- **A closed window's tooltip no longer shows up in the next window.** With the mouse left still, the tip of a button in the window
+  you just closed could appear over the next one. Each of Alice's windows now draws only its own tips.
+
+### Added
+- **Alice speaks your game's language**: English, German, French, Spanish, Portuguese (Brazil), Russian, Polish, Chinese (Simplified),
+  Korean and Japanese, following the language the game is set to. The nine besides English are **machine translations** until a native
+  speaker corrects them. Fix a word or add a language with a file in `BepInEx/config/Alice/Translations/<Language>/`; the current English
+  is in `TEMPLATE-English.json` there. Setting names, their descriptions and the log stay English.
+- **Wonderland's own messages in your language too**: its supply-switch and item-cache messages and the guards' default warnings arrive
+  in English (every player gets them, with or without Alice) and Alice shows them in yours. A message the server owner wrote is shown as written.
+
 ## [0.15.0] - More room, less mess
 
 Everything here needs a server running Wonderland 1.13.0. On any other server nothing changes.

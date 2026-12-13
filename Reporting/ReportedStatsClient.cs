@@ -290,33 +290,33 @@ namespace Alice.Reporting
             }
             PanelKit.Begin();
             Rect rect = PanelKit.Centred(560f, 440f);
-            SharedUI.GiltFrameTheme.DrawWindow(rect, "Share with Discord?"); // the title strip holds about 22 capitals: "Share with the Discord bot?" was clipped at both ends (seen in the first graphics run)
+            SharedUI.GiltFrameTheme.DrawWindow(rect, AliceText.L("alice_share_title")); // the title strip holds about 22 capitals: "Share with the Discord bot?" was clipped at both ends (seen in the first graphics run)
             Rect body = SharedUI.GiltFrameTheme.Body(rect);
             GUILayout.BeginArea(body);
             GUILayout.BeginVertical();
 
-            GUILayout.Label("This server can show a few of your numbers to its players through a Discord bot: how many things you have crafted and built, creatures and bosses you have killed, trees you felled, boss last hits and your best skill.", PanelKit.Wrap);
+            GUILayout.Label(AliceText.L("alice_share_what"), PanelKit.Wrap);
             GUILayout.Space(SharedUI.GiltFrameTheme.S(6f));
-            GUILayout.Label("It never sees where you are or what you carry, and nothing is sent unless you say yes here. You can change your mind at any time in the BepInEx config (section Sharing); the server then forgets your numbers the next time you join.", PanelKit.Wrap);
+            GUILayout.Label(AliceText.L("alice_share_privacy"), PanelKit.Wrap);
             GUILayout.FlexibleSpace();
 
             Action<ConsentAnswer, bool>? answer = _answer;
-            if (GUILayout.Button(new GUIContent("Share on this server", "Send these numbers to this server's bot, about once a minute."), SharedUI.GiltFrameTheme.Button))
+            if (GUILayout.Button(new GUIContent(AliceText.L("alice_share_yes"), AliceText.L("alice_share_yes_tip")), SharedUI.GiltFrameTheme.Button))
             {
                 Answer(answer, ConsentAnswer.Yes, false);
             }
-            if (GUILayout.Button(new GUIContent("Not on this server", "Send nothing to this server. You will not be asked here again."), SharedUI.GiltFrameTheme.Button))
+            if (GUILayout.Button(new GUIContent(AliceText.L("alice_share_no"), AliceText.L("alice_share_no_tip")), SharedUI.GiltFrameTheme.Button))
             {
                 Answer(answer, ConsentAnswer.No, false);
             }
-            if (GUILayout.Button(new GUIContent("Never share", "Send nothing to any server and never ask again."), SharedUI.GiltFrameTheme.Button))
+            if (GUILayout.Button(new GUIContent(AliceText.L("alice_share_never"), AliceText.L("alice_share_never_tip")), SharedUI.GiltFrameTheme.Button))
             {
                 Answer(answer, ConsentAnswer.No, true);
             }
             GUILayout.EndVertical();
             GUILayout.EndArea();
 
-            GUI.Label(SharedUI.GiltFrameTheme.FooterLine(rect), "Closing this (Esc) asks again next time.", SharedUI.GiltFrameTheme.Footer);
+            GUI.Label(SharedUI.GiltFrameTheme.FooterLine(rect), AliceText.L("alice_share_footer"), SharedUI.GiltFrameTheme.Footer);
             PanelKit.DrawTooltip(rect);
         }
 

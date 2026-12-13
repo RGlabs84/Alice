@@ -263,24 +263,24 @@ namespace Alice.Production
             }
             if (first)
             {
-                sb.Append("nothing added");
+                sb.Append(AliceText.L("alice_fill_nothing_added"));
                 return sb.ToString();
             }
             if (fromBag > 0 && fromChests > 0)
             {
-                sb.Append(" (").Append(fromBag).Append(" from your bag, ").Append(fromChests).Append(" from chests)");
+                sb.Append(' ').Append(AliceText.L("alice_fill_split", fromBag, fromChests));
             }
             else if (fromChests > 0)
             {
-                sb.Append(" (from chests)");
+                sb.Append(' ').Append(AliceText.L("alice_fill_from_chests"));
             }
             else
             {
-                sb.Append(" (from your bag)");
+                sb.Append(' ').Append(AliceText.L("alice_fill_from_bag"));
             }
             if (full)
             {
-                sb.Append(" - full");
+                sb.Append(' ').Append(AliceText.L("alice_fill_full_suffix"));
             }
             return sb.ToString();
         }

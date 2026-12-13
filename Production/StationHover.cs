@@ -43,7 +43,7 @@ namespace Alice.Production
             }
 
             text += status == null
-                ? "\n<color=#9a9a9a>Auto-supply: checking...</color>"
+                ? "\n<color=#9a9a9a>" + AliceText.L("alice_st_checking") + "</color>"
                 : "\n" + Describe(status) + "\n<color=#9a9a9a>" + Hints(status) + "</color>";
         }
 
@@ -51,17 +51,17 @@ namespace Alice.Production
         {
             if (!StationLogic.EffectivelyOn(s))
             {
-                return "<color=#ff7a7a>Auto-supply OFF</color>";
+                return "<color=#ff7a7a>" + AliceText.L("alice_st_supply_off") + "</color>";
             }
 
-            StringBuilder sb = new StringBuilder("<color=#8fd48f>Auto-supply ON</color>");
+            StringBuilder sb = new StringBuilder("<color=#8fd48f>" + AliceText.L("alice_st_supply_on") + "</color>");
             if (StationLogic.HasFuelHalf(s.Kind) && !s.FuelOn)
             {
-                sb.Append("  <color=#e0c060>fuel: by hand</color>");
+                sb.Append("  <color=#e0c060>").Append(AliceText.L("alice_st_fuel_hand")).Append("</color>");
             }
             if (StationLogic.HasOreHalf(s.Kind) && !s.OreOn)
             {
-                sb.Append("  <color=#e0c060>").Append(StationText.OreWord(s.Kind)).Append(": by hand</color>");
+                sb.Append("  <color=#e0c060>").Append(AliceText.L("alice_st_ore_hand", StationText.OreWord(s.Kind))).Append("</color>");
             }
             string why = StationText.Reason(s);
             if (why.Length > 0)
@@ -74,18 +74,18 @@ namespace Alice.Production
         private static string Hints(StationStatus s)
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append('[').Append(Name(AliceConfig.ToggleStationKey.Value)).Append("] switch");
+            sb.Append(AliceText.L("alice_st_key_switch", Name(AliceConfig.ToggleStationKey.Value)));
             if (StationLogic.HasFuelHalf(s.Kind))
             {
-                sb.Append("  [").Append(Name(AliceConfig.ToggleFuelKey.Value)).Append("] fuel");
+                sb.Append("  ").Append(AliceText.L("alice_st_key_fuel", Name(AliceConfig.ToggleFuelKey.Value)));
             }
             if (StationLogic.HasOreHalf(s.Kind))
             {
-                sb.Append("  [").Append(Name(AliceConfig.ToggleOreKey.Value)).Append("] ").Append(StationText.OreWord(s.Kind));
+                sb.Append("  ").Append(AliceText.L("alice_st_key_ore", Name(AliceConfig.ToggleOreKey.Value), StationText.OreWord(s.Kind)));
             }
             if (StationFill.Patched)
             {
-                sb.Append("  [Shift+E] fill");
+                sb.Append("  ").Append(AliceText.L("alice_st_key_fill"));
             }
             return sb.ToString();
         }

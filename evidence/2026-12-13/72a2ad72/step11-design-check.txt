@@ -1,0 +1,2 @@
+design-check: 23 claims - 19 pass, 0 broken, 0 missing, 4 not assessed
+  evidence sources: results read from 10 files, smoke NOT GIVEN

@@ -113,8 +113,22 @@ namespace Alice.Crafting
             {
                 return false;
             }
+            // The chests the materials were counted in, for the server to read first (0.15.1; an older server ignores them).
+            request.Hints = ChestStock.HintsFor(asked);
             return LinkClient.Request(Op.CraftReserve, request.Write, (status, body) =>
             {
+                if (status == Status.Insufficient && body != null)
+                {
+                    try
+                    {
+                        // The server's own totals for every line: the menu shows those for a few seconds instead of the local guess.
+                        ChestStock.Correct(CraftNeed.ReadList(body));
+                    }
+                    catch (LinkFormatException)
+                    {
+                        // an unreadable total changes nothing; the polite "not enough" still stands
+                    }
+                }
                 CraftReserveReply? reply = null;
                 if (status == Status.Ok && body != null)
                 {

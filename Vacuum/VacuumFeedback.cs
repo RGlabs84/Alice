@@ -49,7 +49,7 @@ namespace Alice.Vacuum
                 return;
             }
             _lastToast = now;
-            Toasts.Show("Vacuum: " + text);
+            Toasts.Show(AliceText.L("alice_vac_toast", text));
         }
 
         private static string ItemName(string token) => Localization.instance.Localize(token);
@@ -57,8 +57,9 @@ namespace Alice.Vacuum
         private static string ChestName(int prefabHash)
         {
             GameObject? prefab = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(prefabHash) : null;
-            Container? container = prefab != null ? prefab.GetComponent<Container>() : null;
-            return container != null && !string.IsNullOrEmpty(container.m_name) ? Localization.instance.Localize(container.m_name) : "a chest";
+            // The prefab's own Container, or a child's (ship holds, Away from Home's Keeper Stone store): the root alone missed those.
+            Container? container = prefab != null ? prefab.GetComponent<Container>() ?? prefab.GetComponentInChildren<Container>(true) : null;
+            return container != null && !string.IsNullOrEmpty(container.m_name) ? Localization.instance.Localize(container.m_name) : AliceText.L("alice_vac_a_chest");
         }
     }
 }

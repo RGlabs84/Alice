@@ -96,7 +96,7 @@ namespace Alice.Crafting
                 if (!player.HaveRequirements(recipe, false, quality, multiplier))
                 {
                     gui.m_craftTimer = -1f;
-                    Toasts.Show("Not enough materials in your inventory or the nearby chests");
+                    Toasts.Show(AliceText.L("alice_craft_not_enough"));
                 }
                 return;
             }
@@ -106,7 +106,7 @@ namespace Alice.Crafting
                 // Every craft of a batch must be able to finish, or the reservation would be left part-used (see FinishBatch). Vanilla's own
                 // per-craft check is "room for this one, bonus included", so ask for room for all of them, each with its largest bonus.
                 gui.m_craftTimer = -1f;
-                Toasts.Show($"Make room in your inventory for {units} of these first");
+                Toasts.Show(AliceText.L("alice_craft_make_room", units));
                 return;
             }
 
@@ -119,7 +119,7 @@ namespace Alice.Crafting
             {
                 _phase = Phase.None; // nothing was sent, so nothing was taken
                 gui.m_craftTimer = -1f;
-                Toasts.Show("Wonderland: one moment, then try again");
+                Toasts.Show(AliceText.L("alice_wl_one_moment"));
             }
         }
 
@@ -172,7 +172,7 @@ namespace Alice.Crafting
                 {
                     Abort("the craft outlasts the reservation");
                     gui.m_craftTimer = -1f;
-                    Toasts.Show($"This craft takes {remaining:0} s but the server holds chest materials for only {held:0} s");
+                    Toasts.Show(AliceText.L("alice_craft_too_long", remaining.ToString("0"), held.ToString("0")));
                     return;
                 }
             }
@@ -239,7 +239,7 @@ namespace Alice.Crafting
             {
                 // The clamp makes this impossible; if it happens the materials are not secured, so there is nothing to craft with.
                 Abort("the craft timer ended before the server answered");
-                Toasts.Show("Wonderland: the chests did not answer in time - nothing was used");
+                Toasts.Show(AliceText.L("alice_craft_late"));
                 return false;
             }
             Ticket? ticket = Active;
@@ -253,7 +253,7 @@ namespace Alice.Crafting
             if (Time.unscaledTime > ticket.Deadline)
             {
                 Abort("the reservation ran out");
-                Toasts.Show("The chest reservation ran out - nothing was used");
+                Toasts.Show(AliceText.L("alice_craft_ran_out"));
                 return false;
             }
             if (!ReferenceEquals(recipe.m_resources, ticket.Source) || quality != ticket.Quality || multiplier != ticket.Multiplier)
@@ -273,7 +273,7 @@ namespace Alice.Crafting
             if (!EscrowMath.BagShare(required, ticket.Held, CraftMath.Bag(player), out _))
             {
                 Abort("the bag no longer covers its share");
-                Toasts.Show("Your inventory changed - nothing was used");
+                Toasts.Show(AliceText.L("alice_craft_bag_changed"));
                 return false;
             }
             return true;
@@ -303,7 +303,7 @@ namespace Alice.Crafting
             {
                 Escrow.Commit(ticket.Id);
                 ProfileSaver.Request(); // the chests are final now; make the character final soon too (see ProfileSaver)
-                Toasts.Show("From chests: " + CraftMath.Summarise(ticket.Held));
+                Toasts.Show(AliceText.L("alice_craft_from_chests", CraftMath.Summarise(ticket.Held)));
             }
             else
             {
@@ -347,13 +347,13 @@ namespace Alice.Crafting
             {
                 Abort("the server did not answer");
                 gui.m_craftTimer = -1f;
-                Toasts.Show("Wonderland: the chests did not answer - nothing was used");
+                Toasts.Show(AliceText.L("alice_craft_no_answer"));
             }
             else if (_phase == Phase.Held && _ticket != null && now > _ticket.Deadline)
             {
                 Abort("the reservation ran out");
                 gui.m_craftTimer = -1f;
-                Toasts.Show("The chest reservation ran out - nothing was used");
+                Toasts.Show(AliceText.L("alice_craft_ran_out"));
             }
         }
 
@@ -425,21 +425,21 @@ namespace Alice.Crafting
             switch (status)
             {
                 case Status.Insufficient:
-                    return "Not enough of that in the nearby chests any more";
+                    return AliceText.L("alice_craft_insufficient");
                 case Status.Busy:
-                    return "A chest is open - try again in a moment";
+                    return AliceText.L("alice_craft_busy");
                 case Status.OutOfRange:
-                    return "The chests are too far from the crafting station";
+                    return AliceText.L("alice_craft_out_of_range");
                 case Status.Denied:
-                    return "Not allowed to use the chests here";
+                    return AliceText.L("alice_craft_denied");
                 case Status.Disabled:
-                    return "This server has crafting from chests off";
+                    return AliceText.L("alice_craft_disabled");
                 case Status.RateLimited:
-                    return "Slow down a moment";
+                    return AliceText.L("alice_slow_down");
                 case LinkClient.TimedOut:
-                    return "Wonderland did not answer - nothing was used";
+                    return AliceText.L("alice_craft_timed_out");
                 default:
-                    return "Crafting from chests failed (" + status + ") - nothing was used";
+                    return AliceText.L("alice_craft_failed", status);
             }
         }
 

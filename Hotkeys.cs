@@ -47,7 +47,7 @@ namespace Alice
         {
             if (shortcut.MainKey == KeyCode.None)
             {
-                return "(unbound)";
+                return AliceText.L("alice_unbound");
             }
             System.Text.StringBuilder sb = new System.Text.StringBuilder();
             foreach (KeyCode modifier in shortcut.Modifiers)

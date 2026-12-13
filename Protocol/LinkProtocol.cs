@@ -106,8 +106,10 @@ namespace AliceLink
     /// Crafting and building from containers are ALL-OR-NOTHING and the server is the only writer of any chest:
     /// CraftReserve takes every need out of the chests in one step and holds it in ESCROW; Commit forgets the escrow
     /// (the escrowed share was used); Cancel, a disconnect or the expiry hands it back. Eligible stacks are the same
-    /// on both sides: stackable (max stack above 1), quality 1, no crafter, no custom data, not cheated, world level
-    /// not below the game's (what Inventory.CountItems counts). Needs are named by the item's shared-name token (for
+    /// on both sides: stackable (max stack above 1), quality 1, no custom data, not cheated unless the server's
+    /// ParamKey.CraftRules says so, world level not below the game's (what Inventory.CountItems counts). Who crafted a stack does not
+    /// matter (0.15.1 / 1.13.1: the game stamps a crafter on everything made at a station, and vanilla ignores it when counting). The
+    /// chests are the server's ParamKey.CraftSources within ParamKey.CraftRange; a request may name the chests to read first (Hints). Needs are named by the item's shared-name token (for
     /// example "$item_wood"), never a localised name.
     ///
     /// NO TOP-UP (the owner): the client NEVER puts reserved items into the player's bag. The check counts bag + escrow;
@@ -253,6 +255,25 @@ namespace AliceLink
 
         /// <summary>u16 - least rows a player's bag has (the game: 4, at most 9). Sent with Feature.BagRows.</summary>
         BagRows = 12,
+
+        /// <summary>u16 - CraftRules bits: which stacks this server takes from chests beyond the fixed rules. Sent with CraftFromChests or
+        /// BuildFromChests (Wonderland 1.13.1+). Absent (an older server): treat as 0, the server's default.</summary>
+        CraftRules = 13,
+
+        /// <summary>blob - count, then i32 prefab hashes: every container prefab the server takes crafting and building materials from
+        /// (player-built, ship holds and carts included, row-growth exclusions too). Sent with CraftFromChests or BuildFromChests
+        /// (Wonderland 1.13.1+). Absent (an older server): the client falls back to the ContainerSpecs table.</summary>
+        CraftSources = 14,
+    }
+
+    /// <summary>The value of ParamKey.CraftRules.</summary>
+    [Flags]
+    public enum CraftRules : ushort
+    {
+        None = 0,
+
+        /// <summary>Cheated stacks are taken like clean ones (the server's AliceLinkCraftCheated).</summary>
+        CheatedCounts = 1,
     }
 
     /// <summary>A counter the game keeps per character that only the client can read. Unknown numbers from a newer client are ignored by the server.</summary>

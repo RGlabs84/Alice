@@ -114,7 +114,7 @@ namespace Alice.Containers
             }
             if (movable.Count == 0)
             {
-                StationControls.Toast("Nothing in your bag to stack");
+                StationControls.Toast(AliceText.L("alice_qs_nothing"));
                 return;
             }
 
@@ -124,7 +124,7 @@ namespace Alice.Containers
             List<(float, Container, ZNetView)> found = new List<(float, Container, ZNetView)>();
             foreach (Container container in UnityEngine.Object.FindObjectsByType<Container>(FindObjectsSortMode.None))
             {
-                if (!ChestStock.Usable(container, here, range, playerId))
+                if (!ChestStock.QuickStackUsable(container, here, range, playerId))
                 {
                     continue;
                 }
@@ -138,7 +138,7 @@ namespace Alice.Containers
             }
             if (found.Count == 0)
             {
-                StationControls.Toast("No nearby chest holds anything from your bag");
+                StationControls.Toast(AliceText.L("alice_qs_no_chest"));
                 return;
             }
             found.Sort((a, b) => a.Item1.CompareTo(b.Item1));
@@ -346,8 +346,8 @@ namespace Alice.Containers
             if (_current == null && Queue.Count == 0)
             {
                 StationControls.Toast(_moved > 0
-                    ? $"Stacked {_moved} item{(_moved == 1 ? "" : "s")} into {_chests} chest{(_chests == 1 ? "" : "s")}"
-                    : "Nothing could be stacked (the chests are full or in use)");
+                    ? AliceText.L("alice_qs_stacked_" + (_moved == 1 ? "1" : "n") + "_" + (_chests == 1 ? "1" : "n"), _moved, _chests)
+                    : AliceText.L("alice_qs_none_stacked"));
                 LinkClient.Verbose($"quick stack done in {Time.unscaledTime - _startedAt:0.0} s: {_moved} item(s) into {_chests} chest(s)");
             }
         }

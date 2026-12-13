@@ -1,0 +1,11 @@
+step 1a line endings match the checkout : PASS every tracked text file reads as a checkout writes it
+step 1 build, Release : PASS (exit 0) 0 Warning(s) | 0 Error(s)
+step 2 reference check, client : PASS (exit 0) RESULT: OK
+step 3 offline: tests\LinkTests : PASS (exit 0) OK - 460 checks passed
+step 3 offline: the translation checker (9L) : PASS (exit 0) check_translations: 0 failed of 10432 checks -> PASS
+step 4 stage the DLL and PDB : PASS DLL sha256 72a2ad72082c76596dc5d6bda9b02e5e47055977c5c88688798e1992004d1d95 (staged 72a2ad72082c)
+step 5 build the e2e driver (against the staged DLL) : PASS (exit 0) 0 Warning(s) | 0 Error(s)
+step 12 fold: check, README, CHANGELOG, zip : PASS (exit 0) fold: zip sha256 47d71e3985d7394fc2181b2dcebc22cbd93ac3467cb7b3e8d43751c8d2e6c63b, every entry stamped 2026-12-13 15:20:40 (the build time) | fold: done (local only: nothing was published, nothing was deployed to a game profile)
+step 12 the zip's DLL is the staged and tested DLL : PASS zip 72a2ad72082c, staged 72a2ad72082c
+step 12 the zip's entries all carry its build time : PASS zip sha256 47d71e3985d7394fc2181b2dcebc22cbd93ac3467cb7b3e8d43751c8d2e6c63b, stamped 2026-12-13 15:20:40
+==== CHAIN: NOT ASSESSED at the end (10 step result(s) reported; 7 NOT ASSESSED: step 6 server smoke (not applicable: Alice is a client mod; see Wonderland's tools\server-smoke.ps1); step 9 roles: vanilla view, client crash, server crash and restart (needs -WithScreen -Roles); steps 7 and 8 the live test with Wonderland (tests\e2e\run-alice-e2e.ps1: needs -WithScreen, a fold, and the owner's go); step 12u upgrade case (needs -Upgrade); step 9 with two real clients at once, a second player with its own input, a second human's judgement (Autotester Standard v2.2 section 5, what it still cannot do: one Steam account); the two-party case runs inside step 7 as phase T (H34), restart and a vanilla client's view as steps 9v, 9c, 9s; step 10 pictures approved on a review page (a person); step 11 design check (DESIGN-CHECK.tsv: python -I %USERPROFILE%\.claude\skills\design-check\scripts\design_check.py --project .)); staged DLL sha256 72a2ad72082c76596dc5d6bda9b02e5e47055977c5c88688798e1992004d1d95

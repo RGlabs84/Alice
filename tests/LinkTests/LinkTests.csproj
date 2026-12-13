@@ -31,6 +31,7 @@
     <Compile Include="..\..\Crafting\Pacing.cs" Link="Client\Pacing.cs" />
     <!-- The words used for a station's state (hover line and production panel) and the vacuum toast: no game types. -->
     <Compile Include="..\..\Production\StationText.cs" Link="Client\StationText.cs" />
+    <Compile Include="..\..\Localization\AliceText.cs" Link="Client\AliceText.cs" />
     <Compile Include="..\..\Vacuum\VacuumText.cs" Link="Client\VacuumText.cs" />
     <!-- Whether a client hands an offered ground stack to the server: the rule that must never take a stack from a player about to pick it up. -->
     <Compile Include="..\..\Vacuum\ReleaseRules.cs" Link="Client\ReleaseRules.cs" />

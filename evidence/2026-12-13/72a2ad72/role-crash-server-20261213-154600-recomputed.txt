@@ -1,0 +1,54 @@
+[E2E] INFO driver awake: role=crash rundir=%USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-154600 mark=alice-e2e-20261213-154600-44064 char=AliceE2E phases=(all)
+[E2E] INFO SAFETY: HOME=%USERPROFILE% XDG_CONFIG_HOME= persistentDataPath=%USERPROFILE%/AppData/LocalLow/IronGate/Valheim saveDir=%USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-154600/saves-client
+[E2E] INFO SAFETY: Steam relaunch guard + 11 Steam Cloud / achievement guards installed; saves -> %USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-154600/saves-client
+[E2E] INFO SAFETY: SteamAPI.RestartAppIfNecessary answered false without asking Steam (no relaunch through Steam)
+[E2E] PASS C01-menu main menu (FejdStartup) reached with SteamAPI initialised (persona 'The Rohan', Steam_76561198224105156)
+[E2E] PASS C02-redirect saves -> %USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-154600/saves-client, persistentDataPath/prefs -> %USERPROFILE%/AppData/LocalLow/IronGate/Valheim, Steam Cloud off
+[E2E] PASS C03-character throwaway character 'AliceE2E' created as FileSource.Local at %USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-154600/saves-client/characters_local/alicee2e.fch
+[E2E] INFO joining 127.0.0.1:2670 as AliceE2E (password from -password)
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] INFO connection status None -> Connecting
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] INFO connection status Connecting -> Connected
+[E2E] PASS C03-join joined 127.0.0.1:2670 as AliceE2E: Player.m_localPlayer in the world at (-61.2, 49.59, 6.89), player id 835038508, 14 s
+[E2E] INFO --- step Y: the crash case
+[E2E] INFO crash case: the server dies with a build reservation held
+[E2E] PASS Y01-linked the link is up (Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere)
+[E2E] INFO craft site: no flat spot for the workbench near (-21.35, 49.59, 54.38)
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] INFO fixture 'bench' = piece_workbench at (20.64, 32.78, -15.88)
+[E2E] INFO fixture 'chest-A' = piece_chest_wood at (20.64, 32.38, -18.88)
+[E2E] INFO fixture 'chest-B' = piece_chest_wood at (14.64, 32.35, -18.88)
+[E2E] INFO workbench facts: use distance 2 m, build range 20 m, requires roof True, requires fire False
+[E2E] INFO craft site at (20.64, 32.78, -15.88): chest A 3 m, chest B 6.7 m from the bench; standing at (20.64, 32.78, -14.28)
+[E2E] PASS Y03-held a build reservation is held (ticket 145883137)
+[E2E] PASS Y04-escrow the server holds the wood in escrow (4 item(s) in 2 reservation(s)); the server's total is: ArrowFlint 12, AxeHead1 1, Coins 7, Feathers 2, Flint 4, Torch 2, Wood 60 [in flight: 2]
+[E2E] INFO crash case armed (server); ticket 145883137
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] PASS Y06-server-died the connection ended when the rig killed the server
+[E2E] INFO client finished; Steam Cloud safety trips this session: 0; OnGUI calls seen by the driver: 0
+[E2E] DONE role=crash passed=8 failed=0 soft=0
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] INFO quitting the game (Application.Quit)
+[E2E] PASS H93-no-leftover no Valheim process from this rig's own game folder is left running when the run ends (0 left) (carried over from the run's own rig lines: seen only live)
+[E2E] PASS H92-registry the game's registry settings (HKCU\Software\IronGate) are exactly as before the run (the test wrote to them; put back from the export) (carried over from the run's own rig lines: seen only live)
+[E2E] PASS H90-rule2 the real game data (337 file(s) under AppData\LocalLow\IronGate and Steam Cloud's 892970) is byte-identical before and after (carried over from the run's own rig lines: seen only live)
+[E2E] PASS H01-server server log: Wonderland started and its Alice link is ready ('[Message:Wonderland] [Wonderland] Starting Wonderland v1.13.1 (server-only, built for Valheim 1.0+)...')
+[E2E] PASS H02-paired first server's log (logs\server1.LogOutput.log, the server the client joined): [Message:Wonderland] [Wonderland] [Alice] AliceE2E (PC): paired with Alice 0.15.1, link protocol 1, features Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere (client offered Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere, BagRows).
+[E2E] INFO H02b-second-server after the restart the client is NOT expected to be paired with the second server: the kill dropped its connection and the driver does not rejoin (Y06-server-died); 0 pairing line(s) in the second server's log (logs\server.LogOutput.log), so the absence of a pairing there is by design, not a fault
+[E2E] PASS H03-client-linked client log: 'Linked to Wonderland' line
+[E2E] PASS H04-patches every Alice Harmony patch group bound
+[E2E] PASS H05-no-errors no Error lines or exceptions from Alice or Wonderland in either BepInEx log
+[E2E] PASS H06-not-kicked the server never kicked or flagged the test client
+[E2E] PASS H08-no-unknown-tickets no 'did not know ticket' warning on either side
+[E2E] PASS H09-no-drift the escrow drift guard never fired
+[E2E] PASS H25-gate-selftest server log: the routed-RPC gate's start-up self-test passed
+[E2E] PASS H19-no-security-flags no [SECURITY:...] line other than the detect-only PositionWatch flags
+[E2E] PASS H20-nothing-in-cache nothing was parked in the item cache (missing bytes; 0 line(s))
+[E2E] PASS H21-no-journal the craft-escrow journal is gone (no reservation was open when the server stopped)
+[E2E] PASS H12-done client reported: [E2E] DONE role=crash passed=8 failed=0 soft=0
+[E2E] PASS H40-armed the driver armed the crash case (ticket #145883137 held, server killed)
+[E2E] PASS H41-journal-recovered after the kill the restarted server read the journal: [Message:Wonderland] [Wonderland] [CraftEscrow] journal read: 2 reservation(s) handed back, 0 dropped as never saved.
+[E2E] PASS H44-direct-handback the journal's refund went straight into the chest, not through the item cache (2 of 2 recovered reservation line(s) say '0 to the item cache')
+[E2E] PASS H42-totals-exact the server's count of every item is exactly what it was while the ticket was held (7 item(s) before, 7 after)
+[E2E] PASS H43-settled and the server had settled: nothing in escrow, nothing in flight

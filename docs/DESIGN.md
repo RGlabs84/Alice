@@ -564,8 +564,25 @@ the item being upgraded stays in the bag, and only the materials come from chest
    (`VacuumEngine.KnownNotToHold`) are not loaded at all. Each candidate is loaded once per request, the same rule as
    `ProductionSupplyEngine.BeginVisit`.
 2. **Eligible stacks:** only stackable materials. Never equipment or anything with `m_maxStackSize == 1`, and never a
-   stack with quality > 1 or crafter data. A spare sword in a chest can never be eaten as a material.
-3. **Order:** nearest chest first, and within a chest the smallest stack first, so the debit also consolidates.
+   stack with quality > 1, custom data, a lower world level, or a cheat mark unless `AliceLinkCraftCheated` is on. A spare
+   sword in a chest can never be eaten as a material. **Who crafted a stack does not matter** (0.15.1 / 1.13.1): the game
+   stamps a crafter on everything made at a crafting station (bronze nails, bronze, cauldron food; InventoryGui.DoCrafting) and its own count
+   ignores it; refusing crafter data left all of those out. The rule is ONE file compiled into both halves
+   (`Protocol/CraftRuleMath.cs`), and the server sends its cheated setting (`ParamKey.CraftRules`) and its source
+   prefabs (`ParamKey.CraftSources`) so the client counts exactly what it will take. A request may name the chests
+   the client counted (`CraftReserveReq.Hints`, at most 48): the server reads those first, then the rest nearest first,
+   at most 48 per request (reaching the limit is logged). An `Insufficient` reply's totals replace the client's count for 10 s.
+   **The owner's decisions, 2026-12-13** (review page "Alice 0.15.1 and Wonderland 1.13.1: three choices about chest crafting",
+   verdicts read back from its `picks` collection: 3 saved of 3):
+   - q01-cheated-stacks: "turn-on" (9:12:34 AM). Then, asked whether the shipped default changes too: "Default on for everyone".
+     Wonderland 1.13.1 ships `AliceLinkCraftCheated = true`; a config saved by 1.13.0 or older keeps its value. What is crafted from a
+     cheated chest stack is not marked cheated (the materials never pass through the bag). Alice assumes no default: it counts what
+     the server's `ParamKey.CraftRules` says.
+   - q03-vacuum-merge: "as-vanilla" (9:12:43 AM): the vacuum merges a cheated ground item into a matching stack as the game does; no
+     separate-slot rule.
+   - q02-stone-as-source: "allow" (9:12:51 AM): Away from Home's Keeper Stone store is a crafting and building source like any
+     player-built chest.
+3. **Order:** the chests the request names first, then nearest first; within a chest the smallest stack first, so the debit also consolidates.
 4. **All or nothing:** sum across sources first. If the total is short, reply `Insufficient{have[]}` and write
    nothing.
 5. **Commit:** remove from each scratch inventory, `ZdoInventoryIO.Save` each one, record the ledger, write the

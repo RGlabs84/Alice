@@ -62,19 +62,19 @@ namespace Alice.Production
             }
             if (isFireplace && mask == StationFlags.OreOn)
             {
-                Toast(name + ": a fire has no ore to feed");
+                Toast(AliceText.L("alice_st_fire_no_ore", name));
                 return;
             }
             if (!takesFuel && mask == StationFlags.FuelOn)
             {
-                Toast(name + ": it has no fuel to feed (it is fed wood)"); // a kiln: the server never feeds fuel to a station without a fuel item
+                Toast(AliceText.L("alice_st_kiln_no_fuel", name)); // a kiln: the server never feeds fuel to a station without a fuel item
                 return;
             }
 
             SetStationPrefsReq request = StationLogic.Decide(id.Value, mask, StationCache.Get(id.Value));
             if (!LinkClient.Request(Op.SetStationPrefs, request.Write, (status, body) => OnReply(name, mask, status, body)))
             {
-                Toast("Wonderland: one moment, then try again");
+                Toast(AliceText.L("alice_wl_one_moment"));
             }
         }
 
@@ -85,7 +85,7 @@ namespace Alice.Production
             SetStationsInAreaReq request = new SetStationsInAreaReq { Action = action, Radius = radius };
             if (!LinkClient.Request(Op.SetStationsInArea, request.Write, (status, body) => OnAreaReply(action, radius, status, body)))
             {
-                Toast("Wonderland: one moment, then try again");
+                Toast(AliceText.L("alice_wl_one_moment"));
             }
         }
 
@@ -93,7 +93,7 @@ namespace Alice.Production
         {
             if (status != Status.Ok || body == null)
             {
-                Toast("Stations: " + Why(status));
+                Toast(AliceText.L("alice_st_stations_why", Why(status)));
                 return;
             }
             List<StationStatus> changed = StationStatus.ReadList(body);
@@ -103,8 +103,8 @@ namespace Alice.Production
             }
             string what = action == AreaAction.AllOff || action == AreaAction.KilnsOff ? "off" : "on";
             Toast(changed.Count == 0
-                ? $"No station within {radius:0} m needed switching {what}"
-                : $"{changed.Count} station(s) within {radius:0} m switched {what}");
+                ? AliceText.L(what == "off" ? "alice_st_area_none_off" : "alice_st_area_none_on", radius.ToString("0"))
+                : AliceText.L(what == "off" ? "alice_st_area_off" : "alice_st_area_on", changed.Count, radius.ToString("0")));
         }
 
         private static void OnReply(string name, StationFlags mask, Status status, LinkReader? body)
@@ -128,13 +128,13 @@ namespace Alice.Production
             switch (mask)
             {
                 case StationFlags.Enabled:
-                    return s.Enabled ? "auto-supply ON" : "auto-supply OFF";
+                    return s.Enabled ? AliceText.L("alice_st_verb_on") : AliceText.L("alice_st_verb_off");
                 case StationFlags.FuelOn:
-                    return s.FuelOn ? "fuel is fed automatically" : "fuel is yours to feed";
+                    return s.FuelOn ? AliceText.L("alice_st_verb_fuel_auto") : AliceText.L("alice_st_verb_fuel_hand");
                 case StationFlags.OreOn:
-                    return s.OreOn ? "ore is fed automatically" : "ore is yours to feed";
+                    return s.OreOn ? AliceText.L("alice_st_verb_ore_auto") : AliceText.L("alice_st_verb_ore_hand");
                 default:
-                    return "updated";
+                    return AliceText.L("alice_st_verb_updated");
             }
         }
 

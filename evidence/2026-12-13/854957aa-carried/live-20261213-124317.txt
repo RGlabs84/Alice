@@ -1,0 +1,640 @@
+[E2E] INFO driver awake: role=client rundir=%USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-124317 mark=alice-e2e-20261213-124317-38212 char=AliceE2E phases=(all)
+[E2E] INFO SAFETY: HOME=%USERPROFILE% XDG_CONFIG_HOME= persistentDataPath=%USERPROFILE%/AppData/LocalLow/IronGate/Valheim saveDir=%USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-124317/saves-client
+[E2E] INFO SAFETY: Steam relaunch guard + 11 Steam Cloud / achievement guards installed; saves -> %USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-124317/saves-client
+[E2E] INFO SAFETY: SteamAPI.RestartAppIfNecessary answered false without asking Steam (no relaunch through Steam)
+[E2E] PASS C01-menu main menu (FejdStartup) reached with SteamAPI initialised (persona 'The Rohan', Steam_76561198224105156)
+[E2E] PASS C02-redirect saves -> %USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-124317/saves-client, persistentDataPath/prefs -> %USERPROFILE%/AppData/LocalLow/IronGate/Valheim, Steam Cloud off
+[E2E] PASS C03-character throwaway character 'AliceE2E' created as FileSource.Local at %USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-124317/saves-client/characters_local/alicee2e.fch
+[E2E] INFO joining 127.0.0.1:2670 as AliceE2E (password from -password)
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] INFO connection status None -> Connecting
+[E2E] INFO connection status Connecting -> Connected
+[E2E] PASS C03-join joined 127.0.0.1:2670 as AliceE2E: Player.m_localPlayer in the world at (-258.85, 36.17, 70.63), player id 936549418, 14 s
+[E2E] INFO --- step S: the scenario
+[E2E] INFO --- step L: link
+[E2E] PASS L01-loaded Alice loaded and applied its patch groups (Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere, BagRows)
+[E2E] PASS L02-linked the link is Welcomed 0.0 s after joining: Wonderland 1.13.1, protocol 1, features Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere
+[E2E] PASS L03-features the server granted every feature this Alice offers (Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere)
+[E2E] PASS L04-protocol protocol 1 = 1
+[E2E] PASS L05-specs the server sent its container size table (18 prefabs)
+[E2E] INFO server parameters: open range 8 m, area radius max 32 m, vacuum flags Release, Nudge, Prefs, Toasts
+[E2E] PASS S01-consent-asks the sharing window opened by itself after the link came up
+[E2E] PASS S01a-modal while the sharing window is open the game does not take input (modal like the inventory)
+[E2E] PASS S01b-released closing the window gives the input back
+[E2E] INFO OnGUI calls seen so far by the driver's own MonoBehaviour: 0 (0 would mean this headless client never draws Alice's IMGUI windows)
+[E2E] INFO --- step G: Fulings kept out of the Meadows by day (Wonderland 1.12.11)
+[E2E] INFO fulings: EnvMan.IsDay() True after waiting 17 s (day fraction 0.25)
+[E2E] PASS G0-day it is day on the client
+[E2E] INFO fulings: spots Goblin 20 m away at (-258.85, 36.17, 90.63) in Meadows; GoblinShaman 20 m away at (-239.83, 36.17, 76.81) in Meadows; Boar 20 m away at (-247.1, 36.17, 54.45) in Meadows; Draugr 20 m away at (-270.61, 36.17, 54.45) in Meadows; GoblinBruteBros 28 m away at (-285.48, 36.17, 79.28) in Meadows
+[E2E] INFO fulings: after 10 s (still day: True): Goblin gone after 0.10 s; GoblinShaman gone after 0.10 s; Boar still there; Draugr still there; GoblinBruteBros still there
+[E2E] PASS G1-Goblin a Goblin created in Meadows by day was removed by the server after 0.10 s
+[E2E] PASS G2-GoblinShaman a GoblinShaman created in Meadows by day was removed by the server after 0.10 s
+[E2E] PASS G3-Boar a Boar created in Meadows by day is left alone (control)
+[E2E] PASS G4-Draugr a Draugr created in Meadows by day is left alone (control)
+[E2E] PASS G5-GoblinBruteBros a GoblinBruteBros created in Meadows by day is left alone (control)
+[E2E] PASS G9-cleared none of the test creatures is left in the world
+[E2E] INFO --- step P: production
+[E2E] INFO fixture 'smelter' = smelter at (-255.85, 35.95, 75.63)
+[E2E] INFO fixture 'kiln' = charcoal_kiln at (-253.02, 35.94, 70.73)
+[E2E] INFO fixture 'fire' = fire_pit at (-263.18, 35.95, 68.13)
+[E2E] INFO fixture 'far-kiln' = charcoal_kiln at (-257.35, 34.43, 41.03)
+[E2E] PASS P00-fixtures built 4 stations: smelter smelter, kiln charcoal_kiln, fire fire_pit, far-kiln charcoal_kiln
+[E2E] INFO station 'smelter' -316729797:40 is 5.8 m from the character
+[E2E] INFO station 'kiln' -316729797:41 is 5.8 m from the character
+[E2E] INFO station 'fire' -316729797:42 is 5 m from the character
+[E2E] INFO station 'far-kiln' -316729797:45 is 29.7 m from the character
+[E2E] PASS P01-known the server lists all four stations within 32 m (4 rows, Ok, 0.1 s)
+[E2E] PASS P01-smelter 'smelter' is reported as Smelter (expected Smelter), flags All, reason Unknown
+[E2E] PASS P01-kiln 'kiln' is reported as Kiln (expected Kiln), flags All, reason Unknown
+[E2E] PASS P01-fire 'fire' is reported as Fireplace (expected Fireplace), flags All, reason Unknown
+[E2E] PASS P01-far-kiln 'far-kiln' is reported as Kiln (expected Kiln), flags All, reason Unknown
+[E2E] PASS P02-hover-smelter the hover text of 'smelter' carries Alice's line (0.0 s): "Smelter (Coal 0/20)|[E] Add Coal|Auto-supply ON|[H] switch  [Shift+H] fuel  [Ctrl+H] ore  [Shift+E] fill"
+[E2E] PASS P02-hover-kiln the hover text of 'kiln' carries Alice's line (0.0 s): "Charcoal Kiln (0/25) |[E] Add Wood|Auto-supply ON|[H] switch  [Ctrl+H] wood  [Shift+E] fill"
+[E2E] PASS P02-hover-fire the hover text of 'fire' carries Alice's line (0.0 s): "Fire|( Fuel 1/10 )|[E] Use Wood|[1-8] Use item|Auto-supply ON|[H] switch  [Shift+H] fuel  [Shift+E] fill"
+[E2E] PASS P03-station H switches the smelter's auto-supply off (flags now FuelOn, OreOn; toast: Smelter: auto-supply OFF)
+[E2E] PASS P03-station-on H switches it back on (flags now All; toast: Smelter: auto-supply ON)
+[E2E] PASS P03-fuel Shift+H stops feeding fuel (flags now Enabled, OreOn; toast: Smelter: fuel is yours to feed)
+[E2E] PASS P03-fuel-on Shift+H resumes feeding fuel (flags now All; toast: Smelter: fuel is fed automatically)
+[E2E] PASS P03-ore Ctrl+H stops feeding ore (flags now Enabled, FuelOn; toast: Smelter: ore is yours to feed)
+[E2E] PASS P03-ore-on Ctrl+H resumes feeding ore (flags now All; toast: Smelter: ore is fed automatically)
+[E2E] PASS P03-fire-ore Ctrl+H on a fire says it has no ore and changes nothing
+[E2E] PASS P04-all-off Ctrl+Shift+H switches the three near stations off and leaves the far one (30 m away) (3 station(s) within 20 m switched off)
+[E2E] PASS P04-all-on Ctrl+Shift+J switches them back on (3 station(s) within 20 m switched on)
+[E2E] PASS P05-range a switch request for a station 29.7 m away (server limit about 12 m) is refused: OutOfRange
+[E2E] PASS P06-open Ctrl+P opens the production panel
+[E2E] PASS P06-modal while the panel is open the game does not take input
+[E2E] PASS P06-rows the panel lists all four stations (4 rows)
+[E2E] PASS P06-toggle the panel's switch turns the kiln's auto-supply off
+[E2E] PASS P06-toggle-back and on again
+[E2E] PASS P06-kilns-off the panel's 'Kilns off' switches both kilns (the far one too: the panel reaches 32 m) and not the fire or the smelter
+[E2E] PASS P06-kilns-on 'Kilns on' puts them back
+[E2E] PASS P06-close Ctrl+P closes it and the input comes back
+[E2E] PASS P06-esc the game menu (Esc) closes the panel
+[E2E] INFO --- step K: chests
+[E2E] INFO craft site: no flat spot for the workbench near (-219, 36.17, 118.13)
+[E2E] INFO craft site: (-197.8, 36.17, 59.86) is water; trying another direction
+[E2E] INFO craft site: (-237.65, 36.17, 12.37) is water; trying another direction
+[E2E] INFO fixture 'bench' = piece_workbench at (-295.71, 32.43, 28.33)
+[E2E] INFO fixture 'chest-A' = piece_chest_wood at (-295.71, 31.52, 34.33)
+[E2E] INFO fixture 'chest-B' = piece_chest_wood at (-301.71, 31.87, 31.33)
+[E2E] INFO workbench facts: use distance 2 m, build range 20 m, requires roof True, requires fire False
+[E2E] INFO craft site at (-295.71, 32.43, 28.33): chest A 6.1 m, chest B 6.7 m from the bench; standing at (-295.71, 32.43, 29.93)
+[E2E] INFO fixture 'chest-rows' = piece_chest_wood at (-294.08, 32.11, 26.17)
+[E2E] PASS K01-rows a new empty chest is 4 rows high from the start (vanilla 2, the server's table says 4)
+[E2E] PASS K01a-hover the chest's hover text names the settings key: "Chest ( EMPTY )|[E] Open (Hold to stack)|[Ctrl+K] vacuum settings"
+[E2E] INFO K02 trials: #1: opened in 0.7 s, escalations 1; #2: opened in 0.7 s, escalations 1; #3: opened in 0.7 s, escalations 1; #4: opened in 0.6 s, escalations 0; #5: opened in 0.7 s, escalations 1
+[E2E] PASS K02-reliable-open a chest the SERVER owned opened every time (5 of 5); Alice escalated in 4: #1: opened in 0.7 s, escalations 1; #2: opened in 0.7 s, escalations 1; #3: opened in 0.7 s, escalations 1; #4: opened in 0.6 s, escalations 0; #5: opened in 0.7 s, escalations 1
+[E2E] PASS K02a-escalated the escalation really ran in at least one trial (4 of 5)
+[E2E] PASS K03-own-open a chest we own opens in 0.0 s with no request to the server
+[E2E] PASS K03a-released closed again, the chest is not left open or flagged in use (nothing reopened it)
+[E2E] INFO --- step X: craft
+[E2E] INFO recipes at the workbench with plain materials: Tankard
+[E2E] INFO recipe under test: Tankard = 5 FineWood + 2 Resin
+[E2E] PASS X1-split-open the workbench opened its crafting window
+[E2E] PASS X1-split-listed the recipe 'Tankard' is offered
+[E2E] INFO X1-split before: finewood bag 2 chests 10 ground 0 = 12, resin bag 1 chests 8 ground 0 = 9
+[E2E] INFO X1-split t+0.0s: craft timer 0.00 (duration 2, multi False 6), Alice phase Requesting, ticket none, visible True, station yes, in use distance True, dt 0.033, timeScale 1
+[E2E] PASS X1-split-bag-clean nothing ever appeared in the bag during the craft
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] INFO X1-split after: finewood bag 0 chests 7 ground 0 = 7, resin bag 0 chests 7 ground 0 = 7, tankard bag 1 chests 0 ground 0 = 1
+[E2E] PASS X1-split-count bag and two chests pay together: every item's total (bag + chests + ground) changed by exactly the recipe's cost and +1 product
+[E2E] INFO X1-split server before: ArrowFlint 16, Coins 15, Feathers 1, FineWood 10, Resin 8 | after: ArrowFlint 16, Coins 15, Feathers 1, FineWood 7, Resin 7
+[E2E] PASS X1-split-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag changed by exactly the same
+[E2E] PASS X1-split-crafted one Tankard is in the bag (1) after 2.0 s
+[E2E] PASS X1-split-share-FineWood FineWood: the bag gave its 2 (now 0) and the chests 3 (cost 5)
+[E2E] PASS X1-split-share-Resin Resin: the bag gave its 1 (now 0) and the chests 1 (cost 2)
+[E2E] PASS X1-split-toast the toast said where it came from (From chests: 3 Finewood, 1 Resin | 1 New unlocks in message log.)
+[E2E] PASS X1-split-requests one reserve, a commit (a resend is allowed), no cancel
+[E2E] PASS X1-split-no-ticket no reservation is left open
+[E2E] PASS X2-cancel-open the workbench opened its crafting window
+[E2E] PASS X2-cancel-listed the recipe 'Tankard' is offered
+[E2E] INFO X2-cancel before: finewood bag 2 chests 10 ground 0 = 12, resin bag 1 chests 8 ground 0 = 9
+[E2E] INFO X2-cancel t+0.0s: craft timer 0.00 (duration 2, multi False 6), Alice phase Requesting, ticket none, visible True, station yes, in use distance True, dt 0.033, timeScale 1
+[E2E] INFO X2-cancel held: finewood bag 2 chests 10 ground 0 = 12, resin bag 1 chests 8 ground 0 = 9; ticket holds finewood 3, resin 1
+[E2E] PASS X2-cancel-bag-clean nothing ever appeared in the bag during the craft
+[E2E] INFO X2-cancel after: finewood bag 2 chests 10 ground 0 = 12, resin bag 1 chests 8 ground 0 = 9
+[E2E] PASS X2-cancel-count cancel at once: everything goes back: every item's total (bag + chests + ground) changed by exactly nothing
+[E2E] INFO X2-cancel server before: ArrowFlint 16, Coins 15, Feathers 1, FineWood 10, Resin 8 | after: ArrowFlint 16, Coins 15, Feathers 1, FineWood 10, Resin 8
+[E2E] PASS X2-cancel-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag changed by exactly the same
+[E2E] PASS X2-cancel-requests one reserve then one cancel, no commit
+[E2E] PASS X2-cancel-no-ticket no reservation is left open
+[E2E] PASS X3-short-open the workbench opened its crafting window
+[E2E] PASS X3-short-listed the recipe 'Tankard' is offered
+[E2E] INFO X3-short before: finewood bag 2 chests 2 ground 0 = 4, resin bag 1 chests 8 ground 0 = 9
+[E2E] PASS X3-short-bag-clean nothing ever appeared in the bag during the craft
+[E2E] INFO X3-short after: finewood bag 2 chests 2 ground 0 = 4, resin bag 1 chests 8 ground 0 = 9
+[E2E] PASS X3-short-count the chests are one short: nothing is reserved, nothing consumed: every item's total (bag + chests + ground) changed by exactly nothing
+[E2E] INFO X3-short server before: ArrowFlint 16, Coins 15, Feathers 1, FineWood 2, Resin 8 | after: ArrowFlint 16, Coins 15, Feathers 1, FineWood 2, Resin 8
+[E2E] PASS X3-short-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag changed by exactly the same
+[E2E] PASS X3-short-requests nothing was reserved, committed or cancelled
+[E2E] PASS X3-short-said the player was told (Not enough materials in your inventory or the nearby chests)
+[E2E] PASS X3-short-no-ticket no reservation is left open
+[E2E] INFO bag filled: 1 empty slot(s) of 32
+[E2E] PASS X4-fullbag-open the workbench opened its crafting window
+[E2E] PASS X4-fullbag-listed the recipe 'Tankard' is offered
+[E2E] INFO X4-fullbag before: finewood bag 2 chests 10 ground 0 = 12, hammer bag 29 chests 0 ground 0 = 29, resin bag 1 chests 8 ground 0 = 9
+[E2E] INFO X4-fullbag t+0.0s: craft timer 0.00 (duration 2, multi False 6), Alice phase Requesting, ticket none, visible True, station yes, in use distance True, dt 0.034, timeScale 1
+[E2E] INFO X4-fullbag t+2.0s: craft timer 1.97 (duration 2, multi False 6), Alice phase Held, ticket 134938627, visible True, station yes, in use distance True, dt 0.033, timeScale 1
+[E2E] PASS X4-fullbag-bag-clean nothing ever appeared in the bag during the craft
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] INFO X4-fullbag after: finewood bag 0 chests 7 ground 0 = 7, hammer bag 29 chests 0 ground 0 = 29, resin bag 0 chests 7 ground 0 = 7, tankard bag 1 chests 0 ground 0 = 1
+[E2E] PASS X4-fullbag-count a nearly full bag (room for the product only) still crafts: every item's total (bag + chests + ground) changed by exactly the recipe's cost and +1 product
+[E2E] INFO X4-fullbag server before: ArrowFlint 16, Coins 15, Feathers 1, FineWood 10, Resin 8 | after: ArrowFlint 16, Coins 15, Feathers 1, FineWood 7, Resin 7
+[E2E] PASS X4-fullbag-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag changed by exactly the same
+[E2E] PASS X4-fullbag-crafted one Tankard is in the bag (1) after 2.0 s
+[E2E] PASS X4-fullbag-share-FineWood FineWood: the bag gave its 2 (now 0) and the chests 3 (cost 5)
+[E2E] PASS X4-fullbag-share-Resin Resin: the bag gave its 1 (now 0) and the chests 1 (cost 2)
+[E2E] PASS X4-fullbag-toast the toast said where it came from (From chests: 3 Finewood, 1 Resin)
+[E2E] PASS X4-fullbag-requests one reserve, a commit (a resend is allowed), no cancel
+[E2E] PASS X4-fullbag-no-ticket no reservation is left open
+[E2E] PASS X5-nails-staged 30 bronze nails made by this character are in chest A
+[E2E] PASS X5-nails-count the menu counts crafter-stamped nails (30 of 30)
+[E2E] PASS X5-nails-answer the server answered Ok (Ok; took 10 $item_bronzenails; totals none)
+[E2E] PASS X5-nails-taken the server took exactly what was asked
+[E2E] PASS X5-nails-count-unchanged bag + chests + ground ended exactly as they began
+[E2E] PASS X5-nails-ledger the SERVER's count plus the bag ended exactly as it began, nothing in flight
+[E2E] INFO oracle: set AliceLinkCraftCheated=false -> {"ok":true,"key":"AliceLinkCraftCheated","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkCraftCheated value=false","at_utc":"2026-12-13T17:47:51.8842057Z","server_time":236.36}
+[E2E] PASS X6-thistle-off-count with AliceLinkCraftCheated off, the menu does not count the cheated thistle (0)
+[E2E] PASS X6-thistle-off-answer the server answered Insufficient (Insufficient; took nothing; totals 0 $item_thistle)
+[E2E] PASS X6-thistle-off-count-unchanged bag + chests + ground ended exactly as they began
+[E2E] PASS X6-thistle-off-ledger the SERVER's count plus the bag ended exactly as it began, nothing in flight
+[E2E] PASS X6-thistle-clean-count control: clean thistle with the setting off is counted (20 of 20)
+[E2E] PASS X6-thistle-clean-answer the server answered Ok (Ok; took 5 $item_thistle; totals none)
+[E2E] PASS X6-thistle-clean-taken the server took exactly what was asked
+[E2E] PASS X6-thistle-clean-count-unchanged bag + chests + ground ended exactly as they began
+[E2E] PASS X6-thistle-clean-ledger the SERVER's count plus the bag ended exactly as it began, nothing in flight
+[E2E] INFO oracle: set AliceLinkCraftCheated=true -> {"ok":true,"key":"AliceLinkCraftCheated","before":false,"after":true,"section":"20 - Alice Link","command":"set key=AliceLinkCraftCheated value=true","at_utc":"2026-12-13T17:48:18.0761542Z","server_time":262.55}
+[E2E] PASS X6-thistle-on-count with it on (the default), the menu counts them (20 of 20)
+[E2E] PASS X6-thistle-on-answer the server answered Ok (Ok; took 5 $item_thistle; totals none)
+[E2E] PASS X6-thistle-on-taken the server took exactly what was asked
+[E2E] PASS X6-thistle-on-count-unchanged bag + chests + ground ended exactly as they began
+[E2E] PASS X6-thistle-on-ledger the SERVER's count plus the bag ended exactly as it began, nothing in flight
+[E2E] INFO fixture 'x6-cauldron' = piece_MeadCauldron at (-292.68, 31.94, 31.18)
+[E2E] PASS X6-thistle-craft-placed a mead cauldron was placed
+[E2E] INFO X6-thistle-craft: MeadBaseFrostResist = 10 Honey + 5 Thistle + 2 Bloodbag + 1 GreydwarfEye; 5 cheated Thistle in chest A, the rest in the bag
+[E2E] PASS X6-thistle-craft-open the mead cauldron opened its crafting window
+[E2E] PASS X6-thistle-craft-listed the recipe 'MeadBaseFrostResist' is offered (the chests' cheated thistle makes it possible)
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] PASS X6-thistle-craft-crafted one craft from cheated chest thistle: product 0 -> 1, chest thistle 5 -> 0
+[E2E] PASS X6-thistle-default AliceLinkCraftCheated is left on, as Wonderland 1.13.1 ships it
+[E2E] INFO X7-feast: FeastAshlands_Material = 3 $item_asksvin_meat_cooked + 5 $item_vineberry + 2 $item_scorchingmedley + 1 $item_spiceashlands, every ingredient crafter-stamped, split over chests A and B
+[E2E] PASS X7-feast-staged the feast's ingredients are in the chests
+[E2E] PASS X7-feast-count the menu counts every crafter-stamped ingredient
+[E2E] PASS X7-feast-answer the server answered Ok (Ok; took 3 $item_asksvin_meat_cooked, 5 $item_vineberry, 2 $item_scorchingmedley, 1 $item_spiceashlands; totals none)
+[E2E] PASS X7-feast-taken the server took exactly what was asked
+[E2E] PASS X7-feast-count-unchanged bag + chests + ground ended exactly as they began
+[E2E] PASS X7-feast-ledger the SERVER's count plus the bag ended exactly as it began, nothing in flight
+[E2E] INFO fixture 'x8-near-0' = piece_chest_wood at (-294.93, 31.72, 32.83)
+[E2E] INFO fixture 'x8-near-1' = piece_chest_wood at (-293.59, 31.91, 32.05)
+[E2E] INFO fixture 'x8-near-2' = piece_chest_wood at (-292.81, 32.02, 30.71)
+[E2E] INFO fixture 'x8-near-3' = piece_chest_wood at (-292.81, 32.15, 29.16)
+[E2E] INFO fixture 'x8-near-4' = piece_chest_wood at (-293.59, 32.3, 27.81)
+[E2E] INFO fixture 'x8-near-5' = piece_chest_wood at (-294.93, 32.31, 27.03)
+[E2E] INFO fixture 'x8-near-6' = piece_chest_wood at (-296.48, 32.3, 27.03)
+[E2E] INFO fixture 'x8-near-7' = piece_chest_wood at (-297.83, 32.31, 27.81)
+[E2E] INFO fixture 'x8-near-8' = piece_chest_wood at (-298.6, 32.28, 29.16)
+[E2E] INFO fixture 'x8-near-9' = piece_chest_wood at (-298.6, 31.92, 30.71)
+[E2E] INFO fixture 'x8-near-10' = piece_chest_wood at (-297.83, 31.79, 32.05)
+[E2E] INFO fixture 'x8-near-11' = piece_chest_wood at (-296.48, 31.73, 32.83)
+[E2E] INFO fixture 'x8-near-12' = piece_chest_wood at (-294.59, 31.53, 34.09)
+[E2E] INFO fixture 'x8-near-13' = piece_chest_wood at (-292.67, 31.81, 32.97)
+[E2E] INFO fixture 'x8-near-14' = piece_chest_wood at (-291.55, 32.01, 31.05)
+[E2E] INFO fixture 'x8-near-15' = piece_chest_wood at (-291.55, 32.14, 28.82)
+[E2E] INFO fixture 'x8-near-16' = piece_chest_wood at (-292.67, 32.17, 26.89)
+[E2E] INFO fixture 'x8-near-17' = piece_chest_wood at (-294.59, 32.12, 25.78)
+[E2E] INFO fixture 'x8-near-18' = piece_chest_wood at (-296.82, 32.43, 25.78)
+[E2E] INFO fixture 'x8-near-19' = piece_chest_wood at (-298.75, 32.22, 26.89)
+[E2E] INFO fixture 'x8-near-20' = piece_chest_wood at (-299.86, 32.29, 28.82)
+[E2E] INFO fixture 'x8-near-21' = piece_chest_wood at (-299.86, 31.77, 31.05)
+[E2E] INFO fixture 'x8-near-22' = piece_chest_wood at (-298.75, 31.67, 32.97)
+[E2E] INFO fixture 'x8-near-23' = piece_chest_wood at (-296.82, 31.62, 34.09)
+[E2E] INFO fixture 'x8-near-24' = piece_chest_wood at (-294.26, 31.37, 35.34)
+[E2E] INFO fixture 'x8-near-25' = piece_chest_wood at (-291.75, 31.71, 33.89)
+[E2E] INFO fixture 'x8-near-26' = piece_chest_wood at (-290.3, 32.22, 31.38)
+[E2E] INFO fixture 'x8-near-27' = piece_chest_wood at (-290.3, 32.49, 28.48)
+[E2E] INFO fixture 'x8-near-28' = piece_chest_wood at (-291.75, 32.26, 25.97)
+[E2E] INFO fixture 'x8-near-29' = piece_chest_wood at (-294.26, 31.81, 24.52)
+[E2E] INFO fixture 'x8-near-30' = piece_chest_wood at (-297.16, 32.27, 24.52)
+[E2E] INFO fixture 'x8-near-31' = piece_chest_wood at (-299.67, 32.4, 25.97)
+[E2E] INFO fixture 'x8-near-32' = piece_chest_wood at (-301.12, 32.39, 28.48)
+[E2E] INFO fixture 'x8-near-33' = piece_chest_wood at (-301.12, 31.84, 31.38)
+[E2E] INFO fixture 'x8-near-34' = piece_chest_wood at (-299.67, 31.35, 33.89)
+[E2E] INFO fixture 'x8-near-35' = piece_chest_wood at (-297.16, 31.2, 35.34)
+[E2E] INFO fixture 'x8-near-36' = piece_chest_wood at (-293.92, 31.38, 36.6)
+[E2E] INFO fixture 'x8-near-37' = piece_chest_wood at (-290.83, 31.68, 34.81)
+[E2E] INFO fixture 'x8-near-38' = piece_chest_wood at (-289.04, 32.46, 31.72)
+[E2E] INFO fixture 'x8-near-39' = piece_chest_wood at (-289.04, 32.88, 28.15)
+[E2E] INFO fixture 'x8-near-40' = piece_chest_wood at (-290.83, 32.44, 25.05)
+[E2E] INFO fixture 'x8-near-41' = piece_chest_wood at (-293.92, 31.79, 23.27)
+[E2E] INFO fixture 'x8-near-42' = piece_chest_wood at (-297.49, 32.02, 23.27)
+[E2E] INFO fixture 'x8-near-43' = piece_chest_wood at (-300.59, 32.57, 25.05)
+[E2E] INFO fixture 'x8-near-44' = piece_chest_wood at (-302.37, 32.68, 28.15)
+[E2E] INFO fixture 'x8-near-45' = piece_chest_wood at (-302.37, 31.86, 31.72)
+[E2E] INFO fixture 'x8-near-46' = piece_chest_wood at (-300.59, 31.24, 34.81)
+[E2E] INFO fixture 'x8-near-47' = piece_chest_wood at (-297.49, 31.07, 36.6)
+[E2E] INFO fixture 'x8-near-48' = piece_chest_wood at (-293.58, 31.3, 37.85)
+[E2E] INFO fixture 'x8-far' = piece_chest_wood at (-300.15, 32.74, 17.72)
+[E2E] PASS X8-chests-staged 50 chests placed within 13 m (50 placed)
+[E2E] PASS X8-chests-count the menu counts all 50 chests (109 of 109 stone)
+[E2E] PASS X8-chests-unnamed-answer the server answered Insufficient (Insufficient; took nothing; totals 48 $item_stone)
+[E2E] PASS X8-chests-unnamed-count-unchanged bag + chests + ground ended exactly as they began
+[E2E] PASS X8-chests-unnamed-ledger the SERVER's count plus the bag ended exactly as it began, nothing in flight
+[E2E] PASS X8-chests-named-answer the server answered Ok (Ok; took 60 $item_stone; totals none)
+[E2E] PASS X8-chests-named-taken the server took exactly what was asked
+[E2E] PASS X8-chests-named-count-unchanged bag + chests + ground ended exactly as they began
+[E2E] PASS X8-chests-named-ledger the SERVER's count plus the bag ended exactly as it began, nothing in flight
+[E2E] PASS X8-chests-corrected a refusal's totals replace the menu's count (Insufficient, server 107, menu now 107)
+[E2E] INFO --- step B: build
+[E2E] INFO piece under test: wood_floor, cost 2 Wood, needs $piece_workbench
+[E2E] PASS B01-hammer a hammer is in the bag
+[E2E] PASS B02-in-place-mode the hammer is out and the build menu is up (InPlaceMode)
+[E2E] INFO build before: hammer bag 1 chests 0 ground 0 = 1, wood bag 0 chests 60 ground 0 = 60
+[E2E] PASS B04-selected wood_floor is the selected piece
+[E2E] PASS B04-held within a moment the server holds one placement's wood (ticket 134938634: wood 2)
+[E2E] PASS B04-bag-empty and the bag still has no wood in it (nothing is ever put in the bag)
+[E2E] PASS B04-no-spurious scrolling the menu past another piece sent no reservation of its own (one reserve for the held ticket, one for the next)
+[E2E] PASS B05-placed 6 of 6 pieces were placed
+[E2E] PASS B05-bag-empty the bag never held wood while building
+[E2E] PASS B06-away the hammer is put away
+[E2E] INFO build after: hammer bag 1 chests 0 ground 0 = 1, wood bag 0 chests 48 ground 0 = 48
+[E2E] PASS B06-count after the hold was returned the wood is exactly 12 less (6 pieces x 2); nothing lost, nothing free
+[E2E] INFO B server before: ArrowFlint 16, Coins 15, Feathers 1, Wood 60 | after: ArrowFlint 16, Coins 15, Feathers 1, Wood 48
+[E2E] PASS B06-ledger the SERVER's count plus the bag fell by exactly 12 wood (the pieces' price) and nothing is left in escrow
+[E2E] PASS B06-requests every placement committed once and the leftovers were cancelled
+[E2E] PASS B06-no-ticket no reservation is left open
+[E2E] INFO --- step M: the menus show what the chests make possible
+[E2E] INFO --- step M-craft: the crafting list
+[E2E] PASS M0-chests-free both fixture chests are free for Alice to count (not open, not flagged in use)
+[E2E] PASS M1-open the workbench opened its crafting window
+[E2E] INFO M1: with the window closed the materials question was answered False; the list as opened: Tankard is row 0 of 4, canCraft True, name colour (0.55, 0.8, 1, 1), 0 uncraftable row(s) above it
+[E2E] PASS M1-listed the recipe 'Tankard' is in the list
+[E2E] PASS M1-closed-exact with the crafting window closed the game is told NO (the bag alone is short): the chests' appearance is not a general answer
+[E2E] PASS M1-craftable the list the window OPENED with shows Tankard as craftable (bag half, chests the rest)
+[E2E] PASS M1-blue its name is drawn in the chest blue (0.55, 0.8, 1, 1)
+[E2E] PASS M1-sorted it is listed among the craftable recipes (no uncraftable row above it)
+[E2E] PASS M1-button and the craft button is live for it, as before
+[E2E] PASS M1-stable selecting it changed nothing in the list
+[E2E] PASS M2-open the workbench opened its crafting window
+[E2E] INFO M2: with the window closed the materials question was answered False; the list as opened: Tankard is row 2 of 4, canCraft False, name colour (0.66, 0.66, 0.66, 1), 2 uncraftable row(s) above it
+[E2E] PASS M2-listed the recipe 'Tankard' is in the list
+[E2E] PASS M2-greyed one short in the chests: the list shows Tankard as NOT craftable
+[E2E] PASS M2-grey-name and its name is the game's grey (0.66, 0.66, 0.66, 1)
+[E2E] PASS M2-button and the craft button is dead for it
+[E2E] PASS M3-open the workbench opened its crafting window
+[E2E] INFO M3: with the window closed the materials question was answered True; the list as opened: Tankard is row 0 of 4, canCraft True, name colour (1, 1, 1, 1), 0 uncraftable row(s) above it
+[E2E] PASS M3-listed the recipe 'Tankard' is in the list
+[E2E] PASS M3-white the bag holds the whole cost: Tankard is craftable and its name is plain white (the blue is only for chests)
+[E2E] INFO M3 probe before the press: frame 9890, canCraft n/a, list scope open False, InDoCrafting False, window visible True, craft live True, station $piece_workbench, Alice's advisory answer False, chest A usable True (owner True, in use False, zdo inUse 0, 6.1 m from the centre, range 20); FineWood: need 5, bag 5, chest A 8, chest B 0, ChestStock 8; Resin: need 2, bag 2, chest A 5, chest B 0, ChestStock 5
+[E2E] INFO M3 probe inside the rebuild (hit 1): frame 9950, canCraft True, list scope open True, InDoCrafting True, window visible True, craft live True, station $piece_workbench, Alice's advisory answer True, chest A usable True (owner True, in use False, zdo inUse 0, 6.1 m from the centre, range 20); FineWood: need 5, bag 0, chest A 8, chest B 0, ChestStock 8; Resin: need 2, bag 0, chest A 5, chest B 0, ChestStock 5 [1 rebuild(s) seen during the craft]
+[E2E] INFO M3 probe just after the craft, same frame: frame 9950, canCraft True, list scope open False, InDoCrafting False, window visible True, craft live True, station $piece_workbench, Alice's advisory answer True, chest A usable True (owner True, in use False, zdo inUse 0, 6.1 m from the centre, range 20); FineWood: need 5, bag 0, chest A 8, chest B 0, ChestStock 8; Resin: need 2, bag 0, chest A 5, chest B 0, ChestStock 5
+[E2E] INFO M3 probe: asked again now, outside the list and outside DoCrafting, the materials question is answered True
+[E2E] INFO M3: the craft took 2.0 s, product +1, reservations sent +0; the list rebuilt by the craft: row 0 of 4, canCraft True, name colour (0.55, 0.8, 1, 1), 0 uncraftable row(s) above it
+[E2E] PASS M3-crafted the bag paid for one craft by itself (one product, no reservation asked for)
+[E2E] PASS M3-after-craft the list the game rebuilt at the end of that craft shows Tankard as craftable from the chests (the bag is empty of materials now)
+[E2E] PASS M3-no-ticket no reservation is open
+[E2E] INFO M3 probe: five frames later the list reads row 0 of 4, canCraft True, name colour (0.55, 0.8, 1, 1), 0 uncraftable row(s) above it
+[E2E] INFO M3 probe after a press on the Craft tab: frame 9957, canCraft True, list scope open False, InDoCrafting False, window visible True, craft live True, station $piece_workbench, Alice's advisory answer True, chest A usable True (owner True, in use False, zdo inUse 0, 6.1 m from the centre, range 20); FineWood: need 5, bag 0, chest A 8, chest B 0, ChestStock 8; Resin: need 2, bag 0, chest A 5, chest B 0, ChestStock 5
+[E2E] PASS M3-tab after a press on the Craft tab the list shows Tankard as craftable from the chests
+[E2E] PASS M3b-open the workbench opened its crafting window
+[E2E] INFO M3b: with the window closed the materials question was answered False; the list as opened: Tankard is row 0 of 4, canCraft True, name colour (0.55, 0.8, 1, 1), 0 uncraftable row(s) above it
+[E2E] PASS M3b-listed the recipe 'Tankard' is in the list
+[E2E] PASS M3b-reopened closed and opened again, the list shows Tankard as craftable from the chests
+[E2E] INFO --- step M-build: the build menu
+[E2E] PASS M5-in-place-mode the hammer is out
+[E2E] INFO build menu: 55 known piece(s); in hand wood_floor; under test bed; control fire_pit (5 Stone + 2 Wood)
+[E2E] PASS M5-piece a known wood-only piece other than the one in hand exists
+[E2E] INFO build menu: bag holds 0 wood, the chests 60; bed costs 8; its station is in range; ticket: ticket 134938642: wood 2
+[E2E] PASS M5-click-exact outside the menu the game is still told NO for bed (no wood in the bag, nothing reserved for it): the chests' appearance never answers the click
+[E2E] INFO build menu open: 54 piece button(s), 45 lit; menu object active True
+[E2E] PASS M6-lit bed's icon is lit (bag 0 wood, chests 60): the menu shows it can be built
+[E2E] PASS M6-control fire_pit (needs more than wood; neither the bag nor the chests hold it) stays greyed
+[E2E] INFO old HUD grid: 90 icon(s), 30 piece(s) in the category; bed at -1
+[E2E] PASS M7-click-exact with the menu open and its icons drawn, the click's question is still answered NO for that piece
+[E2E] PASS M8-bag-empty looking at the menu put no wood in the bag
+[E2E] PASS M8-no-ticket the hammer is away and no reservation is left open
+[E2E] INFO --- step F: Shift+E fills a station
+[E2E] INFO fill site: (-296.48, 36.17, -32.74) is water; trying another direction
+[E2E] INFO fixture 'fill-smelter-ore' = smelter at (-362.68, 32.81, 58.13)
+[E2E] INFO fixture 'fill-smelter-fuel' = smelter at (-357.18, 32.6, 56.73)
+[E2E] INFO fixture 'fill-kiln' = charcoal_kiln at (-361.18, 32.72, 52.73)
+[E2E] INFO fixture 'fill-fire' = fire_pit at (-368.18, 33.38, 56.73)
+[E2E] INFO fixture 'fill-chest-A' = piece_chest_wood at (-362.18, 33.96, 62.82)
+[E2E] INFO fixture 'fill-chest-B' = piece_chest_wood at (-368.78, 34.16, 52.13)
+[E2E] PASS F00-site the fill site is built at (-364.18, 32.89, 56.73): two smelters, a kiln, a fire pit and two chests
+[E2E] PASS F00-supply-off the server's auto-supply is off for smelter(Clone) (Ok)
+[E2E] PASS F00-supply-off#2 the server's auto-supply is off for smelter(Clone) (Ok)
+[E2E] PASS F00-supply-off#3 the server's auto-supply is off for charcoal_kiln(Clone) (Ok)
+[E2E] PASS F00-supply-off#4 the server's auto-supply is off for fire_pit(Clone) (Ok)
+[E2E] INFO F1-smelter-fuel: room 20, reading 0; expecting 3 from the bag and 17 from the chests; coal bag 3 chests 20 ground 0 = 23
+[E2E] PASS F1-smelter-fuel Shift+E on a smelter's coal slot fills it: the bag's 3 first, the rest from the chests: room 20, 20 arrived, 3 left the bag, 17 left the chests ("Smelter: +20 Coal (3 from your bag, 17 from chests) - full")
+[E2E] PASS F1-smelter-fuel-exact every unit is somewhere: bag + chests went down by exactly what the station gained (20 = 20)
+[E2E] PASS F1-smelter-fuel-wire the server was asked for one reservation, then a commit (1 reserve, 1 commit)
+[E2E] PASS F1-smelter-fuel-toast the message names the amount: "Smelter: +20 Coal (3 from your bag, 17 from chests) - full"
+[E2E] PASS F1-smelter-fuel-ledger the server's own books close exactly (station contents not counted: exactly -20 Coal); nothing left in escrow
+[E2E] INFO F2-smelter-ore: room 10, reading 0; expecting 4 from the bag and 6 from the chests; copperore bag 4 chests 20 ground 0 = 24
+[E2E] PASS F2-smelter-ore Shift+E on a smelter's ore slot fills it: the bag's 4 copper first, the rest from the chests: room 10, 10 arrived, 4 left the bag, 6 left the chests ("Smelter: +10 Copper Ore (4 from your bag, 6 from chests) - full")
+[E2E] PASS F2-smelter-ore-exact every unit is somewhere: bag + chests went down by exactly what the station gained (10 = 10)
+[E2E] PASS F2-smelter-ore-wire the server was asked for one reservation, then a commit (1 reserve, 1 commit)
+[E2E] PASS F2-smelter-ore-toast the message names the amount: "Smelter: +10 Copper Ore (4 from your bag, 6 from chests) - full"
+[E2E] PASS F2-smelter-ore-ledger the server's own books close exactly (station contents counted: no change); nothing left in escrow
+[E2E] INFO F3-fire-chests: room 9, reading 0.99; expecting 0 from the bag and 9 from the chests; wood bag 0 chests 30 ground 0 = 30
+[E2E] PASS F3-fire-chests Shift+E on the fire fills it from the chests alone (empty bag): room 9, 9 arrived, 0 left the bag, 9 left the chests ("Fire: +9 Wood (from chests) - full")
+[E2E] PASS F3-fire-chests-exact every unit is somewhere: bag + chests went down by exactly what the station gained (9 = 9)
+[E2E] PASS F3-fire-chests-wire the server was asked for one reservation, then a commit (1 reserve, 1 commit)
+[E2E] PASS F3-fire-chests-toast the message names the amount: "Fire: +9 Wood (from chests) - full"
+[E2E] INFO F3-fire-chests-ledger: NOT ASSESSED by design (this station consumes what it holds while it is counted; the client count above is exact)
+[E2E] PASS F4-full Shift+E on a full fire says so and moves nothing ("Fire: already full")
+[E2E] INFO F5-kiln-bag: room 25, reading 0; expecting 5 from the bag and 0 from the chests; wood bag 5 chests 0 ground 0 = 5
+[E2E] PASS F5-kiln-bag Shift+E on the kiln with only 5 wood in the bag puts in those 5 and asks the server for nothing: room 25, 5 arrived, 5 left the bag, 0 left the chests ("Charcoal Kiln: +5 Wood (from your bag)")
+[E2E] PASS F5-kiln-bag-exact every unit is somewhere: bag + chests went down by exactly what the station gained (5 = 5)
+[E2E] PASS F5-kiln-bag-wire the server was asked for nothing (0 reserve, 0 commit)
+[E2E] PASS F5-kiln-bag-toast the message names the amount: "Charcoal Kiln: +5 Wood (from your bag)"
+[E2E] INFO F5-kiln-bag-ledger: NOT ASSESSED by design (this station consumes what it holds while it is counted; the client count above is exact)
+[E2E] PASS F6-nothing Shift+E with nothing in the bag or the chests says so and moves nothing ("Charcoal Kiln: no Wood / Finewood / Corewood in your bag or the chests near you")
+[E2E] PASS F7-plain-e plain E (no Shift) is the game's own: exactly one wood goes in: 1 arrived, bag 2 -> 1
+[E2E] PASS F8-held holding Shift+E (the repeat the game sends every 0.2 s) adds nothing on its own: reading 6 -> 6, bag 1 -> 1
+[E2E] INFO --- step V: vacuum
+[E2E] INFO vacuum site: (-299.99, 36.17, 21.6) is within 45 m of another phase's chests (the vacuum reaches 32 m); trying another direction
+[E2E] INFO vacuum site: (-321.88, 36.17, 81.74) is within 45 m of another phase's chests (the vacuum reaches 32 m); trying another direction
+[E2E] INFO fixture 'vac-1' = piece_chest_wood at (-277.74, 36.36, 125.58)
+[E2E] INFO fixture 'vac-2' = piece_chest_wood at (-277.74, 36.36, 125.58)
+[E2E] INFO vacuum site: chest 1 at (-277.74, 36.36, 125.58) (wood), chest 2 at (-277.74, 36.36, 125.58) (stone), standing at (-267.68, 35.74, 125.63), 10.1 m from chest 1
+[E2E] INFO V1-release: dropped 20 Wood 7.1 m from the player; after 0.9 s: stone bag 0 chests 10 ground 0 = 10, wood bag 0 chests 30 ground 0 = 30
+[E2E] PASS V1-release-count a stack dropped far from the player moves into the chest that holds that item: the item's total went up by exactly the 20 dropped and none is left on the ground
+[E2E] INFO V1-release server before: Stone 10, Wood 10 | after: Stone 10, Wood 30
+[E2E] PASS V1-release-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag went up by exactly what was dropped
+[E2E] PASS V1-release-chest the chest holds the 20 (30 in the chests, was 10)
+[E2E] PASS V1-release-answered Alice answered the server's release offer (1 answer(s)); she nudged 1 time(s)
+[E2E] PASS V1-release-toast the toast told the player (Vacuum: +20 Wood -> Chest)
+[E2E] PASS V1-release-fast it took 0.9 s (the server's claim path alone takes 3 s or more)
+[E2E] INFO V2-feet: dropped 15 Wood 1.3 m from the player; after 0.6 s: stone bag 0 chests 10 ground 0 = 10, wood bag 15 chests 30 ground 0 = 45
+[E2E] PASS V2-feet-count a stack dropped at the player's feet is the player's (picked up or moved, never lost): the item's total went up by exactly the 15 dropped and none is left on the ground
+[E2E] INFO V2-feet server before: Stone 10, Wood 30 | after: Stone 10, Wood 30
+[E2E] PASS V2-feet-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag went up by exactly what was dropped
+[E2E] PASS V2-feet-no-offer no release offer was answered (the stack was within the player's own pickup range)
+[E2E] INFO bag is full: 0 empty slots
+[E2E] INFO V3-fullbag: dropped 10 Wood 1.9 m from the player; after 8.9 s: hammer bag 32 chests 0 ground 0 = 32, stone bag 0 chests 10 ground 0 = 10, wood bag 0 chests 40 ground 0 = 40
+[E2E] PASS V3-fullbag-count with a full bag, a stack within 2.75 m is still moved into the chest by the server's own claim path: the item's total went up by exactly the 10 dropped and none is left on the ground
+[E2E] INFO V3-fullbag server before: Stone 10, Wood 30 | after: Stone 10, Wood 40
+[E2E] PASS V3-fullbag-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag went up by exactly what was dropped
+[E2E] PASS V3-fullbag-chest the chest holds the 10 (40 in the chests, was 30)
+[E2E] PASS V3-fullbag-no-offer no release offer was answered (the stack was within the player's own pickup range)
+[E2E] INFO V4-pile: after 2.3 s: stone bag 0 chests 10 ground 0 = 10, wood bag 0 chests 140 ground 0 = 140
+[E2E] PASS V4-pile-count twenty stacks of five dropped at once all end in the chest, exactly once each: +100 in total, none on the ground, none in the bag
+[E2E] INFO V4-pile server before: Stone 10, Wood 40 | after: Stone 10, Wood 140
+[E2E] PASS V4-pile-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag went up by exactly what was dropped
+[E2E] PASS V4-pile-answers Alice answered offers in batches (2 answer message(s) for 20 stacks)
+[E2E] INFO V7.1-race (E key): 6 attempt(s) on live stacks, the player ended with 2 stack(s) in the bag (12 dying object(s) seen and left alone); afterwards stone bag 0 chests 10 ground 0 = 10, wood bag 10 chests 280 ground 0 = 290
+[E2E] PASS V7.1-race-count the 150 wood dropped are all in the chest or the bag, none on the ground, none lost or doubled, whatever the player ran into
+[E2E] INFO V7.1-race server before: Stone 10, Wood 140 | after: Stone 10, Wood 280
+[E2E] PASS V7.1-race-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag went up by exactly what was dropped
+[E2E] INFO V7.2-race (direct Humanoid.Pickup): 3 attempt(s) on live stacks, the player ended with 1 stack(s) in the bag (17 dying object(s) seen and left alone); afterwards stone bag 0 chests 10 ground 0 = 10, wood bag 5 chests 425 ground 0 = 430
+[E2E] PASS V7.2-race-count the 150 wood dropped are all in the chest or the bag, none on the ground, none lost or doubled, whatever the player ran into
+[E2E] INFO V7.2-race server before: Stone 10, Wood 280 | after: Stone 10, Wood 425
+[E2E] PASS V7.2-race-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag went up by exactly what was dropped
+[E2E] INFO V7.3-race (E key): 1 attempt(s) on live stacks, the player ended with 0 stack(s) in the bag (12 dying object(s) seen and left alone); afterwards stone bag 0 chests 10 ground 0 = 10, wood bag 0 chests 575 ground 0 = 575
+[E2E] PASS V7.3-race-count the 150 wood dropped are all in the chest or the bag, none on the ground, none lost or doubled, whatever the player ran into
+[E2E] INFO V7.3-race server before: Stone 10, Wood 425 | after: Stone 10, Wood 575
+[E2E] PASS V7.3-race-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag went up by exactly what was dropped
+[E2E] INFO V7.4-race (direct Humanoid.Pickup): 0 attempt(s) on live stacks, the player ended with 0 stack(s) in the bag (0 dying object(s) seen and left alone); afterwards stone bag 0 chests 10 ground 0 = 10, wood bag 0 chests 725 ground 0 = 725
+[E2E] PASS V7.4-race-count the 150 wood dropped are all in the chest or the bag, none on the ground, none lost or doubled, whatever the player ran into
+[E2E] INFO V7.4-race server before: Stone 10, Wood 575 | after: Stone 10, Wood 725
+[E2E] PASS V7.4-race-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag went up by exactly what was dropped
+[E2E] INFO V7: 10 attempt(s) in 4 rounds (1 direct pickups succeeded at once); the server logged 0 late-pickup give-back(s) (a pickup that won the race against a hand-over)
+[E2E] PASS V6-open Ctrl+K on a chest opens its settings and the server answered (can edit: True, collect True, mode MatchOnly, reach 0 m)
+[E2E] PASS V6-modal while the chest settings are open the game does not take input
+[E2E] PASS V6-off-saved collect off is saved by the server (Saved)
+[E2E] INFO V6: before the drop, wood lying near the chest: (none)
+[E2E] INFO V6: 14 s after the drop, wood lying near the chest: [12x 3.0 m from the chest, zdo -316729797:795, owner -316729797, ours, crafter ''] 
+[E2E] PASS V6-off-effect with collect off a dropped stack stays on the ground for 14 s (ground wood 12, chests 725)
+[E2E] PASS V6-on-effect collect on again: the stack that was left is collected (chests wood 725 -> 737)
+[E2E] PASS V6-nobody-wants a chest in the default mode does not take an item it does not hold (resin on the ground 10)
+[E2E] PASS V6-catch-all in 'everything nobody else wants' mode the chest collects the leftover resin
+[E2E] PASS V6-reach the chest's own reach is saved: 12 m
+[E2E] PASS V6-closed the settings window closed and the input is back
+[E2E] INFO --- step S: stats
+[E2E] INFO server key for the sharing answer: 'steam/0/127.0.0.1:2670'; ShareStats = Ask; answers ''; sent to ''
+[E2E] PASS S02-offered the server offers the stats report and Alice accepted the feature
+[E2E] PASS S02a-silent before the player says yes nothing has been reported
+[E2E] PASS S03-reported after yes the first report went out and the server accepted it (sent-to list now 'steam/0/127.0.0.1:2670'; 1 report message(s))
+[E2E] PASS S03b-server-row the server's reported-stats file has this character's row: crafts 4 (the game counted 4), pieces built 6 (the game counted 6), top skill Crafting 1
+[E2E] PASS S03a-nothing-new with no new numbers the next report is not sent
+[E2E] PASS S04-withdrawn after 'no' Alice asked the server to forget the player and dropped it from the sent-to list (1 clear request(s))
+[E2E] PASS S04b-server-forgot and the row is gone from the server's file
+[E2E] PASS S04a-stays-quiet and sends no more reports
+[E2E] INFO --- step W: switches
+[E2E] INFO oracle: set AliceLinkVacuumRelease=false -> {"ok":true,"key":"AliceLinkVacuumRelease","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkVacuumRelease value=false","at_utc":"2026-12-13T17:54:32.1825972Z","server_time":636.66}
+[E2E] PASS W1-set the server accepted AliceLinkVacuumRelease = false
+[E2E] PASS W1-flags Alice was told: the server's vacuum flags are now Nudge, Prefs, Toasts
+[E2E] INFO W1-claim: dropped 20 Wood 7.1 m from the player; after 3.6 s: resin bag 0 chests 10 ground 0 = 10, stone bag 0 chests 10 ground 0 = 10, wood bag 0 chests 757 ground 0 = 757
+[E2E] PASS W1-claim-count with hand-over offers off the same drop still reaches the chest, by the server's ordinary claim path: the item's total went up by exactly the 20 dropped and none is left on the ground
+[E2E] INFO W1-claim server before: Resin 10, Stone 10, Wood 737 | after: Resin 10, Stone 10, Wood 757
+[E2E] PASS W1-claim-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag went up by exactly what was dropped
+[E2E] PASS W1-claim-chest the chest holds the 20 (757 in the chests, was 737)
+[E2E] PASS W1-claim-no-offer no release offer was answered (the server no longer offers)
+[E2E] INFO oracle: set AliceLinkVacuumRelease=true -> {"ok":true,"key":"AliceLinkVacuumRelease","before":false,"after":true,"section":"20 - Alice Link","command":"set key=AliceLinkVacuumRelease value=true","at_utc":"2026-12-13T17:54:45.2746169Z","server_time":649.75}
+[E2E] PASS W1-flags-back switched back on: the flags are Release, Nudge, Prefs, Toasts
+[E2E] INFO W1-fast: dropped 20 Wood 7.1 m from the player; after 0.4 s: resin bag 0 chests 10 ground 0 = 10, stone bag 0 chests 10 ground 0 = 10, wood bag 0 chests 777 ground 0 = 777
+[E2E] PASS W1-fast-count and with offers back on the fast path is back: the item's total went up by exactly the 20 dropped and none is left on the ground
+[E2E] INFO W1-fast server before: Resin 10, Stone 10, Wood 757 | after: Resin 10, Stone 10, Wood 777
+[E2E] PASS W1-fast-ledger the SERVER's count (containers + ground + stations + escrow + item cache) plus the bag went up by exactly what was dropped
+[E2E] PASS W1-fast-chest the chest holds the 20 (777 in the chests, was 757)
+[E2E] PASS W1-fast-answered Alice answered the server's release offer (1 answer(s)); she nudged 1 time(s)
+[E2E] PASS W1-fast-toast the toast told the player (Vacuum: +20 Wood -> Chest)
+[E2E] PASS W1-fast-fast it took 0.4 s (the server's claim path alone takes 3 s or more)
+[E2E] INFO oracle: set AliceLinkCrafting=false -> {"ok":true,"key":"AliceLinkCrafting","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkCrafting value=false","at_utc":"2026-12-13T17:54:56.2430319Z","server_time":660.72}
+[E2E] PASS W2-craft-off with crafting off on the server Alice drops that feature and keeps the link (features now Production, ContainerRows, ReliableOpen, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere, link Welcomed)
+[E2E] INFO oracle: set AliceLinkCrafting=true -> {"ok":true,"key":"AliceLinkCrafting","before":false,"after":true,"section":"20 - Alice Link","command":"set key=AliceLinkCrafting value=true","at_utc":"2026-12-13T17:54:57.0468461Z","server_time":661.52}
+[E2E] PASS W2-craft-on switched back on: features Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere
+[E2E] PASS W9a-restored every switch is back as the rig started it (the oracle lists 0 setting(s) that differ from the baseline: {})
+[E2E] INFO --- step D: delay
+[E2E] PASS D0-linked the link is up with crafting from chests
+[E2E] PASS D1-open the workbench opened its crafting window
+[E2E] PASS D1-listed the recipe 'Tankard' is offered
+[E2E] PASS D1-gave-up with the server frozen Alice stopped waiting after 6.0 s and told the player (Wonderland did not answer - nothing was used)
+[E2E] PASS D1-asked-once she asked for one reservation
+[E2E] INFO D1 server before: ArrowFlint 16, Coal 6, Coins 15, CopperOre 10, Feathers 1, FineWood 10, Resin 8 | after: ArrowFlint 16, Coal 6, Coins 15, CopperOre 10, Feathers 1, FineWood 10, Resin 8
+[E2E] PASS D1-ledger after the late reply the SERVER's count plus the bag is exactly what it was: nothing consumed, nothing stuck in escrow
+[E2E] PASS D1-cancelled-late Alice cancelled the late reservation (1 cancel request(s))
+[E2E] PASS D1-no-product and no product was made
+[E2E] PASS D1-no-ticket and no reservation is held
+[E2E] INFO --- step N: beehives in a biome the game refuses
+[E2E] INFO piece_beehive: allowed Meadows, BlackForest, Plains, 1200 s per honey, 4 at most, cover limit 0.6
+[E2E] PASS N00-open the hive stands in the open
+[E2E] PASS N00-site the hive stands at (-577.67, 149.87, -1737.48) in Mountain, which the game refuses
+[E2E] PASS N10-unlocked the server unlocked every biome (-1)
+[E2E] PASS N11-message with Alice the empty hive says 'The bees are happy', not that the biome is wrong
+[E2E] PASS N12-honey with Alice the hive makes honey in Mountain (level 1)
+[E2E] PASS N13-once and the server does not add its own on top
+[E2E] PASS N14-taken the honey is collected
+[E2E] INFO oracle: set AliceLinkEnabled=false -> {"ok":true,"key":"AliceLinkEnabled","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=false","at_utc":"2026-12-13T17:56:14.8088876Z","server_time":730.28}
+[E2E] PASS N20-off the link is off: this player is now one without Alice
+[E2E] PASS N21-vanilla the game refuses the biome again ('The bees don't like this biome')
+[E2E] PASS N22-server-honey without Alice the SERVER made the honey after 1 s (level 1, clock 101 s back)
+[E2E] PASS N23-hover the hive offers it as usual
+[E2E] PASS N24-once one honey for one honey's time
+[E2E] PASS N25-taken-once collected, and it does not come back
+[E2E] PASS N26-cap a full hive stays at the cap (4 of 4) and its clock moves on
+[E2E] PASS N27-no-refill emptying a full hive does not refill it at once
+[E2E] PASS N28-bees-only the bird nest makes Feathers, not honey, so it is left alone
+[E2E] INFO oracle: set BeehivesAnywhere=false -> {"ok":true,"key":"BeehivesAnywhere","before":true,"after":false,"section":"21 - Beehives","command":"set key=BeehivesAnywhere value=false","at_utc":"2026-12-13T17:57:21.5807142Z","server_time":797.06}
+[E2E] PASS N30-control feature off: no honey in 40 s
+[E2E] INFO oracle: set BeehivesAnywhere=true -> {"ok":true,"key":"BeehivesAnywhere","before":false,"after":true,"section":"21 - Beehives","command":"set key=BeehivesAnywhere value=true","at_utc":"2026-12-13T17:58:04.8230101Z","server_time":840.3}
+[E2E] PASS N31-on-again switched on while running: the honey comes (level 1)
+[E2E] INFO oracle: set AliceLinkEnabled=true -> {"ok":true,"key":"AliceLinkEnabled","before":false,"after":true,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=true","at_utc":"2026-12-13T17:58:09.895287Z","server_time":845.37}
+[E2E] PASS N40-no-double Alice takes the hive over and does not pay the same time again
+[E2E] INFO --- step R: tidy chests, the chest window and bag rows
+[E2E] PASS K00-rebind the craft site is there again after a long walk
+[E2E] INFO fixture 'chest-tidy' = piece_chest at (-294.34, 32.14, 26.17)
+[E2E] PASS R10-top wood put into an empty 8-row chest lands in the top row
+[E2E] PASS R11-not-parked 45 s later the server has parked nothing in the bottom row
+[E2E] PASS R12-gap a stray stack in the bottom row moves up under the rest when the chest is opened, nothing lost
+[E2E] PASS R13-window the chest window grew from 340 to 606: 8.0 of 8 rows show
+[E2E] PASS R14-restored and is back to the game's size when closed
+[E2E] PASS R15-again the same size the second time
+[E2E] INFO oracle: set AliceLinkEnabled=false -> {"ok":true,"key":"AliceLinkEnabled","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=false","at_utc":"2026-12-13T18:00:02.970757Z","server_time":958.45}
+[E2E] PASS R20-parked without Alice the server parks a stack in the bottom row as before, nothing lost
+[E2E] INFO oracle: set AliceLinkEnabled=true -> {"ok":true,"key":"AliceLinkEnabled","before":false,"after":true,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=true","at_utc":"2026-12-13T18:00:06.983286Z","server_time":962.46}
+[E2E] PASS R30-off with PlayerBagRows at 4 the bag is the game's
+[E2E] INFO oracle: set PlayerBagRows=6 -> {"ok":true,"key":"PlayerBagRows","before":4,"after":6,"section":"22 - Player Bag","command":"set key=PlayerBagRows value=6","at_utc":"2026-12-13T18:00:22.1831665Z","server_time":977.66}
+[E2E] PASS R31-six set to 6 on the running server: the bag has 6 rows, saved on the character
+[E2E] INFO oracle: set PlayerBagRows=4 -> {"ok":true,"key":"PlayerBagRows","before":6,"after":4,"section":"22 - Player Bag","command":"set key=PlayerBagRows value=4","at_utc":"2026-12-13T18:00:24.0537193Z","server_time":979.53}
+[E2E] PASS R32-never-shrinks lowered to 4: the bag keeps its rows and the item in the last one
+[E2E] INFO oracle: set PlayerBagRows=6 -> {"ok":true,"key":"PlayerBagRows","before":4,"after":6,"section":"22 - Player Bag","command":"set key=PlayerBagRows value=6","at_utc":"2026-12-13T18:00:32.3540561Z","server_time":987.83}
+[E2E] PASS R33-bought a bought 7th row stays with the server at 6
+[E2E] PASS R34-save a saved bag loads with the item in its last row, even into a 4-row bag (a game without Alice)
+[E2E] INFO oracle: set PlayerBagRows=4 -> {"ok":true,"key":"PlayerBagRows","before":6,"after":4,"section":"22 - Player Bag","command":"set key=PlayerBagRows value=4","at_utc":"2026-12-13T18:00:40.6521583Z","server_time":996.13}
+[E2E] PASS R35-respawn after dying the new body has the 7 rows
+[E2E] PASS R36-grave the item from the extra row was buried with the rest (7 in the grave, 0 picked up)
+[E2E] INFO --- step U: ui
+[E2E] SOFT U00-graphics this client has a graphics device, so Alice's windows can be drawn: headless (-nographics): run the rig with --graphics to draw them
+[E2E] INFO --- step Z: end checks
+[E2E] PASS Z01-still-linked the link is still up at the end of the scenario
+[E2E] PASS Z02-escrow-sound the escrow drift guard never fired (crafting and building from chests are still on)
+[E2E] PASS Z03-no-open-tickets no craft or build reservation is left open
+[E2E] PASS Z04-connected the character is still in the world
+[E2E] INFO --- step O: the link switched off in the middle of work
+[E2E] PASS W4-open the workbench opened its crafting window
+[E2E] PASS W4-listed the recipe 'Tankard' is offered
+[E2E] PASS W4-running a craft reservation is held (the craft is running) when the switch comes
+[E2E] INFO oracle: set AliceLinkEnabled=false -> {"ok":true,"key":"AliceLinkEnabled","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=false","at_utc":"2026-12-13T18:01:15.7034213Z","server_time":1031.18}
+[E2E] PASS W4-link-off the link switched off on the server while the craft ran: Alice went back to vanilla (link Dormant)
+[E2E] PASS W4-not-kicked the switch did not throw the player out of the game (a craft was running)
+[E2E] INFO W4 server before: ArrowFlint 16, Coal 6, Coins 15, CopperOre 10, Feathers 1, FineWood 10, Resin 8, Wood 7 | after: ArrowFlint 16, Coal 6, Coins 15, CopperOre 10, Feathers 1, FineWood 10, Resin 8, Wood 7
+[E2E] PASS W4-ledger the link went off while a craft was running and the craft was dropped (nothing made, the materials handed back): the SERVER's count plus the bag is exactly right and nothing is left in escrow
+[E2E] PASS W4-no-ticket and Alice holds no reservation
+[E2E] INFO oracle: set AliceLinkEnabled=true -> {"ok":true,"key":"AliceLinkEnabled","before":false,"after":true,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=true","at_utc":"2026-12-13T18:01:23.9700682Z","server_time":1039.45}
+[E2E] PASS W4-relink switched back on: Alice linked again by herself after 3.9 s (Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere)
+[E2E] PASS W3.1-held a build reservation is held before the switch (ticket 134938649)
+[E2E] INFO oracle: set AliceLinkEnabled=false -> {"ok":true,"key":"AliceLinkEnabled","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=false","at_utc":"2026-12-13T18:01:42.6874407Z","server_time":1058.17}
+[E2E] INFO W3.1: 18 request(s) sent while the server was switching off and Alice still believed in the link
+[E2E] PASS W3.1-link-off the whole link switched off on the server: Alice went back to vanilla (link Dormant)
+[E2E] PASS W3.1-dropped and let go of every reservation she held
+[E2E] PASS W3.1-not-kicked the switch did not throw the player out of the game (a build reservation was held)
+[E2E] PASS W3.1-crossed requests really crossed the switch-off on the wire (18 sent in the window) and the server ignored them: 1 new 'already on the wire' line(s), nobody kicked
+[E2E] INFO W3.1 server before: ArrowFlint 16, Coal 6, Coins 15, CopperOre 10, Feathers 1, Wood 67 [in flight: 2] | after: ArrowFlint 16, Coal 6, Coins 15, CopperOre 10, Feathers 1, Wood 67
+[E2E] PASS W3.1-handed-back the held materials were handed back to the chests when the link went off: the SERVER's count plus the bag is exactly what it was, nothing left in escrow
+[E2E] PASS W3.1-chests and the two craft-site chests hold their 60 wood again (60)
+[E2E] INFO oracle: set AliceLinkEnabled=true -> {"ok":true,"key":"AliceLinkEnabled","before":false,"after":true,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=true","at_utc":"2026-12-13T18:01:50.685592Z","server_time":1066.16}
+[E2E] PASS W3.1-relink switched back on: Alice linked again by herself after 4.2 s (features Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere)
+[E2E] PASS W3.2-held a build reservation is held before the switch (ticket 134938651)
+[E2E] INFO oracle: set AliceLinkEnabled=false -> {"ok":true,"key":"AliceLinkEnabled","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=false","at_utc":"2026-12-13T18:01:58.9759827Z","server_time":1074.45}
+[E2E] INFO W3.2: 18 request(s) sent while the server was switching off and Alice still believed in the link
+[E2E] PASS W3.2-link-off the whole link switched off on the server: Alice went back to vanilla (link Dormant)
+[E2E] PASS W3.2-dropped and let go of every reservation she held
+[E2E] PASS W3.2-not-kicked the switch did not throw the player out of the game (a build reservation was held)
+[E2E] PASS W3.2-crossed requests really crossed the switch-off on the wire (18 sent in the window) and the server ignored them: 1 new 'already on the wire' line(s), nobody kicked
+[E2E] PASS W3.2-handed-back the held materials were handed back to the chests when the link went off: the SERVER's count plus the bag is exactly what it was, nothing left in escrow
+[E2E] PASS W3.2-chests and the two craft-site chests hold their 60 wood again (60)
+[E2E] INFO oracle: set AliceLinkEnabled=true -> {"ok":true,"key":"AliceLinkEnabled","before":false,"after":true,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=true","at_utc":"2026-12-13T18:02:07.0027378Z","server_time":1082.47}
+[E2E] PASS W3.2-relink switched back on: Alice linked again by herself after 4.0 s (features Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere)
+[E2E] PASS W3.3-held a build reservation is held before the switch (ticket 134938653)
+[E2E] INFO oracle: set AliceLinkEnabled=false -> {"ok":true,"key":"AliceLinkEnabled","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=false","at_utc":"2026-12-13T18:02:15.0323066Z","server_time":1090.51}
+[E2E] INFO W3.3: 18 request(s) sent while the server was switching off and Alice still believed in the link
+[E2E] PASS W3.3-link-off the whole link switched off on the server: Alice went back to vanilla (link Dormant)
+[E2E] PASS W3.3-dropped and let go of every reservation she held
+[E2E] PASS W3.3-not-kicked the switch did not throw the player out of the game (a build reservation was held)
+[E2E] PASS W3.3-crossed requests really crossed the switch-off on the wire (18 sent in the window) and the server ignored them: 1 new 'already on the wire' line(s), nobody kicked
+[E2E] PASS W3.3-handed-back the held materials were handed back to the chests when the link went off: the SERVER's count plus the bag is exactly what it was, nothing left in escrow
+[E2E] PASS W3.3-chests and the two craft-site chests hold their 60 wood again (60)
+[E2E] INFO oracle: set AliceLinkEnabled=true -> {"ok":true,"key":"AliceLinkEnabled","before":false,"after":true,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=true","at_utc":"2026-12-13T18:02:23.0665168Z","server_time":1098.54}
+[E2E] PASS W3.3-relink switched back on: Alice linked again by herself after 4.1 s (features Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere)
+[E2E] PASS W3.4-held a build reservation is held before the switch (ticket 134938655)
+[E2E] INFO oracle: set AliceLinkEnabled=false -> {"ok":true,"key":"AliceLinkEnabled","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=false","at_utc":"2026-12-13T18:02:31.0922305Z","server_time":1106.57}
+[E2E] INFO W3.4: 18 request(s) sent while the server was switching off and Alice still believed in the link
+[E2E] PASS W3.4-link-off the whole link switched off on the server: Alice went back to vanilla (link Dormant)
+[E2E] PASS W3.4-dropped and let go of every reservation she held
+[E2E] PASS W3.4-not-kicked the switch did not throw the player out of the game (a build reservation was held)
+[E2E] PASS W3.4-crossed requests really crossed the switch-off on the wire (18 sent in the window) and the server ignored them: 1 new 'already on the wire' line(s), nobody kicked
+[E2E] PASS W3.4-handed-back the held materials were handed back to the chests when the link went off: the SERVER's count plus the bag is exactly what it was, nothing left in escrow
+[E2E] PASS W3.4-chests and the two craft-site chests hold their 60 wood again (60)
+[E2E] INFO oracle: set AliceLinkEnabled=true -> {"ok":true,"key":"AliceLinkEnabled","before":false,"after":true,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=true","at_utc":"2026-12-13T18:02:39.0994355Z","server_time":1114.58}
+[E2E] PASS W3.4-relink switched back on: Alice linked again by herself after 4.0 s (features Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere)
+[E2E] PASS W3.5-held a build reservation is held before the switch (ticket 134938657)
+[E2E] INFO oracle: set AliceLinkEnabled=false -> {"ok":true,"key":"AliceLinkEnabled","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=false","at_utc":"2026-12-13T18:02:47.1131529Z","server_time":1122.59}
+[E2E] INFO W3.5: 18 request(s) sent while the server was switching off and Alice still believed in the link
+[E2E] PASS W3.5-link-off the whole link switched off on the server: Alice went back to vanilla (link Dormant)
+[E2E] PASS W3.5-dropped and let go of every reservation she held
+[E2E] PASS W3.5-not-kicked the switch did not throw the player out of the game (a build reservation was held)
+[E2E] PASS W3.5-crossed requests really crossed the switch-off on the wire (18 sent in the window) and the server ignored them: 1 new 'already on the wire' line(s), nobody kicked
+[E2E] PASS W3.5-handed-back the held materials were handed back to the chests when the link went off: the SERVER's count plus the bag is exactly what it was, nothing left in escrow
+[E2E] PASS W3.5-chests and the two craft-site chests hold their 60 wood again (60)
+[E2E] INFO oracle: set AliceLinkEnabled=true -> {"ok":true,"key":"AliceLinkEnabled","before":false,"after":true,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=true","at_utc":"2026-12-13T18:02:55.1194836Z","server_time":1130.59}
+[E2E] PASS W3.5-relink switched back on: Alice linked again by herself after 4.0 s (features Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere)
+[E2E] PASS W9-restored every switch is back as the rig started it (the oracle lists 0 setting(s) that differ from the baseline: {})
+[E2E] PASS W5-in-world after the link went off and on again the character is still in the world
+[E2E] INFO oracle: set AliceLinkEnabled=false -> {"ok":true,"key":"AliceLinkEnabled","before":true,"after":false,"section":"20 - Alice Link","command":"set key=AliceLinkEnabled value=false","at_utc":"2026-12-13T18:03:02.8676457Z","server_time":1138.34}
+[E2E] PASS W6-link-off the link is off (link Dormant)
+[E2E] PASS W6-quiet for 35 s after the switch-off nothing happened to the player
+[E2E] INFO W6: sending ONE link packet 35 s after the switch-off; the server must throw the player out
+[E2E] PASS W6-window-closed a link packet 35 s after the switch-off is judged as before the fix: the server threw the sender out (the grace window really closed)
+[E2E] INFO client finished; Steam Cloud safety trips this session: 0; OnGUI calls seen by the driver: 0
+[E2E] DONE role=client passed=360 failed=0 soft=1
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] INFO quitting the game (Application.Quit)
+[E2E] PASS H92-registry the game's registry settings (HKCU\Software\IronGate) are exactly as before the run (the test wrote to them; put back from the export)
+[E2E] PASS H90-rule2 the real game data (337 file(s) under AppData\LocalLow\IronGate and Steam Cloud's 892970) is byte-identical before and after
+[E2E] PASS H01-server server log: Wonderland started and its Alice link is ready ('[Message:Wonderland] [Wonderland] Starting Wonderland v1.13.1 (server-only, built for Valheim 1.0+)...')
+[E2E] PASS H02-paired server log: [Message:Wonderland] [Wonderland] [Alice] AliceE2E (PC): paired with Alice 0.15.1, link protocol 1, features Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere (client offered Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere, BagRows).
+[E2E] PASS H03-client-linked client log: 'Linked to Wonderland' line
+[E2E] PASS H04-patches every Alice Harmony patch group bound
+[E2E] PASS H05-no-errors no Error lines or exceptions from Alice or Wonderland in either BepInEx log
+[E2E] PASS H06-not-kicked the server never kicked or flagged the test client (but the one deliberate late packet of W6)
+[E2E] PASS H06a-late-packet-kicked the one link packet sent 35 s after the switch-off was answered with a kick, exactly once (1 line(s))
+[E2E] PASS H06b-crossed 5 link packet(s) crossed a switch-off on the wire and were ignored by the server
+[E2E] PASS H07-escrow-balanced server log: every escrow reservation was closed (34 reserved, 34 closed by commit or hand-back)
+[E2E] PASS H08-no-unknown-tickets no 'did not know ticket' warning on either side
+[E2E] PASS H09-no-drift the escrow drift guard never fired
+[E2E] PASS H25-gate-selftest server log: the routed-RPC gate's start-up self-test passed
+[E2E] PASS H24-late-reply-cancelled client log: 1 late reservation reply(ies) recognised and handed back
+[E2E] PASS H13-handover-path server log: 141 hand-over(s) ended in the chest, 141 proven by the server's own copy
+[E2E] PASS H14-no-backoff no peer was put on the 60 s offer back-off
+[E2E] PASS H15-no-vacuum-rejects no vacuum move was rejected
+[E2E] PASS H16-prefs-logged server log: 5 'set vacuum settings of chest' line(s) for the Ctrl+K cases
+[E2E] PASS H17-supply-switch server log: 16 '[SupplySwitch] ... via Alice' line(s) for the hotkeys, area keys, panel and the fill site
+[E2E] PASS H18-open-escalation server log: 3 '[Alice] ...: handed <chest> to them' line(s)
+[E2E] PASS H26-fill-ran the Shift+E fill phase reported 27 check(s)
+[E2E] PASS H28-fulings-ran the Fuling phase reported 7 check(s)
+[E2E] PASS H30a-spawngovernor-line server log: exactly one '[SpawnGovernor] 38 night-list and 4 day-and-night creature entries (...); zone-corner biome lookup OK' line (1)
+[E2E] PASS H30b-no-migration server log: no config migration line on a fresh cfg (0)
+[E2E] PASS H30c1-cfg-always generated wubarrk.wonderland.cfg has 'AlwaysBlockedCreatures = Goblin:Meadows|BlackForest,GoblinArcher:Meadows|BlackForest,GoblinBrute:Meadows|BlackForest,GoblinShaman:Meadows|BlackForest' exactly once (1)
+[E2E] PASS H30c2-cfg-style generated wubarrk.wonderland.cfg has 'SpawnDefaultsStyle = 2' exactly once (1)
+[E2E] PASS H30c3-cfg-raids generated wubarrk.wonderland.cfg has 'RaidBlockedEvents = seeker,charred,goblin,gjall,moder,wolves,skeletons' exactly once (1)
+[E2E] PASS H30d-no-spawngovernor-warning server log: no SpawnGovernor warning (0)
+[E2E] PASS H31-destroyed-Goblin server log: 1 '[SpawnGovernor] destroyed newly-spawned 'Goblin' at' line(s), expected exactly 1
+[E2E] PASS H31-destroyed-GoblinShaman server log: 1 '[SpawnGovernor] destroyed newly-spawned 'GoblinShaman' at' line(s), expected exactly 1
+[E2E] PASS H31-destroyed-Boar server log: 0 '[SpawnGovernor] destroyed newly-spawned 'Boar' at' line(s), expected exactly 0
+[E2E] PASS H31-destroyed-Draugr server log: 0 '[SpawnGovernor] destroyed newly-spawned 'Draugr' at' line(s), expected exactly 0
+[E2E] PASS H31-destroyed-GoblinBruteBros server log: 0 '[SpawnGovernor] destroyed newly-spawned 'GoblinBruteBros' at' line(s), expected exactly 0
+[E2E] PASS H32a-craft-rules-ran the chest-rule cases X5-X8 reported 41 check(s)
+[E2E] PASS H32b-cheated-reason server log: the cheated thistle refusal names the cheat mark (1)
+[E2E] PASS H32c-chest-limit-logged server log: the 48-chest limit was logged (2)
+[E2E] FAIL H34-twoparty-ran the two-party phase reported 0 check(s): expected at least 9 T-lines (T1-T5, the counts and the race)
+[E2E] PASS H33a-localization-line client log: Alice loaded 10 languages ([Info   :     Alice] Localization: 10 languages (English 200, Chinese 200, French 200, German 200, Japanese 200, Korean 200, Polish 200, Portuguese_Brazilian 200, Russian 200, Spanish 200) of 200 tokens.)
+[E2E] FAIL H33b-lang-ran the language phase reported 0 check(s): expected at least 12 A-lines (10 languages, the German word, the restore)
+[E2E] PASS H27-menus-ran the menus phase reported 32 check(s)
+[E2E] PASS H19-no-security-flags no [SECURITY:...] line other than the detect-only PositionWatch flags
+[E2E] PASS H20-nothing-in-cache nothing was parked in the item cache (missing bytes; 0 line(s))
+[E2E] PASS H21-no-journal the craft-escrow journal is gone (no reservation was open when the server stopped)
+[E2E] PASS H22-prefs-file the per-chest settings file holds the setting the scenario left (1 line(s))
+[E2E] PASS H12-done client reported: [E2E] DONE role=client passed=360 failed=0 soft=1

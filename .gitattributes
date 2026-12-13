@@ -1,0 +1,7 @@
+# Every text file checks out with CRLF line endings on every machine (2026-12-13, as VikingOS 62ca71ed). Alice embeds its translation
+# files and carries the PDB's id, which hashes the sources' bytes: a working copy whose line endings had drifted (files rewritten with LF
+# by scripts) built another DLL from the same commit (72 identity bytes of 369,664; no IL). With this, a commit builds the same bytes
+# wherever and however it is checked out. Binary files are left alone (text=auto).
+* text=auto eol=crlf
+# Shell scripts stay LF: a CRLF .sh does not run on the Linux box.
+*.sh text eol=lf

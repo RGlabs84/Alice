@@ -391,7 +391,7 @@ namespace Alice.Crafting
                     UITooltip tooltip = elementRoot.GetComponent<UITooltip>();
                     if (tooltip != null)
                     {
-                        tooltip.m_text += "\n" + (held + inChests) + " in nearby chests";
+                        tooltip.m_text += "\n" + AliceText.L("alice_craft_in_chests", held + inChests);
                     }
                 }
                 catch (Exception ex)

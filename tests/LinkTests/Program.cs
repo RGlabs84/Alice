@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Alice;
 using Alice.Crafting;
 using Alice.Production;
 using Alice.Reporting;
@@ -52,6 +53,8 @@ namespace AliceLink.Tests
             ParamBags();
             Stations();
             Crafting();
+            ChestRules();
+            Words();
             Vacuum();
             ReportedStats();
             ReportArithmetic();
@@ -1178,6 +1181,107 @@ namespace AliceLink.Tests
             Check(!EscrowMath.TakenMatches(new[] { Echo("wood", 7) }, new[] { new Need("wood", 6) }), "the server took MORE: refuse (the excess would be lost on commit)");
             Check(!EscrowMath.TakenMatches(new[] { Echo("wood", 6), Echo("stone", 1) }, new[] { new Need("wood", 6) }), "an item that was never asked for: refuse");
             Check(!EscrowMath.TakenMatches(new[] { Echo("wood", 6) }, new[] { new Need("wood", 6), new Need("nails", 4) }), "an item missing from the echo: refuse");
+        }
+
+        /// <summary>
+        /// 0.15.1 / 1.13.1: which chest stacks crafting and building take (CraftRuleMath, one rule compiled into both halves), the server's
+        /// rules and sources on the wire, and the chests a request names. The cases the owner reported (2026-12-13): bronze nails in a chest
+        /// never counted (the crafter stamp), thistle counted by the menu and refused by the server (the cheat mark).
+        /// </summary>
+        private static void ChestRules()
+        {
+            Section("chest rules (crafter stamp, cheat mark, sources, hints)");
+            // CraftRuleMath.Takes(stack, maxStack, quality, cheated, cheatedCounts, worldLevel, gameWorldLevel, customData)
+            Check(CraftRuleMath.Takes(40, 100, 1, false, false, 0, 0, 0), "a clean stack of bronze nails counts (the crafter is not part of the rule any more)");
+            Check(CraftRuleMath.Refusal(20, 50, 1, true, false, 0, 0, 0) == "cheated", "cheated thistle on a server that refuses cheated stacks: refused, and the log says why");
+            Check(CraftRuleMath.Takes(20, 50, 1, true, true, 0, 0, 0), "cheated thistle on a server that takes cheated stacks (AliceLinkCraftCheated): counts");
+            Check(CraftRuleMath.Takes(10, 10, 1, false, false, 0, 0, 0), "feast ingredients (cauldron food, crafter-stamped, max stack 10+): count");
+            Check(CraftRuleMath.Refusal(1, 1, 1, false, false, 0, 0, 0) == "not stackable", "a sword (max stack 1) never counts");
+            Check(CraftRuleMath.Refusal(3, 50, 2, false, false, 0, 0, 0) == "quality 2", "an upgraded stack never counts");
+            Check(CraftRuleMath.Refusal(5, 50, 1, false, false, 0, 2, 0) == "world level 0", "a stack from a lower world level never counts");
+            Check(CraftRuleMath.Refusal(5, 50, 1, false, false, 0, 0, 1) == "custom data", "a stack carrying custom data never counts");
+            Check(CraftRuleMath.Refusal(0, 50, 1, false, false, 0, 0, 0) == "empty", "an empty stack never counts");
+
+            Check(CraftRuleMath.PrivacyAllows(CraftRuleMath.PrivacyPublic, 5, 9), "a public chest is anyone's source");
+            Check(CraftRuleMath.PrivacyAllows(CraftRuleMath.PrivacyPrivate, 9, 9) && !CraftRuleMath.PrivacyAllows(CraftRuleMath.PrivacyPrivate, 5, 9),
+                "a private chest is its builder's only");
+            Check(!CraftRuleMath.PrivacyAllows(CraftRuleMath.PrivacyPrivate, 0, 0), "player id 0 owns nothing");
+            Check(!CraftRuleMath.PrivacyAllows(CraftRuleMath.PrivacyGroup, 9, 9), "a group chest is never a source (the server cannot tell the group)");
+
+            Check((byte)ParamKey.CraftRules == 13 && (byte)ParamKey.CraftSources == 14 && (ushort)CraftRules.CheatedCounts == 1, "craft rule param keys and bits are stable");
+            ParamBag bag = new ParamBag().SetU16(ParamKey.CraftRules, (ushort)CraftRules.CheatedCounts).SetHashes(ParamKey.CraftSources, new[] { 11, -22, 33 });
+            LinkWriter bw = new LinkWriter();
+            bag.Write(bw);
+            ParamBag back = ParamBag.Read(new LinkReader(bw.ToArray()));
+            HashSet<int>? sources = back.GetHashes(ParamKey.CraftSources);
+            Check(((CraftRules)back.GetU16(ParamKey.CraftRules, 0) & CraftRules.CheatedCounts) != 0, "the cheated rule survives the wire");
+            Check(sources != null && sources.Count == 3 && sources.Contains(-22), "the source list survives the wire, negative hashes included");
+            Check(new ParamBag().GetHashes(ParamKey.CraftSources) == null && new ParamBag().GetU16(ParamKey.CraftRules, 0) == 0,
+                "an older server sent neither: no source list (the client falls back to its size table) and cheated stacks do not count");
+            Check(new ParamBag().SetBlob(ParamKey.CraftSources, new byte[] { 9, 0 }).GetHashes(ParamKey.CraftSources) == null, "a damaged source list reads as absent");
+
+            // The chests a request names: optional, after the purpose byte.
+            CraftReserveReq named = new CraftReserveReq { Station = new ZdoRef(3, 4), Purpose = CraftPurpose.Craft };
+            named.Needs.Add(new CraftNeed { Item = "$item_thistle", Amount = 5 });
+            for (int i = 0; i < CraftReserveReq.MaxHints; i++)
+            {
+                named.Hints.Add(new ZdoRef(1000 + i, (uint)i));
+            }
+            LinkWriter nw = new LinkWriter();
+            named.Write(nw);
+            CraftReserveReq namedBack = CraftReserveReq.Read(new LinkReader(nw.ToArray()));
+            Check(namedBack.Hints.Count == 48 && namedBack.Hints[47].Equals(new ZdoRef(1047, 47)) && namedBack.Needs[0].Item == "$item_thistle", "48 named chests round-trip, in order");
+            named.Hints.Add(new ZdoRef(1, 1));
+            Check(Throws<ArgumentException>(() => named.Write(new LinkWriter())), "the writer refuses a 49th named chest");
+            byte[] forgedHints = new LinkWriter().Ref(new ZdoRef(0, 0)).Count(1).Str("$item_wood", 96).U16(1).U8(0).U16(49).ToArray();
+            Check(Throws<LinkFormatException>(() => CraftReserveReq.Read(new LinkReader(forgedHints))), "the reader refuses a forged count of 49 named chests");
+            CraftReserveReq plain = new CraftReserveReq { Purpose = CraftPurpose.Build };
+            plain.Needs.Add(new CraftNeed { Item = "$item_wood", Amount = 2 });
+            LinkWriter pw = new LinkWriter();
+            plain.Write(pw);
+            byte[] plainBytes = pw.ToArray();
+            Check(plainBytes.Length == 12 + 2 + (2 + 10) + 2 + 1 && CraftReserveReq.Read(new LinkReader(plainBytes)).Hints.Count == 0,
+                "no named chests: the request is byte for byte what 0.15.0 sent (an older server reads it unchanged)");
+            LinkReader oldServer = new LinkReader(nw.ToArray());
+            oldServer.Ref();
+            CraftNeed.ReadList(oldServer);
+            oldServer.U8();
+            Check(oldServer.Remaining == 2 + 48 * 12, "an older server stops after the purpose byte; the named chests are trailing bytes it never reads");
+        }
+
+        /// <summary>9L (0.15.1): Alice's own word lookup (Localization/AliceText.cs) - placeholders, the English fallback, and that the
+        /// pure text classes still say exactly what they said in English.</summary>
+        private static void Words()
+        {
+            Section("words (9L)");
+            Check(AliceText.L("alice_cs_chosen", 3, 16) == "Chosen items  (3 of 16)", "$1 and $2 are filled in");
+            Check(AliceText.L("alice_st_area_off", 2, "20") == "2 station(s) within 20 m switched off", "numbers and text both fill a placeholder");
+            Check(AliceText.L("alice_no_such_key") == "alice_no_such_key", "an unknown key shows itself (the checker refuses one in the code)");
+            Check(AliceText.L("alice_cs_reach", "$9") == "Reach:  $9", "a value holding a '$' is put in as it is, never read again");
+            var german = new Dictionary<string, string>(AliceText.English) { ["alice_cs_saved"] = "Gespeichert" };
+            german.Remove("alice_cs_title");
+            AliceText.SetCurrent("German", german);
+            bool switched = AliceText.L("alice_cs_saved") == "Gespeichert" && AliceText.Language == "German";
+            bool fallback = AliceText.L("alice_cs_title") == "Chest settings";
+            AliceText.SetCurrent("English", AliceText.English);
+            Check(switched, "the current language's word is used");
+            Check(fallback, "a key the language lacks falls back to English");
+            Check(AliceText.L("alice_cs_saved") == "Saved", "back to English");
+            // Wonderland's English lines, swapped as they arrive (the recipe's "English on the wire, matched back by template")
+            Check(AliceText.FromWire("$piece_charcoalkiln: auto-supply OFF") == "$piece_charcoalkiln: auto-supply OFF", "English stays English, the $token inside kept for the game");
+            Check(AliceText.FromWire("A message an admin wrote") == "A message an admin wrote", "an owner's own text is not a template: shown as sent");
+            var de = new Dictionary<string, string>(AliceText.English)
+            {
+                ["alice_wire_supply_off"] = "$1: Auto-Versorgung AUS",
+                ["alice_wire_cache_not_dropped"] = "Wonderland: $1 Stapel ($2 Gegenstände) nicht abgelegt",
+            };
+            AliceText.SetCurrent("German", de);
+            string off = AliceText.FromWire("$piece_charcoalkiln: auto-supply OFF");
+            string two = AliceText.FromWire("Wonderland: 3 cached stack(s) (41 items) could not be dropped here");
+            AliceText.SetCurrent("English", AliceText.English);
+            Check(off == "$piece_charcoalkiln: Auto-Versorgung AUS", "a toast with a $token value in German: " + off);
+            Check(two == "Wonderland: 3 Stapel (41 Gegenstände) nicht abgelegt", "two values carried over: " + two);
+            Check(AliceText.English.Count >= 190 && AliceText.English.Keys.All(k => k.StartsWith("alice_", StringComparison.Ordinal)), $"{AliceText.English.Count} keys, all alice_");
         }
 
         private static void Menus()

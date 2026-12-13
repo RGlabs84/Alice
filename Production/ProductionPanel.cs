@@ -104,7 +104,7 @@ namespace Alice.Production
                 }
                 if (status != Status.Ok || body == null)
                 {
-                    Note("Could not refresh: " + StationText.Why(status));
+                    Note(AliceText.L("alice_pp_refresh_failed", StationText.Why(status)));
                     return;
                 }
                 List<StationStatus> list = StationStatus.ReadList(body);
@@ -148,7 +148,7 @@ namespace Alice.Production
                 }
             }))
             {
-                Note("One moment, then try again");
+                Note(AliceText.L("alice_one_moment"));
             }
         }
 
@@ -159,7 +159,7 @@ namespace Alice.Production
             {
                 if (status != Status.Ok || body == null)
                 {
-                    Note("Area switch: " + StationText.Why(status));
+                    Note(AliceText.L("alice_pp_area_failed", StationText.Why(status)));
                     return;
                 }
                 List<StationStatus> changed = StationStatus.ReadList(body);
@@ -168,11 +168,11 @@ namespace Alice.Production
                     Apply(s);
                 }
                 bool turnedOff = action == AreaAction.AllOff || action == AreaAction.KilnsOff;
-                Note(changed.Count == 0 ? "Nothing needed switching" : changed.Count + " station(s) switched " + (turnedOff ? "off" : "on"));
+                Note(changed.Count == 0 ? AliceText.L("alice_pp_nothing") : AliceText.L(turnedOff ? "alice_pp_switched_off" : "alice_pp_switched_on", changed.Count));
                 _nextPoll = Time.unscaledTime + 0.3f;
             }))
             {
-                Note("One moment, then try again");
+                Note(AliceText.L("alice_one_moment"));
             }
         }
 
@@ -210,7 +210,7 @@ namespace Alice.Production
                 _rect = wanted;
             }
 
-            GiltFrameTheme.DrawWindow(_rect, "Production");
+            GiltFrameTheme.DrawWindow(_rect, AliceText.L("alice_pp_title"));
             Rect body = GiltFrameTheme.Body(_rect);
             GUILayout.BeginArea(body);
             GUILayout.BeginVertical();
@@ -227,7 +227,7 @@ namespace Alice.Production
 
             string footer = Time.unscaledTime < _noteUntil
                 ? _note
-                : Hotkeys.Describe(AliceConfig.ProductionPanelKey.Value) + " or Esc closes. Hover a button for help.";
+                : AliceText.L("alice_footer_close", Hotkeys.Describe(AliceConfig.ProductionPanelKey.Value));
             GUI.Label(GiltFrameTheme.FooterLine(_rect), footer, GiltFrameTheme.Footer);
             PanelKit.DrawTooltip(_rect);
         }
@@ -236,34 +236,34 @@ namespace Alice.Production
         {
             StationText.Count(_rows, out int total, out int running, out int off, out int attention);
             string summary = !_answered
-                ? PanelKit.Muted("Asking the server...")
+                ? PanelKit.Muted(AliceText.L("alice_asking"))
                 : total == 0
-                    ? PanelKit.Muted("No fireplace, smelter or kiln within " + Radius().ToString("0") + " m")
-                    : total + " within " + Radius().ToString("0") + " m:  " + PanelKit.On(running + " running")
-                      + (attention > 0 ? "   " + PanelKit.Warn(attention + " need something") : "")
-                      + (off > 0 ? "   " + PanelKit.Off(off + " off") : "");
+                    ? PanelKit.Muted(AliceText.L("alice_pp_none", Radius().ToString("0")))
+                    : AliceText.L("alice_pp_count", total, Radius().ToString("0")) + "  " + PanelKit.On(AliceText.L("alice_pp_running", running))
+                      + (attention > 0 ? "   " + PanelKit.Warn(AliceText.L("alice_pp_need", attention)) : "")
+                      + (off > 0 ? "   " + PanelKit.Off(AliceText.L("alice_pp_off_count", off)) : "");
             GUILayout.Label(summary, GiltFrameTheme.Value);
 
             GUILayout.Space(GiltFrameTheme.S(4f));
             GUILayout.BeginHorizontal();
-            if (AreaButton("All off", "Switch the auto-supply OFF for every station in the list (each keeps any fuel or ore choice you made)."))
+            if (AreaButton(AliceText.L("alice_pp_all_off"), AliceText.L("alice_pp_all_off_tip")))
             {
                 Area(AreaAction.AllOff);
             }
-            if (AreaButton("All on", "Switch the auto-supply back ON for every station in the list. Like the /thumbsup emote this also resets any fuel/ore-by-hand choices to automatic."))
+            if (AreaButton(AliceText.L("alice_pp_all_on"), AliceText.L("alice_pp_all_on_tip")))
             {
                 Area(AreaAction.AllOn);
             }
-            if (AreaButton("Kilns off", "Switch the auto-supply off for the charcoal kilns only."))
+            if (AreaButton(AliceText.L("alice_pp_kilns_off"), AliceText.L("alice_pp_kilns_off_tip")))
             {
                 Area(AreaAction.KilnsOff);
             }
-            if (AreaButton("Kilns on", "Switch the auto-supply back on for the charcoal kilns only."))
+            if (AreaButton(AliceText.L("alice_pp_kilns_on"), AliceText.L("alice_pp_kilns_on_tip")))
             {
                 Area(AreaAction.KilnsOn);
             }
             GUILayout.FlexibleSpace();
-            if (AreaButton("Refresh", "Ask the server again now. The list also refreshes by itself every couple of seconds."))
+            if (AreaButton(AliceText.L("alice_pp_refresh"), AliceText.L("alice_pp_refresh_tip")))
             {
                 _nextPoll = 0f;
             }
@@ -300,13 +300,13 @@ namespace Alice.Production
 
             GUI.enabled = near;
             float width = SwitchWidth();
-            if (Switch("Station", s.Enabled, "Switch this station's whole auto-supply on or off (the same switch as the H key and the /nonono and /thumbsup emotes).", width))
+            if (Switch(AliceText.L("alice_pp_station"), s.Enabled, AliceText.L("alice_pp_station_tip"), width))
             {
                 Toggle(s, StationFlags.Enabled);
             }
             if (StationLogic.HasFuelHalf(s.Kind))
             {
-                if (Switch("Fuel", s.FuelOn, "Let the server feed this station's fuel, or feed it yourself.", width))
+                if (Switch(AliceText.L("alice_pp_fuel"), s.FuelOn, AliceText.L("alice_pp_fuel_tip"), width))
                 {
                     Toggle(s, StationFlags.FuelOn);
                 }
@@ -317,8 +317,8 @@ namespace Alice.Production
             }
             if (StationLogic.HasOreHalf(s.Kind))
             {
-                string word = s.Kind == StationKind.Kiln ? "Wood" : "Ore";
-                if (Switch(word, s.OreOn, "Let the server feed this station's " + word.ToLowerInvariant() + ", or feed it yourself.", width))
+                string word = s.Kind == StationKind.Kiln ? "alice_pp_wood" : "alice_pp_ore";
+                if (Switch(AliceText.L(word), s.OreOn, AliceText.L(word + "_tip"), width))
                 {
                     Toggle(s, StationFlags.OreOn);
                 }
@@ -337,13 +337,13 @@ namespace Alice.Production
         /// </summary>
         private static float SwitchWidth()
         {
-            float need = GiltFrameTheme.Button.CalcSize(new GUIContent("Station  OFF")).x + GiltFrameTheme.S(8f);
+            float need = GiltFrameTheme.Button.CalcSize(new GUIContent(AliceText.L("alice_pp_station") + "  " + AliceText.L("alice_off"))).x + GiltFrameTheme.S(8f);
             return Mathf.Max(GiltFrameTheme.S(96f), need);
         }
 
         private static bool Switch(string label, bool on, string tooltip, float width)
         {
-            string text = label + "  " + (on ? PanelKit.On("ON") : PanelKit.Off("OFF"));
+            string text = label + "  " + (on ? PanelKit.On(AliceText.L("alice_on")) : PanelKit.Off(AliceText.L("alice_off")));
             return GUILayout.Button(new GUIContent(text, tooltip), GiltFrameTheme.Button, GUILayout.Width(width));
         }
 
@@ -353,14 +353,14 @@ namespace Alice.Production
             switch (StationText.HealthOf(s))
             {
                 case StationText.Health.Off:
-                    text = PanelKit.Off("OFF");
+                    text = PanelKit.Off(AliceText.L("alice_off"));
                     break;
                 case StationText.Health.NeedsAttention:
-                    text = PanelKit.Warn("ON  " + StationText.Reason(s));
+                    text = PanelKit.Warn(AliceText.L("alice_on") + "  " + StationText.Reason(s));
                     break;
                 default:
                     string reason = StationText.Reason(s);
-                    text = PanelKit.On("ON") + (reason.Length > 0 ? "  " + PanelKit.Muted(reason) : "");
+                    text = PanelKit.On(AliceText.L("alice_on")) + (reason.Length > 0 ? "  " + PanelKit.Muted(reason) : "");
                     break;
             }
             string byHand = StationText.ByHand(s);
@@ -370,7 +370,7 @@ namespace Alice.Production
             }
             if (!near)
             {
-                text += "  " + PanelKit.Muted("(walk closer to switch)");
+                text += "  " + PanelKit.Muted(AliceText.L("alice_pp_walk_closer"));
             }
             return text;
         }

@@ -29,7 +29,7 @@ namespace Alice
     {
         public const string ModGuid = "wubarrk.alice";
         public const string ModName = "Alice";
-        public const string ModVersion = "0.15.0";
+        public const string ModVersion = "0.15.1";
 
         internal static AlicePlugin Instance { get; private set; } = null!;
         internal static ManualLogSource Log { get; private set; } = null!;
@@ -50,6 +50,12 @@ namespace Alice
                 Log.LogInfo("Disabled in the config (Enabled = false): the game stays vanilla.");
                 return;
             }
+
+            // 9L: Alice's words in the game's language (Localization/AliceLocalization.cs). Files are read once here; the language follows
+            // the game's own SetupLanguage. If the hook fails, Alice speaks English: nothing else depends on it.
+            AliceLocalization.Setup();
+            SafePatch(typeof(LocalizationPatches));
+            SafePatch(typeof(WirePatches)); // Wonderland's English toasts, banners and "[server]" whispers in the player's language
 
             // The link itself first: without it nothing else can ever activate.
             if (!SafePatch(typeof(ZNetPatches)))

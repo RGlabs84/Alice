@@ -132,7 +132,7 @@ namespace Alice.Production
         {
             if (_job != null)
             {
-                Toast(target.Name + ": still filling - one moment");
+                Toast(AliceText.L("alice_fill_busy", target.Name));
                 return;
             }
             if (!target.NView.IsValid())
@@ -145,13 +145,13 @@ namespace Alice.Production
             }
             if (!Reachable(target))
             {
-                Toast(target.Name + ": another player's game is handing this over - try again in a moment (nothing was used)");
+                Toast(AliceText.L("alice_fill_handing_over", target.Name));
                 return;
             }
             int room = Room(target);
             if (room <= 0)
             {
-                Toast(target.Name + ": already full");
+                Toast(AliceText.L("alice_fill_already_full", target.Name));
                 return;
             }
 
@@ -164,7 +164,7 @@ namespace Alice.Production
             FillMath.Plan plan = FillMath.Make(room, order, item => inventory.CountItems(item), item => chests ? ChestStock.Count(item, centre) : 0);
             if (plan.Total == 0)
             {
-                Toast(target.Name + ": no " + Names(order) + (chests ? " in your bag or the chests near you" : " in your bag"));
+                Toast(AliceText.L(chests ? "alice_fill_none_anywhere" : "alice_fill_none_bag", target.Name, Names(order)));
                 return;
             }
 
@@ -179,7 +179,7 @@ namespace Alice.Production
             bool asked = Escrow.Reserve(CraftPurpose.Craft, default(ZdoRef), new List<Need>(plan.FromChests), (reply, status) => OnReserved(job, reply, status));
             if (!asked)
             {
-                job.Note = "the chests: one moment";
+                job.Note = AliceText.L("alice_fill_chests_wait");
                 job.Plan.FromChests.Clear();
                 Send(job);
             }
@@ -259,7 +259,7 @@ namespace Alice.Production
             Player? player = Player.m_localPlayer;
             if (player == null || !target.NView.IsValid() || !Reachable(target))
             {
-                Finish(job, target.Name + ": the station could not be reached - nothing was used");
+                Finish(job, AliceText.L("alice_fill_unreachable", target.Name));
                 return;
             }
 
@@ -355,7 +355,7 @@ namespace Alice.Production
             int sent = job.SentChests + job.SentBag;
             if (sent == 0)
             {
-                Finish(job, target.Name + ": " + (job.Note.Length > 0 ? "nothing added (" + job.Note + ")" : "already full"));
+                Finish(job, job.Note.Length > 0 ? AliceText.L("alice_fill_nothing_because", target.Name, job.Note) : AliceText.L("alice_fill_already_full", target.Name));
                 return;
             }
             bool valid = target.NView != null && target.NView.IsValid();
@@ -393,8 +393,8 @@ namespace Alice.Production
             {
                 AlicePlugin.Log.LogInfo($"[fill] {target.Name}: {Math.Max(0, landed)} of {sent} units showed up in time; paid for {fromChests + removed} (chests {(commit ? "committed" : "handed back")}, {removed} from the bag).");
                 text += landed <= 0
-                    ? " - the station did not take them, nothing was used"
-                    : " - only " + landed + " of " + sent + " arrived; nothing more was used";
+                    ? " " + AliceText.L("alice_fill_not_taken")
+                    : " " + AliceText.L("alice_fill_partial", landed, sent);
             }
             else if (job.Note.Length > 0)
             {
@@ -532,7 +532,7 @@ namespace Alice.Production
                     break;
                 }
             }
-            return names.Count == 0 ? "fuel" : string.Join(" / ", names);
+            return names.Count == 0 ? AliceText.L("alice_fill_fuel") : string.Join(" / ", names);
         }
 
         private static string ChestWhy(Status status)
@@ -540,15 +540,15 @@ namespace Alice.Production
             switch (status)
             {
                 case Status.Insufficient:
-                    return "the chests hold less than it looked";
+                    return AliceText.L("alice_fill_insufficient");
                 case Status.Busy:
-                    return "a chest is open or busy";
+                    return AliceText.L("alice_fill_busy_chest");
                 case Status.Disabled:
-                    return "this server has taking from chests off";
+                    return AliceText.L("alice_fill_disabled");
                 case Status.RateLimited:
-                    return "the chests: slow down a moment";
+                    return AliceText.L("alice_fill_slow");
                 default:
-                    return "the chests did not answer";
+                    return AliceText.L("alice_fill_no_answer");
             }
         }
 

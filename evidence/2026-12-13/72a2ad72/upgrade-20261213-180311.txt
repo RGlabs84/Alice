@@ -1,0 +1,21 @@
+heavy.ps1: waiting (a Valheim process this gate did not start is running (pid 36436,46544)) (2026-12-13 17:58:18 START [alice-gi] cap 6G, lane heavy, margin 4 GB, pid 47860, avail 18298 MB: powershell -NoProfile -ExecutionPolicy Bypass -File tests\e2e\run-alice-e2e.ps1 -Phases link,gear,show -Timeout 1500 -Wonderland %USERPROFILE%\WubarrkCODING\ValheimMods\SERVER SIDE ONLY\Wonderland\HexiumDist\plugins\Wonderland.dll)
+heavy.ps1: waiting (a Valheim process this gate did not start is running (pid 36436,46544)) (2026-12-13 17:58:18 START [alice-gi] cap 6G, lane heavy, margin 4 GB, pid 47860, avail 18298 MB: powershell -NoProfile -ExecutionPolicy Bypass -File tests\e2e\run-alice-e2e.ps1 -Phases link,gear,show -Timeout 1500 -Wonderland %USERPROFILE%\WubarrkCODING\ValheimMods\SERVER SIDE ONLY\Wonderland\HexiumDist\plugins\Wonderland.dll)
+heavy.ps1: waiting (a Valheim process this gate did not start is running (pid 46544)) (2026-12-13 17:58:18 START [alice-gi] cap 6G, lane heavy, margin 4 GB, pid 47860, avail 18298 MB: powershell -NoProfile -ExecutionPolicy Bypass -File tests\e2e\run-alice-e2e.ps1 -Phases link,gear,show -Timeout 1500 -Wonderland %USERPROFILE%\WubarrkCODING\ValheimMods\SERVER SIDE ONLY\Wonderland\HexiumDist\plugins\Wonderland.dll)
+heavy.ps1: waiting (a Valheim process this gate did not start is running (pid 46544)) (2026-12-13 17:58:18 START [alice-gi] cap 6G, lane heavy, margin 4 GB, pid 47860, avail 18298 MB: powershell -NoProfile -ExecutionPolicy Bypass -File tests\e2e\run-alice-e2e.ps1 -Phases link,gear,show -Timeout 1500 -Wonderland %USERPROFILE%\WubarrkCODING\ValheimMods\SERVER SIDE ONLY\Wonderland\HexiumDist\plugins\Wonderland.dll)
+date 2026-12-13 18:03:11; Alice 0.15.0 -> 0.15.1; new zip %USERPROFILE%\WubarrkCODING\ValheimMods\SERVER SIDE ONLY\ALICE\HexiumDist\Alice-v0.15.1.zip sha256 47d71e3985d7394fc2181b2dcebc22cbd93ac3467cb7b3e8d43751c8d2e6c63b; old files from %USERPROFILE%\AppData\Roaming\com.kesomannen.gale\cache\Wubarrk-Alice\0.15.0\BepInEx\plugins\Wubarrk-Alice, stamped 1980-01-01 as the old fold did; BepInEx 5.4.2360; port 2592
+PASS  control, first start: BepInEx loads the old version ([Info   :   BepInEx] Loading [Alice 0.15.0] (wubarrk.alice))
+PASS  control, first start: no Valheim process from this rig's own game folder is left running when the run ends (0 left)
+PASS  control, first start: BepInEx wrote its plugin cache (200 bytes)
+PASS  control, the update is in place, cache kept: DLL sha256 72a2ad72082c = the zip's, write time 1980-01-01 05:00:00 UTC (old 1980-01-01 05:00:00 UTC; zip entry 2026-12-13 15:20:40)
+PASS  control, second start: the 1980-stamped update loads under the OLD cached metadata, the fault the case must be able to see ([Info   :   BepInEx] Loading [Alice 0.15.0] (wubarrk.alice))
+PASS  control, second start: no Valheim process from this rig's own game folder is left running when the run ends (0 left)
+PASS  real, first start: BepInEx loads the old version ([Info   :   BepInEx] Loading [Alice 0.15.0] (wubarrk.alice))
+PASS  real, first start: no Valheim process from this rig's own game folder is left running when the run ends (0 left)
+PASS  real, first start: BepInEx wrote its plugin cache (197 bytes)
+PASS  real, the update is in place, cache kept: DLL sha256 72a2ad72082c = the zip's, write time 2026-12-13 20:20:40 UTC (old 1980-01-01 05:00:00 UTC; zip entry 2026-12-13 15:20:40)
+PASS  real, second start: BepInEx reports the new version ([Info   :   BepInEx] Loading [Alice 0.15.1] (wubarrk.alice))
+PASS  real, second start: no Valheim process from this rig's own game folder is left running when the run ends (0 left)
+PASS  registry HKCU\Software\IronGate exactly as before
+==== VERDICT: PASS  (0 failed of 13 checks)
+all output: %USERPROFILE%\valheim-testbed\autotest-alice\upgrade-20261213-180311
+alice-upgrade exit 0

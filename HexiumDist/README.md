@@ -5,7 +5,7 @@
 # 🐇 Alice
 
 ![ᚱ ALICE · THE CLIENT IN WONDERLAND](https://img.shields.io/badge/ALICE-THE_CLIENT_IN_WONDERLAND-0891b2?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDdMOCAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzdjMmQ0IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
-![VERSION · 0.15.0](https://img.shields.io/badge/VERSION-0.15.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.15.1](https://img.shields.io/badge/VERSION-0.15.1-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![PC CLIENT · OPTIONAL](https://img.shields.io/badge/PC_CLIENT-OPTIONAL-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | 🧩 **Optional** | 🔥 **H** | 📦 **.** | 🔨 **From chests** |
@@ -22,15 +22,25 @@ Install it or don't: **the world behaves the same either way**, and every player
 
 **A tidy chest is the first thing you notice:**
 
-![A tall reinforced chest open in game, filled from the top row, most of its rows in view](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.0/screenshots/01-hero-tidy-chest.jpg)
+![A tall reinforced chest open in game, filled from the top row, most of its rows in view](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.1/screenshots/01-hero-tidy-chest.jpg)
 
 *A 12-row chest with Alice: what is in it sits at the top, and most of its rows are in view.*
 
 ---
 
-![ᛞ NEW IN 0.15.0 · MORE ROOM, LESS MESS](https://img.shields.io/badge/NEW_IN_0.15.0-MORE_ROOM%2C_LESS_MESS-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.15.1 · WHAT THE CHESTS HOLD](https://img.shields.io/badge/NEW_IN_0.15.1-WHAT_THE_CHESTS_HOLD-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**Tall chests look right, your bag can have more rows, and bees can settle where they used to refuse.** All three need a server running **Wonderland 1.13.0**.
+**Everything in your chests that the server will take now counts, and nothing it won't take is promised.** Needs a server running **Wonderland 1.13.1**.
+
+| You | It |
+|---|---|
+| 🔩 **craft with bronze nails, bronze or cauldron food from a chest** | they count now: things made at a station used to be left out |
+| 🛒 **keep materials in a cart or a moored ship's hold** | they count too, the same as the server takes them |
+| ⚖️ **have stacks the server won't take** (spawned with cheats, on a server that refuses them) | the menus no longer show them as yours to use, and a refused craft corrects the numbers at once |
+| 🪨 **look at an Away from Home Keeper Stone** | `ChestSettingsKey` opens its vacuum settings, like any chest |
+| 🌐 **play in another language** | Alice's windows, messages and hover lines follow your game's language, and so do Wonderland's own messages to you: 10 languages, the nine besides English machine-translated |
+
+**From 0.15.0: tall chests look right, your bag can have more rows, and bees can settle where they used to refuse.**
 
 | You | It |
 |---|---|
@@ -38,15 +48,15 @@ Install it or don't: **the world behaves the same either way**, and every player
 | 🎒 **join a server that gives bigger bags** | your bag grows to the server's number of rows, up to **9**; it never shrinks, and rows you bought stay |
 | 🐝 **build a hive in the Swamp or on a Mountain** | if the server allows it, the bees move in, make honey and say so |
 
-![The same 12-row chest twice: a short window with an empty stretch, and a tall window with the items together](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.0/screenshots/02-chest-before-after.jpg)
+![The same 12-row chest twice: a short window with an empty stretch, and a tall window with the items together](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.1/screenshots/02-chest-before-after.jpg)
 
 *The same chest. Left without Alice's tidying, right with it.*
 
-![The player inventory in game with six rows of slots instead of four](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.0/screenshots/03-bigger-bag.jpg)
+![The player inventory in game with six rows of slots instead of four](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.1/screenshots/03-bigger-bag.jpg)
 
 *A bag with 6 rows, set by the server.*
 
-![A beehive on a snowy mountain slope with the message The bees are happy](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.0/screenshots/04-bees-on-a-mountain.jpg)
+![A beehive on a snowy mountain slope with the message The bees are happy](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.1/screenshots/04-bees-on-a-mountain.jpg)
 
 *A hive on a Mountain, where the game says no. Brightness lowered; the snow was glaring.*
 
@@ -83,7 +93,7 @@ Install it or don't: **the world behaves the same either way**, and every player
 | **Ctrl+P** (`ProductionPanelKey`) | **the production panel**: every station within **32 m**, what it last did, and a switch for each half, plus All off / All on / Kilns off / Kilns on |
 | **Shift+E** (`FillOnShiftUse`) | **fill the slot you look at to the top**: your bag first, then nearby chests (`FillFromChests`) |
 
-![The production panel: three stations with their state and switches for fuel, wood and ore](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.0/screenshots/05-production-panel.jpg)
+![The production panel: three stations with their state and switches for fuel, wood and ore](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.1/screenshots/05-production-panel.jpg)
 
 *The production panel: a campfire, a kiln and a smelter, what each one needs, and its switches.*
 
@@ -172,7 +182,7 @@ The production panel (`PanelRadius`) refreshes itself, frees your cursor while i
 | 👀 **wonder where it went** | `Vacuum: +12 Wood, +5 Stone -> Chest` (`VacuumToasts`) |
 | ⚙️ **press Ctrl+K at a chest** (`ChestSettingsKey`) | that chest's vacuum: on or off, what it collects, how far it reaches |
 
-![The chest settings window: collect from the ground, what it collects and its reach](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.0/screenshots/06-chest-settings.jpg)
+![The chest settings window: collect from the ground, what it collects and its reach](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.1/screenshots/06-chest-settings.jpg)
 
 *Chest settings, opened with Ctrl+K at a chest.*
 
@@ -197,7 +207,7 @@ The production panel (`PanelRadius`) refreshes itself, frees your cursor while i
 |---|---|
 | things crafted and built, creatures and bosses killed, trees felled, boss last hits, your best skill and skill total | where you are, what you carry, anything else |
 
-![The Share with Discord window with three answers: share, not on this server, never](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.0/screenshots/07-sharing-window.jpg)
+![The Share with Discord window with three answers: share, not on this server, never](https://raw.githubusercontent.com/RGlabs84/Alice/v0.15.1/screenshots/07-sharing-window.jpg)
 
 *The one question Alice asks, once per server.*
 
@@ -276,6 +286,15 @@ Everything here is **yours alone**; nothing changes what the server does. What i
 | 6 - Vacuum | `VacuumCooperation` · `VacuumNudge` · `VacuumToasts` | the hand-over, the nudge, the "+12 Wood" message |
 | 6 - Vacuum | `ChestSettingsKey` | `Ctrl+K`: a chest's vacuum settings |
 | 7 - Sharing | `ShareStats` · `ReportedStatsServers` · `ReportedStatsSent` | sharing with a server's bot |
+
+</details>
+
+**Alice speaks your game's language** (new in 0.15.1): English, German, French, Spanish, Portuguese (Brazil), Russian, Polish, Chinese (Simplified), Korean and Japanese. **The nine translations are machine translations** until a native speaker corrects them.
+
+<details>
+<summary>🌐 <b>Fix a word, or add your language</b></summary>
+
+Put a JSON file of the words you want in `BepInEx/config/Alice/Translations/<Language>/` (the game's own language names: `German`, `Portuguese_Brazilian`, `Chinese` ...). It wins over the built-in words key by key; a key you leave out stays as it was, and a broken file is skipped with a warning in the log. `TEMPLATE-English.json` beside those folders always holds the current English, with every key. **What stays English:** the setting names and their descriptions in the config (they are the file's keys), the log, and key names such as `Shift+`.
 
 </details>
 

@@ -1,0 +1,114 @@
+[E2E] INFO driver awake: role=client rundir=%USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-174505 mark=alice-e2e-20261213-174505-19092 char=AliceE2E phases=link,twoparty,gear,show
+[E2E] INFO SAFETY: HOME=%USERPROFILE% XDG_CONFIG_HOME= persistentDataPath=%USERPROFILE%/AppData/LocalLow/IronGate/Valheim saveDir=%USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-174505/saves-client
+[E2E] INFO SAFETY: Steam relaunch guard + 11 Steam Cloud / achievement guards installed; saves -> %USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-174505/saves-client
+[E2E] INFO SAFETY: SteamAPI.RestartAppIfNecessary answered false without asking Steam (no relaunch through Steam)
+[E2E] PASS C01-menu main menu (FejdStartup) reached with SteamAPI initialised (persona 'The Rohan', Steam_76561198224105156)
+[E2E] PASS C02-redirect saves -> %USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-174505/saves-client, persistentDataPath/prefs -> %USERPROFILE%/AppData/LocalLow/IronGate/Valheim, Steam Cloud off
+[E2E] PASS C03-character throwaway character 'AliceE2E' created as FileSource.Local at %USERPROFILE%/valheim-testbed/autotest-alice/runs/20261213-174505/saves-client/characters_local/alicee2e.fch
+[E2E] INFO joining 127.0.0.1:2670 as AliceE2E (password from -password)
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] INFO connection status None -> Connecting
+[E2E] INFO connection status Connecting -> Connected
+[E2E] PASS C03-join joined 127.0.0.1:2670 as AliceE2E: Player.m_localPlayer in the world at (-124.99, 49.54, -1.1), player id 421476293, 15 s
+[E2E] INFO --- step S: the scenario
+[E2E] INFO --- step L: link
+[E2E] PASS L01-loaded Alice loaded and applied its patch groups (Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere, BagRows)
+[E2E] PASS L02-linked the link is Welcomed 0.0 s after joining: Wonderland 1.13.1, protocol 1, features Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere
+[E2E] PASS L03-features the server granted every feature this Alice offers (Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere)
+[E2E] PASS L04-protocol protocol 1 = 1
+[E2E] PASS L05-specs the server sent its container size table (18 prefabs)
+[E2E] INFO server parameters: open range 8 m, area radius max 32 m, vacuum flags Release, Nudge, Prefs, Toasts
+[E2E] PASS S01-consent-asks the sharing window opened by itself after the link came up
+[E2E] PASS S01a-modal while the sharing window is open the game does not take input (modal like the inventory)
+[E2E] PASS S01b-released closing the window gives the input back
+[E2E] INFO OnGUI calls seen so far by the driver's own MonoBehaviour: 0 (0 would mean this headless client never draws Alice's IMGUI windows)
+[E2E] INFO phase table (21): fulings,production,chests,craft,build,twoparty,keeper (opt-in: needs Away from Home: run-alice-e2e.ps1 -Phases keeper -Afh <dll>),menus,fill,vacuum,stats,switches,delay,gear,bees,rows,layout,show,ui,lang,linkoff
+[E2E] INFO phases selected (3): twoparty,gear,show
+[E2E] INFO phase begun: twoparty
+[E2E] INFO --- step T: two parties: the server decides for another player's chests
+[E2E] INFO craft site: no flat spot for the workbench near (-85.14, 49.54, 46.39)
+[E2E] INFO craft site: no flat spot for the workbench near (-63.93, 49.54, -11.87)
+[E2E] INFO fixture 'bench' = piece_workbench at (-111.58, 39.94, -63.86)
+[E2E] INFO fixture 'chest-A' = piece_chest_wood at (-111.58, 39.79, -66.86)
+[E2E] INFO fixture 'chest-B' = piece_chest_wood at (-109.79, 39.69, -68.36)
+[E2E] INFO workbench facts: use distance 2 m, build range 20 m, requires roof True, requires fire False
+[E2E] INFO craft site at (-111.58, 39.94, -63.86): chest A 3 m, chest B 4.9 m from the bench; standing at (-111.58, 39.94, -62.26)
+[E2E] INFO fixture 't-theirs' = piece_chest_private at (-108.12, 40.24, -60.26)
+[E2E] PASS T00-staged a private chest was placed
+[E2E] PASS T1-count another player's private chest is not counted (Resin 0)
+[E2E] PASS T1-answer the server answered Insufficient (Insufficient; totals 0 $item_resin)
+[E2E] PASS T5-answer the server answered Insufficient (Insufficient; totals 0 $item_resin)
+[E2E] INFO fixture 't-mine' = piece_chest_private at (-108.12, 39.67, -64.26)
+[E2E] PASS T2-count control: this player's own private chest is counted (Flint 10 of 10)
+[E2E] PASS T2-answer the server answered Ok (Ok; totals none)
+[E2E] PASS T4-race two 15-wood reservations for one 20-stack from this one client, the second 0.25 s after the first was granted (past Wonderland's 0.05 s CraftReserve gap) while it still holds 15: the first Ok, the second Insufficient (answers Ok / Insufficient; chest now 20)
+[E2E] PASS T4-books after the grant is cancelled, bag + chests + ground are exactly as before
+[E2E] PASS T4-ledger the SERVER's count plus the bag ended exactly as it began, nothing in flight
+[E2E] INFO fixture 't-ward' = guard_stone at (-150.55, 32.3, -39.76)
+[E2E] INFO fixture 't-warded' = piece_chest_wood at (-148.55, 32.56, -39.76)
+[E2E] PASS T3-count a chest inside another player's active ward is not counted (Bone fragments 0)
+[E2E] PASS T3-answer the server answered Insufficient (Insufficient; totals 0 $item_bonefragments)
+[E2E] INFO phase begun: gear
+[E2E] INFO --- step J: the bag grows while gear is worn
+[E2E] INFO gear: VikingOS not loaded, 4 bag rows, height 4: HelmetLeather x1 @0,3 worn, ArmorLeatherChest x1 @1,3 worn, ArmorLeatherLegs x1 @2,3 worn, CapeDeerHide x1 @3,3 worn, Stone x9 @7,3
+[E2E] PASS J01-start four pieces are worn and the bag is the game's 4 rows
+[E2E] INFO oracle: set PlayerBagRows=6 -> {"ok":true,"key":"PlayerBagRows","before":4,"after":6,"section":"22 - Player Bag","command":"set key=PlayerBagRows value=6","at_utc":"2026-12-13T22:47:29.6753722Z","server_time":125.54}
+[E2E] PASS J10-grew the bag went from 4 to 6 rows
+[E2E] PASS J11-six 4 to 6 rows with gear on: all 4 pieces still worn, 13 of 13 items, every one in a cell of its own inside the 6 rows
+[E2E] INFO oracle: set PlayerBagRows=9 -> {"ok":true,"key":"PlayerBagRows","before":6,"after":9,"section":"22 - Player Bag","command":"set key=PlayerBagRows value=9","at_utc":"2026-12-13T22:47:34.210185Z","server_time":130.08}
+[E2E] PASS J20-nine 6 to 9 rows with gear on: all 4 pieces still worn, 13 of 13 items, every one in a cell of its own inside the 9 rows
+[E2E] INFO oracle: set PlayerBagRows=4 -> {"ok":true,"key":"PlayerBagRows","before":9,"after":4,"section":"22 - Player Bag","command":"set key=PlayerBagRows value=4","at_utc":"2026-12-13T22:47:38.2140931Z","server_time":134.08}
+[E2E] PASS J21-lowered the setting lowered to 4: nothing moves: all 4 pieces still worn, 13 of 13 items, every one in a cell of its own inside the 9 rows
+[E2E] PASS J30-save a save and load keeps every item
+[E2E] PASS J40-off taking the gear off loses nothing
+[E2E] INFO phase begun: show
+[E2E] INFO --- step I: the pictures
+[E2E] INFO show: graphics Null, screen 1904x984, 2 plugins loaded
+[E2E] INFO oracle: set PlayerBagRows=6 -> {"ok":true,"key":"PlayerBagRows","before":4,"after":6,"section":"22 - Player Bag","command":"set key=PlayerBagRows value=6","at_utc":"2026-12-13T22:47:47.5749677Z","server_time":143.45}
+[E2E] FAIL D-bag-6 the bag went to 6 rows: it did not
+[E2E] INFO fixture 'show-piece_chest_wood' = piece_chest_wood at (-101.82, 39.72, -60.9)
+[E2E] PASS D-1a-piece_chest_wood-before piece_chest_wood before: bag 9 rows y 364..948, chest y 27..336, 4.2 of 4 rows show, stretched False (screen 1904x984)
+[E2E] PASS D-1b-piece_chest_wood-after piece_chest_wood after: bag 9 rows y 364..948, chest y 27..336, 4.2 of 4 rows show, stretched False (screen 1904x984)
+[E2E] PASS D-piece_chest_wood-count piece_chest_wood: all 160 items are still there
+[E2E] INFO fixture 'show-piece_chest' = piece_chest at (-103.01, 39.29, -65.33)
+[E2E] PASS D-2a-piece_chest-before piece_chest before: bag 9 rows y 364..948, chest y 27..336, 4.2 of 8 rows show, stretched False (screen 1904x984)
+[E2E] PASS D-2b-piece_chest-after piece_chest after: bag 9 rows y 364..948, chest y 27..336, 4.2 of 8 rows show, stretched False (screen 1904x984)
+[E2E] PASS D-piece_chest-count piece_chest: all 160 items are still there
+[E2E] INFO fixture 'show-piece_chest_blackmetal' = piece_chest_blackmetal at (-103.19, 38.94, -71.73)
+[E2E] PASS D-3a-piece_chest_blackmetal-before piece_chest_blackmetal before: bag 9 rows y 364..948, chest y 27..336, 4.2 of 8 rows show, stretched False (screen 1904x984)
+[E2E] PASS D-3b-piece_chest_blackmetal-after piece_chest_blackmetal after: bag 9 rows y 364..948, chest y 27..336, 4.2 of 8 rows show, stretched False (screen 1904x984)
+[E2E] PASS D-piece_chest_blackmetal-count piece_chest_blackmetal: all 160 items are still there
+[E2E] INFO show: no prefab mm_corewood_large_storage in this game
+[E2E] PASS D-5-bag-6 bag 6: bag 9 rows y 364..948 (screen 1904x984)
+[E2E] PASS D-6-bag-6-chest bag 6 and a chest: bag 9 rows y 364..948, chest y 27..336, 4.2 of 4 rows show, stretched False (screen 1904x984)
+[E2E] INFO oracle: set PlayerBagRows=4 -> {"ok":true,"key":"PlayerBagRows","before":6,"after":4,"section":"22 - Player Bag","command":"set key=PlayerBagRows value=4","at_utc":"2026-12-13T22:48:33.0114517Z","server_time":188.88}
+[E2E] PASS D-hive-bees bees fly at a hive in Mountain
+[E2E] INFO the hive says 'The bees are happy'
+[E2E] INFO --- step Z: end checks
+[E2E] PASS Z01-still-linked the link is still up at the end of the scenario
+[E2E] PASS Z02-escrow-sound the escrow drift guard never fired (crafting and building from chests are still on)
+[E2E] PASS Z03-no-open-tickets no craft or build reservation is left open
+[E2E] PASS Z04-connected the character is still in the world
+[E2E] INFO client finished; Steam Cloud safety trips this session: 0; OnGUI calls seen by the driver: 0
+[E2E] DONE role=client passed=46 failed=1 soft=0
+[E2E] INFO SAFETY: skipped Steam achievements/stats call Synchronize
+[E2E] INFO quitting the game (Application.Quit)
+[E2E] PASS H93-no-leftover no Valheim process from this rig's own game folder is left running when the run ends (0 left)
+[E2E] PASS H92-registry the game's registry settings (HKCU\Software\IronGate) are exactly as before the run (the test wrote to them; put back from the export)
+[E2E] PASS H90-rule2 the real game data (337 file(s) under AppData\LocalLow\IronGate and Steam Cloud's 892970) is byte-identical before and after
+[E2E] PASS H01-server server log: Wonderland started and its Alice link is ready ('[Message:Wonderland] [Wonderland] Starting Wonderland v1.13.1 (server-only, built for Valheim 1.0+)...')
+[E2E] PASS H02-paired server log: [Message:Wonderland] [Wonderland] [Alice] AliceE2E (PC): paired with Alice 0.15.1, link protocol 1, features Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere (client offered Production, ContainerRows, ReliableOpen, CraftFromChests, VacuumCoop, ReportedStats, BuildFromChests, BeesAnywhere, BagRows).
+[E2E] PASS H03-client-linked client log: 'Linked to Wonderland' line
+[E2E] PASS H04-patches every Alice Harmony patch group bound
+[E2E] PASS H05-no-errors no Error lines or exceptions from Alice or Wonderland in either BepInEx log
+[E2E] PASS H06-not-kicked the server never kicked or flagged the test client
+[E2E] PASS H07-escrow-balanced server log: every escrow reservation was closed (2 reserved, 2 closed by commit or hand-back; no craft or build phase ran, so none were needed)
+[E2E] PASS H08-no-unknown-tickets no 'did not know ticket' warning on either side
+[E2E] PASS H09-no-drift the escrow drift guard never fired
+[E2E] PASS H25-gate-selftest server log: the routed-RPC gate's start-up self-test passed
+[E2E] PASS H35-every-phase-began every phase the driver selected from its phase table began (3 of 3)
+[E2E] PASS H34-twoparty-ran the two-party phase reported 11 check(s)
+[E2E] PASS H19-no-security-flags no [SECURITY:...] line other than the detect-only PositionWatch flags
+[E2E] PASS H20-nothing-in-cache nothing was parked in the item cache (missing bytes; 0 line(s))
+[E2E] PASS H21-no-journal the craft-escrow journal is gone (no reservation was open when the server stopped)
+[E2E] PASS H12-done client reported: [E2E] DONE role=client passed=46 failed=1 soft=0

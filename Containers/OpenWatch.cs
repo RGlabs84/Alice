@@ -177,7 +177,7 @@ namespace Alice.Containers
                     w.Responded = true;
                     if (status == Status.Busy)
                     {
-                        StationControls.Toast("In use");
+                        StationControls.Toast(AliceText.L("alice_in_use"));
                     }
                 }
             });
